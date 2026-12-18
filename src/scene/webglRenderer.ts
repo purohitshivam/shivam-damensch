@@ -657,8 +657,8 @@ export class TerraceWebGLRenderer {
     const lightsIn = smoothRange(p, 0.44, 0.86);
     const propsIn = smoothRange(p, 0.36, 0.80);
 
-    // Clear color interpolates from warm ivory-day to midnight-indigo
-    gl.clearColor(lerp(0.92, 0.06, skyMix), lerp(0.85, 0.09, skyMix), lerp(0.74, 0.15, skyMix), 1.0);
+    // Clear color interpolates from exact Soft Ivory (#F5F1EC) to Black (#000000)
+    gl.clearColor(lerp(0.961, 0.0, skyMix), lerp(0.945, 0.0, skyMix), lerp(0.925, 0.0, skyMix), 1.0);
     gl.clear(gl.COLOR_BUFFER_BIT);
 
     const driftScale = entrance;
@@ -722,8 +722,8 @@ export class TerraceWebGLRenderer {
       const lanternFlicker = reducedMotion ? 1 : 0.96 + 0.04 * Math.sin(wind.time * 2.1 + 0.7);
       this.drawEllipse(0.58, 0.82, 0.24, 0.11, [0.85, 0.56, 0.24, 0.14 * rugIn * lanternFlicker], 2, rackPx, rackPy, true);
       if (unitedHov > 0.02) {
-        // Gentle muted United Red ambient glow when hovering the Red Corner (no harsh flash)
-        this.drawEllipse(0.87, 0.78, 0.15, 0.18, [0.64, 0.18, 0.21, 0.22 * unitedHov * rugIn], 2, rackPx, rackPy, true);
+        // Gentle warm ambient glow when hovering the Red Corner (keeps scarf natural red, no extra UI red glow)
+        this.drawEllipse(0.87, 0.78, 0.15, 0.18, [0.98, 0.56, 0.2, 0.2 * unitedHov * rugIn], 2, rackPx, rackPy, true);
       }
     }
 

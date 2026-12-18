@@ -19,6 +19,7 @@ import { CaseStudyView } from './components/CaseStudyView';
 import { InterestDetailView } from './components/InterestDetailView';
 import { First90DaysView } from './components/First90DaysView';
 import { AboutView } from './components/AboutView';
+import { Wordmark } from './components/Wordmark';
 
 const VALID_CASE_IDS = new Set<string>(CASE_STUDIES.map((c) => c.id));
 const VALID_INTEREST_IDS = new Set<string>(PERSONAL_INTERESTS.map((i) => i.id));
@@ -124,6 +125,10 @@ export function App() {
   // Apply mode attribute on <html> so all CSS tokens and scrollbars match smoothly
   useEffect(() => {
     document.documentElement.setAttribute('data-mode', mode);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', mode === 'night' ? '#000000' : '#F5F1EC');
+    }
     audioRef.current?.setMode(mode);
   }, [mode]);
 
@@ -131,16 +136,16 @@ export function App() {
   useEffect(() => {
     if (view.type === 'case') {
       const cs = getCaseById(view.id);
-      document.title = `${cs.garmentName} — ${SITE_META.candidateName}`;
+      document.title = `${cs.garmentName} — DaSHIVAM | ${SITE_META.candidateName}`;
     } else if (view.type === 'interest') {
       const meta = getInterestById(view.id);
-      document.title = `${meta.label} · After Hours — ${SITE_META.candidateName}`;
+      document.title = `${meta.label} — DaSHIVAM | After Hours`;
     } else if (view.type === 'first-90-days') {
-      document.title = `First 90 Days — ${SITE_META.candidateName}`;
+      document.title = `First 90 Days — DaSHIVAM | ${SITE_META.candidateName}`;
     } else if (mode === 'night') {
-      document.title = `After Hours — ${SITE_META.candidateName}`;
+      document.title = `DaSHIVAM — ${SITE_META.candidateName} | After Hours`;
     } else {
-      document.title = `${SITE_META.projectName} — ${SITE_META.candidateName}`;
+      document.title = `DaSHIVAM — ${SITE_META.candidateName} | ${SITE_META.projectName}`;
     }
   }, [view, mode]);
 
@@ -363,10 +368,9 @@ export function App() {
           type="button"
           className="brand-mark"
           onClick={() => navigate({ type: 'terrace', mode })}
-          aria-label={isDay ? 'Shivam Purohit — Return to daytime terrace' : 'Shivam Purohit — Return to After Hours terrace'}
+          aria-label="Shivam Purohit — return to terrace"
         >
-          <span className="brand-mark-name">{SITE_META.candidateName}</span>
-          {!isDay && <span className="brand-mark-sub">After Hours · Personal</span>}
+          <Wordmark size="header" />
         </button>
 
         {/* Mode-appropriate desktop navigation */}
@@ -659,9 +663,12 @@ export function App() {
       <footer className="site-footer">
         <div className="site-footer-inner">
           <div style={{ maxWidth: 640 }}>
-            <strong className="footer-title" style={{ display: 'block', marginBottom: 4 }}>
-              {isDay ? `${SITE_META.projectName} — ${SITE_META.candidateName}` : `After Hours — ${SITE_META.candidateName}`}
-            </strong>
+            <div className="footer-brand-row">
+              <Wordmark size="footer" />
+              <span className="footer-brand-meta">
+                {SITE_META.candidateName} · {isDay ? SITE_META.projectName : 'After Hours'}
+              </span>
+            </div>
             {!isDay && <p>{AFTER_HOURS_HERO.footerDisclosure}</p>}
           </div>
           <div className="footer-links">

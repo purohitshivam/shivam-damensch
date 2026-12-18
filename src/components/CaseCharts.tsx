@@ -40,7 +40,7 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
               return (
                 <g key={v}>
                   <line x1={x} y1={22} x2={x} y2={148} stroke="rgba(37,37,34,0.1)" strokeDasharray="3 3" />
-                  <text x={x} y={168} textAnchor="middle" fontSize="11" fontFamily="IBM Plex Mono, monospace" fill="#626056">
+                  <text x={x} y={168} textAnchor="middle" fontSize="11" fontFamily="IBM Plex Mono, monospace" fill="rgba(37, 16, 0, 0.7)">
                     ₹{v.toLocaleString('en-IN')}
                   </text>
                 </g>
@@ -48,33 +48,33 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
             })}
 
             {/* Before bar */}
-            <text x={100} y={66} textAnchor="end" fontSize="12" fontWeight="500" fill="#3f3e38">
+            <text x={100} y={66} textAnchor="end" fontSize="12" fontWeight="500" fill="#251000">
               Baseline
             </text>
-            <rect x={110} y={44} width={(beforePct / 100) * 390} height={34} rx={3} fill="#B39B7D" />
+            <rect x={110} y={44} width={(beforePct / 100) * 390} height={34} rx={3} fill="#EDE6E0" stroke="#251000" strokeOpacity="0.28" />
             <text
               x={110 + (beforePct / 100) * 390 + 8}
               y={66}
               fontSize="12"
               fontFamily="IBM Plex Mono, monospace"
               fontWeight="500"
-              fill="#252522"
+              fill="#000000"
             >
               ₹4,300
             </text>
 
             {/* After bar */}
-            <text x={100} y={120} textAnchor="end" fontSize="12" fontWeight="500" fill="#252522">
+            <text x={100} y={120} textAnchor="end" fontSize="12" fontWeight="500" fill="#000000">
               After
             </text>
-            <rect x={110} y={98} width={(afterPct / 100) * 390} height={34} rx={3} fill="#252522" />
+            <rect x={110} y={98} width={(afterPct / 100) * 390} height={34} rx={3} fill="#000000" />
             <text
               x={110 + (afterPct / 100) * 390 + 8}
               y={120}
               fontSize="12"
               fontFamily="IBM Plex Mono, monospace"
               fontWeight="600"
-              fill="#252522"
+              fill="#000000"
             >
               ₹5,400
             </text>
@@ -85,7 +85,7 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
               y1={61}
               x2={110 + (afterPct / 100) * 390}
               y2={115}
-              stroke="#515C43"
+              stroke="#FC5400"
               strokeWidth="1.5"
               strokeDasharray="4 3"
             />
@@ -119,19 +119,19 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
                 return (
                   <g key={v}>
                     <line x1={x} y1={18} x2={x} y2={126} stroke="rgba(37,37,34,0.1)" strokeDasharray="3 3" />
-                    <text x={x} y={146} textAnchor="middle" fontSize="11" fontFamily="IBM Plex Mono, monospace" fill="#626056">
+                    <text x={x} y={146} textAnchor="middle" fontSize="11" fontFamily="IBM Plex Mono, monospace" fill="rgba(37, 16, 0, 0.7)">
                       {v}%
                     </text>
                   </g>
                 );
               })}
-              <text x={100} y={56} textAnchor="end" fontSize="12" fill="#3f3e38">Before</text>
-              <rect x={110} y={36} width={(7 / 20) * 390} height={30} rx={3} fill="#B39B7D" />
-              <text x={110 + (7 / 20) * 390 + 8} y={56} fontSize="12" fontFamily="IBM Plex Mono, monospace" fill="#252522">7%</text>
+              <text x={100} y={56} textAnchor="end" fontSize="12" fill="#251000">Before</text>
+              <rect x={110} y={36} width={(7 / 20) * 390} height={30} rx={3} fill="#EDE6E0" stroke="#251000" strokeOpacity="0.28" />
+              <text x={110 + (7 / 20) * 390 + 8} y={56} fontSize="12" fontFamily="IBM Plex Mono, monospace" fill="#000000">7%</text>
 
-              <text x={100} y={104} textAnchor="end" fontSize="12" fontWeight="500" fill="#252522">After</text>
-              <rect x={110} y={84} width={(15 / 20) * 390} height={30} rx={3} fill="#515C43" />
-              <text x={110 + (15 / 20) * 390 + 8} y={104} fontSize="12" fontFamily="IBM Plex Mono, monospace" fontWeight="600" fill="#252522">15% (+8 pp)</text>
+              <text x={100} y={104} textAnchor="end" fontSize="12" fontWeight="500" fill="#000000">After</text>
+              <rect x={110} y={84} width={(15 / 20) * 390} height={30} rx={3} fill="#000000" />
+              <text x={110 + (15 / 20) * 390 + 8} y={104} fontSize="12" fontFamily="IBM Plex Mono, monospace" fontWeight="600" fill="#000000">15% <tspan fill="#00890E">(+8 pp)</tspan></text>
             </svg>
           </div>
 
@@ -197,19 +197,19 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
                 return (
                   <g key={v}>
                     <line x1={x} y1={18} x2={x} y2={126} stroke="rgba(37,37,34,0.1)" strokeDasharray="3 3" />
-                    <text x={x} y={146} textAnchor="middle" fontSize="11" fontFamily="IBM Plex Mono, monospace" fill="#626056">
+                    <text x={x} y={146} textAnchor="middle" fontSize="11" fontFamily="IBM Plex Mono, monospace" fill="rgba(37, 16, 0, 0.7)">
                       {v}
                     </text>
                   </g>
                 );
               })}
-              <text x={100} y={56} textAnchor="end" fontSize="12" fill="#3f3e38">Starting</text>
-              <rect x={110} y={36} width={(50 / 800) * 380} height={30} rx={3} fill="#B39B7D" />
-              <text x={110 + (50 / 800) * 380 + 8} y={56} fontSize="12" fontFamily="IBM Plex Mono, monospace" fill="#252522">50</text>
+              <text x={100} y={56} textAnchor="end" fontSize="12" fill="#251000">Starting</text>
+              <rect x={110} y={36} width={(50 / 800) * 380} height={30} rx={3} fill="#EDE6E0" stroke="#251000" strokeOpacity="0.28" />
+              <text x={110 + (50 / 800) * 380 + 8} y={56} fontSize="12" fontFamily="IBM Plex Mono, monospace" fill="#000000">50</text>
 
-              <text x={100} y={104} textAnchor="end" fontSize="12" fontWeight="500" fill="#252522">Scaled</text>
-              <rect x={110} y={84} width={380} height={30} rx={3} fill="#515C43" />
-              <text x={498} y={104} fontSize="12" fontFamily="IBM Plex Mono, monospace" fontWeight="600" fill="#252522">800</text>
+              <text x={100} y={104} textAnchor="end" fontSize="12" fontWeight="500" fill="#000000">Scaled</text>
+              <rect x={110} y={84} width={380} height={30} rx={3} fill="#000000" />
+              <text x={498} y={104} fontSize="12" fontFamily="IBM Plex Mono, monospace" fontWeight="600" fill="#000000">800</text>
             </svg>
             <p className="chart-caption">
               Note: No monthly label or intermediate time period is assigned without separate confirmation.

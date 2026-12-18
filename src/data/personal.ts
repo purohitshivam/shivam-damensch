@@ -124,7 +124,6 @@ export const PERSONAL_INTERESTS: PersonalInterestMeta[] = [
     intro: 'A Manchester United fan for 17 years.',
     thumbnail: '/assets/night/prop-united.webp',
     thumbnailAlt: 'Cane lounge chair with draped red-and-white striped scarf and football',
-    accent: '#A42D35',
   },
   {
     id: 'food',

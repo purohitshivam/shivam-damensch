@@ -114,7 +114,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     context:
       'In a subscription-led consumer business, volume alone can mask margin erosion. This work focused on pairing subscription expansion with stronger average revenue per user and unlocking idle capital tied up in slow-moving inventory.',
     image: '/assets/garment-trunks.webp',
-    accentColor: '#252522',
+    accentColor: '#FC5400',
     composition: ['Pricing Optimisation', 'Monetisation Strategy', 'ARPU Expansion', 'Demand-Gap Diagnosis', 'Inventory Unlock'],
     problemAndEvidence: [
       'Scaling subscriptions while lifting unit economics requires balancing entry accessibility with tier and bundle value.',
@@ -174,7 +174,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     context:
       'Improving conversion is often the highest-leverage complement to acquisition spend. Work spanned restructuring inside-sales execution while supporting broader end-to-end customer journey redesign.',
     image: '/assets/garment-briefs.webp',
-    accentColor: '#B39B7D',
+    accentColor: '#000000',
     composition: ['Workflow Restructuring', 'Team Leadership (4)', 'Conversion Optimisation', 'Journey Redesign', 'Feature Prioritisation'],
     problemAndEvidence: [
       'Inside-sales conversion was reported at a 7% baseline before workflow restructuring.',
@@ -229,7 +229,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     context:
       'Turnarounds rarely come from one isolated function. Reviving the UNLMTD subscription business required connecting product readiness, marketing demand, and supply availability into a single operating loop.',
     image: '/assets/garment-vest.webp',
-    accentColor: '#515C43',
+    accentColor: '#FC5400',
     composition: ['Cross-Functional Execution', 'Business Turnaround', 'Operating Cadence', 'Product–Marketing–Supply Alignment', 'Stakeholder Alignment'],
     problemAndEvidence: [
       'UNLMTD stood at a reported 50 subscriptions prior to the revival effort.',
@@ -284,7 +284,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     context:
       'Two distinct operating environments — hyperlocal auto supply in Mumbai at Rapido, and category operations at Yocket — both rooted in diagnosing unit-economics leaks directly alongside the people on the ground.',
     image: '/assets/garment-boxers.webp',
-    accentColor: '#283A4B',
+    accentColor: '#251000',
     composition: ['Unit Economics (G2N)', 'Incentive Design', 'Root-Cause Analysis', 'Process Optimisation', 'Qualitative Field Interviews'],
     problemAndEvidence: [
       'At Rapido (Mumbai), improving Gross-to-Net required understanding why captains faced earnings gaps and why dormant supply stayed inactive.',
@@ -376,7 +376,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     context:
       'For a product-first consumer brand, creativity is not decoration — it is how customers grasp why a product feels different before they ever touch it. This thread pairs commercial GTM execution at Furlenco with original creative concept work.',
     image: '/assets/garment-tee.webp',
-    accentColor: '#8B715C',
+    accentColor: '#FC5400',
     composition: ['Merchandising Strategy', 'GTM Execution', 'Partnerships', 'Customer Acquisition', 'Creative Direction'],
     problemAndEvidence: [
       'Growing Furlenco Store required cohesive merchandising strategy and cross-team go-to-market execution rather than isolated listing updates.',
@@ -430,7 +430,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     context:
       'Socks are rarely the loudest part of an outfit, yet they carry every step. Analytics plays the same quiet foundational role: turning scattered operational tables into reliable decision loops.',
     image: '/assets/garment-socks.webp',
-    accentColor: '#6C6458',
+    accentColor: '#000000',
     composition: ['Advanced Excel', 'Looker Studio', 'MoEngage', 'Demand Planning (17+ Cities)', 'KPI Architecture', 'Business Reviews'],
     problemAndEvidence: [
       'Managing ₹20 Cr of assets across 17+ cities requires dependable demand planning and timely utilisation tracking.',

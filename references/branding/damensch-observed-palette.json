@@ -1,0 +1,16 @@
+{
+  "source": "https://www.damensch.com/",
+  "method": "Read-only computed styles inspected on the live homepage; values are observed website colors, not official internal brand guidelines.",
+  "tokens": {
+    "orange": {"hex":"#FC5400","rgb":[252,84,0],"observedUse":"Promotional text and bestseller backgrounds"},
+    "black": {"hex":"#000000","rgb":[0,0,0],"observedUse":"Body text, black surface"},
+    "white": {"hex":"#FFFFFF","rgb":[255,255,255],"observedUse":"Body and white surfaces"},
+    "deepBrown": {"hex":"#251000","rgb":[37,16,0],"observedUse":"Product headings and details"},
+    "warmBeige": {"hex":"#EDE6E0","rgb":[237,230,224],"observedUse":"Footer and secondary surfaces"},
+    "softIvory": {"hex":"#F5F1EC","rgb":[245,241,236],"observedUse":"Light neutral surface"},
+    "positiveGreen": {"hex":"#00890E","rgb":[0,137,14],"observedUse":"Discount text; use sparingly in portfolio for positive metrics"}
+  },
+  "observedFontFamily":"acuminPro, Acumin Pro Fallback, ui-sans-serif, system-ui, sans-serif",
+  "fontNote":"Acumin Pro was observed in the live site's computed font stack. Do not copy its font files; use a licensed install if supplied or retain the existing portfolio font / choose an available licensed sans-serif.",
+  "scope":"Use exact hex values for interface colors. Photoreal scene assets retain natural day/night lighting and colors."
+}

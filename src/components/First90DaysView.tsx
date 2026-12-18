@@ -86,14 +86,14 @@ export function First90DaysView({ onBack }: { onBack: () => void }) {
                     <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
                       {activePhase.deliverables.map((d) => (
                         <li key={d} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: '0.88rem' }}>
-                          <CheckCircle2 size={16} style={{ color: 'var(--olive)', flexShrink: 0, marginTop: 2 }} />
+                          <CheckCircle2 size={16} style={{ color: 'var(--brand-orange)', flexShrink: 0, marginTop: 2 }} />
                           <span>{d}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-                  <div style={{ padding: 14, background: '#f4f6f1', borderRadius: 4, border: '1px solid rgba(81,92,67,0.25)' }}>
-                    <span className="mono-label" style={{ color: 'var(--olive)' }}>Decision gate</span>
+                  <div style={{ padding: 14, background: 'var(--brand-beige)', borderRadius: 4, border: '1px solid var(--border)', borderLeft: '3px solid var(--brand-orange)' }}>
+                    <span className="mono-label" style={{ color: 'var(--brand-brown)' }}>Decision gate</span>
                     <p style={{ fontSize: '0.86rem', color: 'var(--charcoal)', marginTop: 4 }}>{activePhase.decisionGate}</p>
                   </div>
                 </div>
@@ -119,14 +119,14 @@ export function First90DaysView({ onBack }: { onBack: () => void }) {
                       <ul style={{ listStyle: 'none', padding: 0, margin: '8px 0 0', display: 'flex', flexDirection: 'column', gap: 8 }}>
                         {phase.deliverables.map((d) => (
                           <li key={d} style={{ display: 'flex', gap: 8, fontSize: '0.84rem' }}>
-                            <CheckCircle2 size={15} style={{ color: 'var(--olive)', flexShrink: 0, marginTop: 2 }} />
+                            <CheckCircle2 size={15} style={{ color: 'var(--brand-orange)', flexShrink: 0, marginTop: 2 }} />
                             <span>{d}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
-                    <div style={{ padding: 12, background: '#f4f6f1', borderRadius: 4, border: '1px solid rgba(81,92,67,0.25)' }}>
-                      <span className="mono-label" style={{ color: 'var(--olive)' }}>Decision gate</span>
+                    <div style={{ padding: 12, background: 'var(--brand-beige)', borderRadius: 4, border: '1px solid var(--border)', borderLeft: '3px solid var(--brand-orange)' }}>
+                      <span className="mono-label" style={{ color: 'var(--brand-brown)' }}>Decision gate</span>
                       <p style={{ fontSize: '0.82rem', marginTop: 3 }}>{phase.decisionGate}</p>
                     </div>
                   </div>

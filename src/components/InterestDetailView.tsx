@@ -95,7 +95,7 @@ function AudioTrackRow({ track }: { track: ApprovedAudioTrack }) {
               if (audioRef.current) audioRef.current.currentTime = next;
               setCurrent(next);
             }}
-            style={{ width: '100%', marginTop: 6, accentColor: 'var(--amber)' }}
+            style={{ width: '100%', marginTop: 6, accentColor: 'var(--brand-orange)' }}
           />
         )}
       </div>
@@ -190,7 +190,7 @@ export function InterestDetailView({
                 <h1 id="interest-title">{meta.headline}</h1>
                 <p className="interest-intro">{meta.intro}</p>
                 <div className="travel-fact-card">
-                  <span className="mono-label" style={{ color: '#6b563c' }}>From the résumé</span>
+                  <span className="mono-label" style={{ color: 'var(--brand-brown)' }}>From the résumé</span>
                   <strong>{PERSONAL_CONTENT.travel.knownFact}</strong>
                 </div>
               </div>
@@ -207,14 +207,14 @@ export function InterestDetailView({
                       )}
                       <div style={{ padding: 20 }}>
                         {(entry.location || entry.date) && (
-                          <span className="mono-label" style={{ color: '#6b563c' }}>
+                          <span className="mono-label" style={{ color: 'var(--brand-brown)' }}>
                             {[entry.location, entry.date].filter(Boolean).join(' · ')}
                           </span>
                         )}
-                        <h2 style={{ fontSize: '1.35rem', marginTop: 4, color: '#252522' }}>{entry.title}</h2>
-                        <p style={{ marginTop: 10, color: '#3f3e38', lineHeight: 1.6 }}>{entry.reflection}</p>
+                        <h2 style={{ fontSize: '1.35rem', marginTop: 4, color: 'var(--brand-black)' }}>{entry.title}</h2>
+                        <p style={{ marginTop: 10, color: 'var(--brand-brown)', lineHeight: 1.6 }}>{entry.reflection}</p>
                         {entry.highlight && (
-                          <p style={{ marginTop: 10, fontSize: '0.84rem', color: '#515c43', fontWeight: 500 }}>
+                          <p style={{ marginTop: 10, fontSize: '0.84rem', color: 'var(--brand-black)', fontWeight: 500 }}>
                             Highlight: {entry.highlight}
                           </p>
                         )}
@@ -240,7 +240,7 @@ export function InterestDetailView({
                 <img src={meta.thumbnail} alt={meta.thumbnailAlt} />
               </div>
               <div className="interest-hero-text">
-                <span className="mono-label" style={{ color: '#e68389' }}>
+                <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>
                   {meta.objectTitle} · {meta.label}
                 </span>
                 <h1 id="interest-title">{meta.headline}</h1>
@@ -259,7 +259,7 @@ export function InterestDetailView({
 
             {PERSONAL_CONTENT.manchesterUnited.approvedPhotos.length > 0 && (
               <section style={{ marginTop: 36 }} aria-label="Manchester United moments gallery">
-                <span className="mono-label" style={{ color: '#e68389' }}>Moments</span>
+                <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Moments</span>
                 <div className="united-gallery">
                   {PERSONAL_CONTENT.manchesterUnited.approvedPhotos.map((photo, i) => (
                     <button
@@ -290,7 +290,7 @@ export function InterestDetailView({
               <div className="united-sections">
                 {PERSONAL_CONTENT.manchesterUnited.favoritePlayers.length > 0 && (
                   <div className="night-card">
-                    <span className="mono-label" style={{ color: '#e68389' }}>Players</span>
+                    <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Players</span>
                     <div className="composition-chips" style={{ marginTop: 10 }}>
                       {PERSONAL_CONTENT.manchesterUnited.favoritePlayers.map((p) => (
                         <span key={p} className="spec-chip">{p}</span>
@@ -300,7 +300,7 @@ export function InterestDetailView({
                 )}
                 {PERSONAL_CONTENT.manchesterUnited.favoriteMatches.length > 0 && (
                   <div className="night-card">
-                    <span className="mono-label" style={{ color: '#e68389' }}>Matches remembered</span>
+                    <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Matches remembered</span>
                     <ul className="case-bullets" style={{ marginTop: 10 }}>
                       {PERSONAL_CONTENT.manchesterUnited.favoriteMatches.map((m) => (
                         <li key={m.match}>
@@ -378,7 +378,7 @@ export function InterestDetailView({
                       {e.photoPath && <img src={e.photoPath} alt={`${e.dish} at ${e.place}`} className="journal-postcard-img" loading="lazy" />}
                       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: e.photoPath ? 12 : 0 }}>
                         <span className="mono-label">{[e.place, e.city].filter(Boolean).join(', ')}</span>
-                        {e.rating && <span className="mono-label" style={{ color: 'var(--amber)' }}>{e.rating}</span>}
+                        {e.rating && <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>{e.rating}</span>}
                       </div>
                       <h2 style={{ fontSize: '1.25rem', marginTop: 4 }}>{e.dish}</h2>
                       <p style={{ marginTop: 8, color: 'var(--text-muted)' }}>{e.reflection}</p>

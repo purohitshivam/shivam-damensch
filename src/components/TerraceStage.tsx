@@ -640,6 +640,7 @@ export function TerraceStage({
                   <span>{SITE_META.projectName}</span>
                 </div>
                 <h1 className="hero-headline">{SITE_META.heroHeadline}</h1>
+                <p className="hero-byline">{SITE_META.candidateName}</p>
                 <p className="hero-supporting">{SITE_META.supportingLine}</p>
                 <div className="hero-ctas">
                   <button type="button" className="btn-primary" onClick={onExploreCollection}>
@@ -694,6 +695,7 @@ export function TerraceStage({
                 <span>{SITE_META.projectName}</span>
               </div>
               <h1>{SITE_META.heroHeadline}</h1>
+              <p className="hero-byline" style={{ marginTop: 8 }}>{SITE_META.candidateName}</p>
               <p className="hero-supporting">{SITE_META.supportingLine}</p>
               <div className="hero-ctas">
                 <button type="button" className="btn-primary" onClick={onExploreCollection}>
@@ -779,7 +781,7 @@ export function TerraceStage({
                       width: 48,
                       height: 44,
                       border: '1px dashed var(--border-strong)',
-                      background: '#f9f3e6',
+                      background: 'var(--brand-ivory)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -879,7 +881,7 @@ export function TerraceStage({
                     </div>
                     <span className="mono-label">{item.objectTitle}</span>
                     <strong style={{ fontSize: '0.98rem', lineHeight: 1.2 }}>{item.label}</strong>
-                    <span style={{ fontSize: '0.78rem', color: 'var(--amber)' }}>{item.microcopy}</span>
+                    <span style={{ fontSize: '0.78rem', color: 'var(--brand-orange)' }}>{item.microcopy}</span>
                   </button>
                 ))}
               </div>
