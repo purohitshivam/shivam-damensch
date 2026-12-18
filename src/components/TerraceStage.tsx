@@ -641,7 +641,6 @@ export function TerraceStage({
                 </div>
                 <h1 className="hero-headline">{SITE_META.heroHeadline}</h1>
                 <p className="hero-supporting">{SITE_META.supportingLine}</p>
-                <p className="hero-secondary">{SITE_META.secondaryLine}</p>
                 <div className="hero-ctas">
                   <button type="button" className="btn-primary" onClick={onExploreCollection}>
                     {SITE_META.primaryCta}
@@ -696,7 +695,6 @@ export function TerraceStage({
               </div>
               <h1>{SITE_META.heroHeadline}</h1>
               <p className="hero-supporting">{SITE_META.supportingLine}</p>
-              <p className="hero-secondary">{SITE_META.secondaryLine}</p>
               <div className="hero-ctas">
                 <button type="button" className="btn-primary" onClick={onExploreCollection}>
                   {SITE_META.primaryCta}
@@ -911,7 +909,6 @@ export function TerraceStage({
                 <strong>₹80L/mo</strong> Furlenco Store
               </span>
             </div>
-            <span className="mono-label">Masters’ Union PGP · Verified résumé figures only</span>
           </div>
         </div>
       )}

@@ -157,9 +157,6 @@ export function CaseStudyView({
                 <li key={pt}>{pt}</li>
               ))}
             </ul>
-            <p className="chart-caption" style={{ color: 'var(--olive)' }}>
-              {caseStudy.damenschHypothesis.caveat}
-            </p>
           </div>
         </section>
 

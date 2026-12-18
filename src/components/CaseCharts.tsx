@@ -27,7 +27,6 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
               <span className="mono-label">Reported ARPU comparison</span>
               <h4 style={{ fontSize: '1.05rem', marginTop: 3 }}>₹4,300 → ₹5,400 (+25.6% calculated)</h4>
             </div>
-            <span className="badge-tag verified">Verified values only</span>
           </div>
           <svg
             viewBox="0 0 560 190"
@@ -108,7 +107,6 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
                 <span className="mono-label">Inside-sales conversion rate</span>
                 <h4 style={{ fontSize: '1.05rem', marginTop: 3 }}>7% → 15% (+8 percentage points)</h4>
               </div>
-              <span className="badge-tag verified">Verified values only</span>
             </div>
             <svg
               viewBox="0 0 560 165"
@@ -187,7 +185,6 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
                 <span className="mono-label">UNLMTD subscriptions</span>
                 <h4 style={{ fontSize: '1.05rem', marginTop: 3 }}>50 → 800 subscriptions (reported scale)</h4>
               </div>
-              <span className="badge-tag verified">Verified values only</span>
             </div>
             <svg
               viewBox="0 0 560 165"
@@ -353,7 +350,6 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
                 <span className="mono-label">Reported asset utilisation</span>
                 <h4 style={{ fontSize: '1.05rem', marginTop: 3 }}>90% across ₹20 Cr assets</h4>
               </div>
-              <span className="badge-tag verified">Verified summary</span>
             </div>
             <div
               role="progressbar"

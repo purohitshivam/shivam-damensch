@@ -22,9 +22,6 @@ export function CollectionIndex({
             <span className="mono-label">The Collection · Direct-access index</span>
             <h2 id="collection-heading">Six competencies, verified by evidence.</h2>
           </div>
-          <p>
-            Every piece on the line opens a structured case study separating verified résumé outcomes from proposed DaMENSCH applications.
-          </p>
         </div>
 
         <div className="collection-grid">

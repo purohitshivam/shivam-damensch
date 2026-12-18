@@ -366,9 +366,7 @@ export function App() {
           aria-label={isDay ? 'Shivam Purohit — Return to daytime terrace' : 'Shivam Purohit — Return to After Hours terrace'}
         >
           <span className="brand-mark-name">{SITE_META.candidateName}</span>
-          <span className="brand-mark-sub">
-            {isDay ? 'For DaMENSCH · Brand & Growth' : 'After Hours · Personal'}
-          </span>
+          {!isDay && <span className="brand-mark-sub">After Hours · Personal</span>}
         </button>
 
         {/* Mode-appropriate desktop navigation */}
@@ -664,7 +662,7 @@ export function App() {
             <strong className="footer-title" style={{ display: 'block', marginBottom: 4 }}>
               {isDay ? `${SITE_META.projectName} — ${SITE_META.candidateName}` : `After Hours — ${SITE_META.candidateName}`}
             </strong>
-            <p>{isDay ? SITE_META.footerDisclosure : AFTER_HOURS_HERO.footerDisclosure}</p>
+            {!isDay && <p>{AFTER_HOURS_HERO.footerDisclosure}</p>}
           </div>
           <div className="footer-links">
             {isDay ? (
