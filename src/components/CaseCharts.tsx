@@ -321,7 +321,7 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
             <span className="badge-tag verified">Live artifact</span>
           </div>
           <p style={{ fontSize: '0.92rem', color: 'var(--charcoal-soft)', lineHeight: 1.6 }}>
-            Rather than sending a static slide deck, this portfolio translates DaMENSCH’s core premise — thoughtful everyday essentials engineered from the inside out — into a tactile Indian golden-hour rooftop editorial. Each garment represents a verified business competency; the laundry basket holds prospective growth hypotheses; the woven care label unfolds into a 90-day operating plan.
+            Rather than sending a static slide deck, this portfolio translates DaMENSCH’s core premise — thoughtful everyday essentials engineered from the inside out — into a tactile Indian golden-hour rooftop editorial. Each garment represents a verified business competency, the woven care label unfolds into a 90-day operating plan, and switching to After Hours reveals the personal world beyond the numbers.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 16 }}>
             <div style={{ padding: 12, background: 'var(--ivory)', borderRadius: 4, border: '1px solid var(--border)' }}>

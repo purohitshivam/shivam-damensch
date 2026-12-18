@@ -1,18 +1,18 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Moon } from 'lucide-react';
 import { CASE_STUDIES, type GarmentId } from '../data/portfolio';
 
 interface CollectionIndexProps {
   onSelectCase: (id: GarmentId) => void;
-  onOpenGrowthLab: () => void;
   onOpenFirst90Days: () => void;
   onOpenAbout: () => void;
+  onSwitchToAfterHours: () => void;
 }
 
 export function CollectionIndex({
   onSelectCase,
-  onOpenGrowthLab,
   onOpenFirst90Days,
   onOpenAbout,
+  onSwitchToAfterHours,
 }: CollectionIndexProps) {
   return (
     <section id="collection" className="page-section linen-surface" aria-labelledby="collection-heading">
@@ -57,16 +57,7 @@ export function CollectionIndex({
           ))}
         </div>
 
-        <div className="companion-grid">
-          <button type="button" className="companion-card" onClick={onOpenGrowthLab}>
-            <span className="mono-label">The Basket · Proposed</span>
-            <h3>Growth Lab</h3>
-            <p>Six prospective experiments for DaMENSCH, complete with guardrails and an editable ICE prioritizer.</p>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.84rem', fontWeight: 500, marginTop: 'auto', paddingTop: 8 }}>
-              Open Growth Lab <ArrowRight size={14} />
-            </span>
-          </button>
-
+        <div className="companion-grid companion-grid-two">
           <button type="button" className="companion-card" onClick={onOpenFirst90Days}>
             <span className="mono-label">Care Label · Plan</span>
             <h3>First 90 Days</h3>
@@ -83,6 +74,15 @@ export function CollectionIndex({
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.84rem', fontWeight: 500, marginTop: 'auto', paddingTop: 8 }}>
               View profile <ArrowRight size={14} />
             </span>
+          </button>
+        </div>
+
+        <div className="after-hours-nudge">
+          <span>Want to meet the person behind the numbers?</span>
+          <button type="button" className="after-hours-nudge-btn" onClick={onSwitchToAfterHours}>
+            <Moon size={14} aria-hidden="true" />
+            Meet me after hours
+            <ArrowRight size={14} aria-hidden="true" />
           </button>
         </div>
       </div>

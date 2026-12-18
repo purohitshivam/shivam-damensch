@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "notesForDeveloper": "Populate only with Shivam-approved factual content and approved media. Empty arrays are intentional. Hide empty optional blocks on the public site. The example fields below are documentation, not content.",
+  "profile": {
+    "name": "Shivam Purohit",
+    "personalHeadline": "Life beyond the numbers.",
+    "personalIntro": "The places I go, the stories I love, the music I listen to and the moments I collect."
+  },
+  "travel": {
+    "title": "The places I go.",
+    "intro": "Travel and trekking are part of how I explore the world.",
+    "knownFact": "Completed three major trekking expeditions.",
+    "entries": [],
+    "entryFields": ["title", "location", "date", "reflection", "photoPaths", "highlight", "tags"]
+  },
+  "manchesterUnited": {
+    "title": "17 years. One club.",
+    "intro": "A Manchester United fan for 17 years.",
+    "fanYears": 17,
+    "memories": [],
+    "favoritePlayers": [],
+    "favoriteMatches": [],
+    "approvedPhotos": [],
+    "memoryFields": ["title", "date", "personalReflection", "photoPath"]
+  },
+  "food": {
+    "title": "Good food, good stories.",
+    "intro": "Food is one of my personal interests.",
+    "entries": [],
+    "entryFields": ["dish", "place", "city", "category", "date", "reflection", "recommendation", "rating", "photoPath"]
+  },
+  "photography": {
+    "title": "Through my lens.",
+    "intro": "I like capturing everyday moments.",
+    "photos": [],
+    "photoFields": ["imagePath", "title", "alt", "category", "optionalLocation", "optionalYear", "caption"]
+  },
+  "music": {
+    "title": "On repeat.",
+    "intro": "Rap and hip-hop are part of my listening habits, and I have experimented with making music through AI.",
+    "playlists": [],
+    "favoriteArtists": [],
+    "approvedOriginalAudio": [],
+    "playlistFields": ["title", "platform", "approvedUrl", "description"],
+    "audioFields": ["title", "audioPath", "artPath", "description", "rightsConfirmed"]
+  },
+  "movies": {
+    "title": "Stories that stay with me.",
+    "intro": "I enjoy movies and storytelling.",
+    "favoriteFilms": [],
+    "favoriteDirectors": [],
+    "recommendationLists": [],
+    "filmFields": ["title", "year", "director", "reflection", "rating", "approvedArtPath", "officialLink"]
+  }
+}

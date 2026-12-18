@@ -1,8 +1,7 @@
 import type { CSSProperties } from 'react';
-import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import {
   CASE_STUDIES,
-  GROWTH_EXPERIMENTS,
   getCaseById,
   type CaseStudy,
   type GarmentId,
@@ -13,20 +12,17 @@ interface CaseStudyViewProps {
   caseStudy: CaseStudy;
   onBack: () => void;
   onSelectCase: (id: GarmentId) => void;
-  onOpenGrowthLab: () => void;
 }
 
 export function CaseStudyView({
   caseStudy,
   onBack,
   onSelectCase,
-  onOpenGrowthLab,
 }: CaseStudyViewProps) {
   const idx = CASE_STUDIES.findIndex((c) => c.id === caseStudy.id);
   const prev = CASE_STUDIES[(idx - 1 + CASE_STUDIES.length) % CASE_STUDIES.length];
   const next = CASE_STUDIES[(idx + 1) % CASE_STUDIES.length];
   const relatedCases = caseStudy.relatedIds.map(getCaseById);
-  const relatedLabs = GROWTH_EXPERIMENTS.filter((e) => caseStudy.relatedLabIds.includes(e.id));
 
   return (
     <article
@@ -164,23 +160,6 @@ export function CaseStudyView({
             <p className="chart-caption" style={{ color: 'var(--olive)' }}>
               {caseStudy.damenschHypothesis.caveat}
             </p>
-            {relatedLabs.length > 0 && (
-              <div style={{ marginTop: 16, paddingTop: 14, borderTop: '1px solid rgba(81,92,67,0.2)', display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-                <span className="mono-label">Related Growth Lab tests:</span>
-                {relatedLabs.map((lab) => (
-                  <button
-                    key={lab.id}
-                    type="button"
-                    className="back-btn"
-                    style={{ fontSize: '0.78rem', padding: '5px 11px' }}
-                    onClick={onOpenGrowthLab}
-                  >
-                    <Sparkles size={12} />
-                    {lab.title}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
         </section>
 

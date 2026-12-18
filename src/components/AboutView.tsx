@@ -1,19 +1,91 @@
-import { ArrowLeft, ArrowUpRight, FileText, Mail, Printer } from 'lucide-react';
-import { ABOUT_DATA, CASE_STUDIES, CONTACT_CONFIG, type GarmentId } from '../data/portfolio';
+import { ArrowLeft, ArrowUpRight, FileText, Mail, Printer, Sun } from 'lucide-react';
+import { ABOUT_DATA, CASE_STUDIES, CONTACT_CONFIG, type GarmentId, type InterestId, type SiteMode } from '../data/portfolio';
+import { PERSONAL_INTERESTS, PERSONAL_PROFILE } from '../data/personal';
 
 interface AboutViewProps {
+  mode: SiteMode;
   onBack: () => void;
   onSelectCase: (id: GarmentId) => void;
-  onOpenGrowthLab: () => void;
   onOpenFirst90Days: () => void;
+  onSelectInterest: (id: InterestId) => void;
+  onSwitchMode: (mode: SiteMode) => void;
 }
 
 export function AboutView({
+  mode,
   onBack,
   onSelectCase,
-  onOpenGrowthLab,
   onOpenFirst90Days,
+  onSelectInterest,
+  onSwitchMode,
 }: AboutViewProps) {
+  if (mode === 'night') {
+    return (
+      <section className="view-shell night-view-shell" aria-labelledby="about-night-title">
+        <div className="view-container">
+          <div className="view-topbar">
+            <button type="button" className="back-btn" onClick={onBack}>
+              <ArrowLeft size={15} />
+              Back to terrace
+            </button>
+            <span className="mono-label">After Hours · About</span>
+          </div>
+
+          <header className="about-hero">
+            <div>
+              <span className="mono-label">Beyond the desk</span>
+              <h1 id="about-night-title" style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.2rem)', marginTop: 8 }}>
+                {PERSONAL_PROFILE.name}
+              </h1>
+              <p style={{ fontSize: '1.12rem', color: 'var(--text-primary)', fontWeight: 500, marginTop: 14, maxWidth: '52ch' }}>
+                {PERSONAL_PROFILE.personalIntro}
+              </p>
+              <p style={{ fontSize: '0.96rem', color: 'var(--text-muted)', marginTop: 14, maxWidth: '58ch', lineHeight: 1.65 }}>
+                Outside of strategy, numbers, and growth reviews, this terrace is where the rest of life lives — three major trekking expeditions, 17 years of supporting Manchester United, capturing everyday moments on camera, listening to rap and hip-hop, experimenting with AI music, sharing good food, and watching films that linger long after the credits roll.
+              </p>
+              <div style={{ marginTop: 22 }}>
+                <button type="button" className="btn-secondary" onClick={() => onSwitchMode('day')}>
+                  <Sun size={15} aria-hidden="true" />
+                  Switch to By Day (professional view)
+                </button>
+              </div>
+            </div>
+
+            <aside className="about-card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <span className="mono-label">Connect</span>
+              <a
+                href={CONTACT_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+                style={{ justifyContent: 'space-between' }}
+              >
+                LinkedIn Profile
+                <ArrowUpRight size={16} />
+              </a>
+              <div style={{ paddingTop: 12, borderTop: '1px solid var(--border)' }}>
+                <span className="mono-label">Six corners of this terrace</span>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
+                  {PERSONAL_INTERESTS.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className="night-index-link"
+                      onClick={() => onSelectInterest(item.id)}
+                    >
+                      <span>{item.label}</span>
+                      <span className="mono-label">{item.objectTitle} →</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </aside>
+          </header>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="view-shell linen-surface" aria-labelledby="about-title">
       <div className="view-container">
@@ -104,7 +176,7 @@ export function AboutView({
         {/* Compact case-study index */}
         <section style={{ padding: '36px 0', borderBottom: '1px solid var(--border)' }}>
           <span className="mono-label">Direct index · 30-second scan</span>
-          <h2 style={{ fontSize: '1.5rem', margin: '6px 0 18px' }}>Case studies &amp; strategy plans</h2>
+          <h2 style={{ fontSize: '1.5rem', margin: '6px 0 18px' }}>Case studies &amp; working plan</h2>
           <div style={{ overflowX: 'auto', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6 }}>
             <table className="recruiter-index-table">
               <thead>
@@ -135,17 +207,6 @@ export function AboutView({
                     </td>
                   </tr>
                 ))}
-                <tr>
-                  <td className="mono-num">GL</td>
-                  <td><strong>Growth Lab</strong></td>
-                  <td style={{ color: 'var(--charcoal-muted)', fontSize: '0.84rem' }}>Proposed for DaMENSCH</td>
-                  <td className="mono-num" style={{ color: 'var(--charcoal-soft)' }}>6 hypotheses + ICE prioritizer</td>
-                  <td className="no-print">
-                    <button type="button" className="nav-link" style={{ fontSize: '0.8rem' }} onClick={onOpenGrowthLab}>
-                      Open →
-                    </button>
-                  </td>
-                </tr>
                 <tr>
                   <td className="mono-num">90D</td>
                   <td><strong>First 90 Days</strong></td>

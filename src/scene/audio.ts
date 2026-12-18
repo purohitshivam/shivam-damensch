@@ -1,15 +1,29 @@
+import type { SiteMode } from '../data/portfolio';
+
 /**
- * Ultra-lightweight, opt-in Web Audio ambient breeze synthesizer.
+ * Ultra-lightweight, opt-in Web Audio ambient rooftop breeze synthesizer.
+ * Adapts gently between By Day (brighter breeze + distant birds) and
+ * After Hours (warmer, deeper evening breeze + soft distant night ambiance).
  * Default OFF. Never autoplays. Fades smoothly in/out when toggled by the user.
  */
 export class AmbientAudio {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
-  private birdTimer: number | null = null;
+  private filter: BiquadFilterNode | null = null;
+  private ambientTimer: number | null = null;
   private enabled = false;
+  private mode: SiteMode = 'day';
 
   public isEnabled(): boolean {
     return this.enabled;
+  }
+
+  public setMode(next: SiteMode): void {
+    this.mode = next;
+    if (this.ctx && this.filter) {
+      const now = this.ctx.currentTime;
+      this.filter.frequency.setTargetAtTime(next === 'night' ? 230 : 340, now, 0.8);
+    }
   }
 
   public setEnabled(next: boolean): void {
@@ -57,8 +71,9 @@ export class AmbientAudio {
 
         const filter = this.ctx.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.frequency.value = 340;
+        filter.frequency.value = this.mode === 'night' ? 230 : 340;
         filter.Q.value = 0.7;
+        this.filter = filter;
 
         // Very slow LFO modulating wind tone
         const lfo = this.ctx.createOscillator();
@@ -88,19 +103,42 @@ export class AmbientAudio {
         this.masterGain.gain.exponentialRampToValueAtTime(0.42, now + 1.2);
       }
 
-      this.scheduleDistantBird();
+      this.scheduleAmbientAccent();
     } catch {
       this.enabled = false;
     }
   }
 
-  private scheduleDistantBird(): void {
+  private scheduleAmbientAccent(): void {
     if (!this.enabled) return;
-    const delay = 5200 + Math.random() * 6800;
-    this.birdTimer = window.setTimeout(() => {
-      this.playSoftChirp();
-      this.scheduleDistantBird();
+    const delay = this.mode === 'night' ? 6800 + Math.random() * 8200 : 5200 + Math.random() * 6800;
+    this.ambientTimer = window.setTimeout(() => {
+      if (this.mode === 'night') {
+        this.playSoftNightPulse();
+      } else {
+        this.playSoftChirp();
+      }
+      this.scheduleAmbientAccent();
     }, delay);
+  }
+
+  private playSoftNightPulse(): void {
+    if (!this.ctx || !this.masterGain || !this.enabled) return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(3850, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    for (let i = 0; i < 3; i++) {
+      const s = now + i * 0.08;
+      gain.gain.linearRampToValueAtTime(0.007, s + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, s + 0.065);
+    }
+    osc.connect(gain);
+    gain.connect(this.masterGain);
+    osc.start(now);
+    osc.stop(now + 0.28);
   }
 
   private playSoftChirp(): void {
@@ -130,9 +168,9 @@ export class AmbientAudio {
   }
 
   private stop(): void {
-    if (this.birdTimer !== null) {
-      window.clearTimeout(this.birdTimer);
-      this.birdTimer = null;
+    if (this.ambientTimer !== null) {
+      window.clearTimeout(this.ambientTimer);
+      this.ambientTimer = null;
     }
     if (this.ctx && this.masterGain) {
       const now = this.ctx.currentTime;

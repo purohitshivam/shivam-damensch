@@ -1,124 +1,132 @@
-# Growth, From the Inside Out — Shivam Purohit
+# By Day / After Hours — Shivam Purohit × DaMENSCH (V2)
 
-An interactive, editorial personal portfolio built for the **Brand & Growth — Chief of Staff** opportunity at **DaMENSCH**.
+> **One terrace. Two sides of Shivam.**  
+> **By Day:** *Growth, From the Inside Out* — an interactive portfolio tailored for the **Brand & Growth — Chief of Staff** opportunity at **DaMENSCH**.  
+> **After Hours:** *Life beyond the numbers* — the companion personal terrace introducing the individual behind the work.
 
-> **Disclosure:** This is an independent portfolio concept and **not** an official DaMENSCH website, partnership, or e-commerce store. All garment illustrations are original, unbranded assets. No shopping cart, pricing, or checkout flows are included.
+> **Disclosure:** This is an independent personal portfolio concept and **not** an official DaMENSCH or Manchester United website, affiliation, or e-commerce store. All garments and terrace scene props are original, unbranded illustrative artwork. No shopping cart, pricing, login, backend, or tracking is included.
 
-## Highlights
+## What Changed in V2
 
-- **Interactive Golden-Hour Terrace (WebGL + 2D Fallback):** A custom lightweight WebGL renderer drives a shared continuous wind field (multi-frequency breeze + eased gust pulses + damped pointer influence) across:
-  - Six independently selectable garments on a subdivided 26×26 cloth mesh with pinned top clothespins tracking an animated weighted catenary rope and subtle analytical fold shading.
-  - Distinct fabric weights/stiffness (heavier vest and tee vs lighter trunks, boxers, and socks).
-  - Grounded potted areca palm with stationary pot/soil/trunk and fluttering frond tips, plus right-edge-anchored cascading bougainvillea.
-  - Directionally consistent golden-hour shadows and soft elliptical contact shadows.
-  - Graceful automatic fallback to a layered 2D HTML/CSS composition if WebGL is unavailable or loses context.
-- **Six Verified Competency Case Studies:** Each garment maps to a business competency backed strictly by verified résumé evidence, clearly separated from proposed DaMENSCH hypotheses:
-  1. `01 · The Revenue Trunk` — Revenue & Monetisation (`2× subscriptions`, `₹4,300 → ₹5,400 ARPU`, `₹5 Cr inventory unlocked`)
-  2. `02 · The Conversion Boxer Brief` — Conversion & Customer Growth (`7% → 15% CVR`, `+8 pp`)
-  3. `03 · The Transformation Vest` — Business Transformation (`50 → 800 subscriptions`, interactive conceptual operating model)
-  4. `04 · The Strategy Boxer` — Strategy & Operations (Rapido `7–10% G2N`, Yocket `80% delivery cost reduction` — separated company cards)
-  5. `05 · The Brand Tee` — Brand, GTM & Creativity (`₹80L/mo Furlenco Store`, plus this portfolio as the featured creative concept)
-  6. `06 · The Insight Socks` — Analytics & Business Intelligence (`90% asset utilisation` across `₹20 Cr`, `17+ cities`, conceptual KPI tree)
-- **Growth Lab (Woven Basket):** Six prospective DaMENSCH experiment cards plus a working editable **ICE Prioritizer** (`Impact × Confidence × Ease`, 1–5 inputs, live ranking, reset button; initial scores explicitly labeled illustrative).
-- **First 90 Days (Woven Care Label):** Tactile stitched care label unfolding into a proposed 3-phase plan (`Diagnose`, `Experiment`, `Scale`) with deliverables, decision gates, and stepped/expanded views.
-- **Fast Recruiter View (About):** Concise bio, role history timeline, compact direct-access index table, LinkedIn link, and recruiter-friendly `@media print` styling.
-- **Accessibility & Controls:** Semantic keyboard-navigable button overlays synchronized with the stage, Escape & browser Back/Forward support with focus restore, hash-based shareable routes (`#/case/trunks`, `#/growth-lab`, etc.), `prefers-reduced-motion` support + manual **Motion off** toggle, and opt-in synthesized ambient breeze audio (**default OFF**, never autoplays).
+- **Removed Growth Lab completely:** Removed the Growth Lab header/footer links, direct-access card, case-study links, experiment cards, ICE prioritizer, CSS, and data module entries. Old `#/growth-lab` bookmarks gracefully redirect to `#/` (By Day terrace) via `history.replaceState`.
+- **Woven basket is now decorative:** Kept visually on the daytime terrace floor with its grounded contact shadow; removed its pill, hover/click handlers, tooltip, focus, and button semantics. It eases away discreetly when transitioning to After Hours.
+- **Persistent By Day / After Hours mode switcher:** Two-state segmented pill (Sun + By Day / Moon + After Hours) with a sliding active indicator, visible in the header on both desktop and mobile without opening the menu. The root URL `#/` **always** opens in **By Day** mode (never auto-switched by OS theme or clock).
+- **Reversible Day ↔ Night terrace transition (~1.55s):** Driven by a single continuous `nightProgress` scalar inside the existing WebGL `requestAnimationFrame` loop (safely interruptible on rapid toggles; instant in reduced-motion mode). Crossfades registered day/night plates, palm, and bougainvillea; keeps the A-frame rack anchored at the exact same coordinates; lifts away day garments; unfurls the outdoor retractable projector screen downward from its fixed roller; progressively warms up animated sagging festoon string lights; and brings in the woven jute rug and six personal props with grounded contact shadows.
+- **Six After Hours personal experiences + My World index:**
+  - `Travel` (`#/after-hours/travel`) — *The Suitcase* (editorial journal with warm ivory paper accent)
+  - `Manchester United` (`#/after-hours/united`) — *The Red Corner* (`17 years. One club.`, muted United Red `#A42D35` accent)
+  - `Food` (`#/after-hours/food`) — *The Table* (personal menu / food diary with automatic category filters once populated)
+  - `Photography` (`#/after-hours/photography`) — *Through My Lens* (shutter-curtain reveal, viewfinder frame, full-screen keyboard lightbox)
+  - `Music` (`#/after-hours/music`) — *On Repeat* (interactive spinning vinyl disc + real `<audio>` controls only for approved supplied tracks)
+  - `Movies` (`#/after-hours/movies`) — *The Screening Room* (dimmed screening canvas; projector stand + retractable screen form one combined keyboard focus target)
+- **Mode-aware About, Navigation, Footer & Ambience:** Switching modes transforms the entire site palette (`#101827` midnight, `#25354D` blue hour, `#D9A459` amber, `#EDE3D4` warm ivory, `#A42D35` United Red), navigation, below-the-fold index, footer, page `<title>`, and opt-in synthesized ambient breeze (still **default OFF**, never autoplays, never silently enabled on switch).
+
+## Routes & Deep Links (Static-Host Friendly)
+
+| Hash / Query | Mode | Destination |
+| --- | --- | --- |
+| `#/` (root) | By Day | Daytime interactive terrace + The Collection |
+| `#/collection` | By Day | Scrolls directly to The Collection index |
+| `#/case/:id` | By Day | Case study (`trunks`, `briefs`, `vest`, `boxers`, `tee`, `socks`) |
+| `#/first-90-days` | By Day | Unfolded First 90 Days care label |
+| `#/about` | By Day | Fast recruiter view (printable) |
+| `#/growth-lab` | By Day | Retired — redirects cleanly to `#/` |
+| `#/after-hours` or `?mode=after-hours` | After Hours | Evening interactive terrace + My World |
+| `#/after-hours/my-world` | After Hours | Scrolls directly to My World 3×2 index |
+| `#/after-hours/:id` | After Hours | Personal section (`travel`, `united`, `food`, `photography`, `music`, `movies`) |
+| `#/after-hours/about` | After Hours | Personal About note |
 
 ## Project Structure
 
 ```text
-├── references/                 # Original untouched visual reference sheets (not modified)
+├── personal-content-template.json   # Reference schema for personal content
+├── references/                      # Original untouched visual reference sheets
+│   ├── 01..04-*.png                 # V1 By Day references
+│   └── after-hours/                 # V2 After Hours references
 ├── scripts/
-│   └── process-assets.mjs      # Sharp script: extracts, defringes, splits rack, outputs WebP
-├── public/assets/              # Optimized production WebP assets with alpha
+│   ├── process-assets.mjs           # Extracts/optimizes By Day WebP assets
+│   └── process-night-assets.mjs     # Extracts/optimizes After Hours WebP assets
+├── public/assets/
+│   ├── *.webp                       # Optimized By Day assets
+│   └── night/*.webp                 # Optimized After Hours assets (lazy-preloaded after day)
 ├── src/
-│   ├── data/portfolio.ts       # Typed content module (facts separated from hypotheses)
+│   ├── data/
+│   │   ├── portfolio.ts             # Verified résumé evidence, 6 cases, 90-day plan, contact config
+│   │   └── personal.ts              # After Hours metadata & editable content arrays
 │   ├── scene/
-│   │   ├── config.ts           # Normalized stage coordinates, peg anchors, fabric physics
-│   │   ├── wind.ts             # Shared wind simulation & catenary rope math
-│   │   ├── webglRenderer.ts    # Custom WebGL 2.5D cloth/foliage/shadow/rope renderer
-│   │   └── audio.ts            # Optional Web Audio API ambient breeze (default OFF)
+│   │   ├── config.ts                # Normalized stage coords (day + night registered to 1672×941)
+│   │   ├── wind.ts                  # Shared continuous wind field & catenary math
+│   │   ├── webglRenderer.ts         # Unified WebGL renderer (day + night + transition)
+│   │   └── audio.ts                 # Optional opt-in Web Audio ambient breeze (default OFF)
 │   ├── components/
-│   │   ├── TerraceStage.tsx    # Desktop WebGL stage + 2D fallback + mobile carousel
-│   │   ├── CollectionIndex.tsx # Accessible below-the-fold direct-access index
-│   │   ├── CaseStudyView.tsx   # Editorial case study view
-│   │   ├── CaseCharts.tsx      # Honest SVG charts & interactive conceptual diagrams
-│   │   ├── GrowthLabView.tsx   # 6 experiments + live ICE prioritizer
-│   │   ├── First90DaysView.tsx # Unfolded care-label 90-day plan
-│   │   └── AboutView.tsx       # Fast recruiter summary & printable view
-│   ├── styles/global.css       # Palette tokens, typography, responsive & print styles
-│   ├── App.tsx                 # Hash router, transitions, header/footer, accessibility
-│   └── main.tsx                # Entry point
+│   │   ├── TerraceStage.tsx         # Unified desktop WebGL stage + 2D fallback + mobile carousels
+│   │   ├── CollectionIndex.tsx      # By Day 6-case index + First 90 Days / About
+│   │   ├── MyWorldIndex.tsx         # After Hours 3×2 personal index
+│   │   ├── CaseStudyView.tsx        # Professional case study view
+│   │   ├── CaseCharts.tsx           # Honest verified SVG charts & conceptual diagrams
+│   │   ├── InterestDetailView.tsx   # 6 bespoke After Hours personal panels + lightbox + audio
+│   │   ├── First90DaysView.tsx      # Unfolded care-label 90-day plan
+│   │   └── AboutView.tsx            # Mode-aware About (recruiter view in Day, personal note in Night)
+│   ├── styles/
+│   │   ├── global.css               # Base tokens, typography, By Day layout & print CSS
+│   │   └── after-hours.css          # Mode switcher, night palette tokens, After Hours panels
+│   ├── App.tsx                      # Mode state, hash router, transitions, header/footer
+│   └── main.tsx
 ├── index.html
 ├── package.json
 └── vite.config.ts
 ```
 
+## How to Add Your Personal Content & Media
+
+All After Hours entries live in **`src/data/personal.ts`** inside `PERSONAL_CONTENT` (matching `personal-content-template.json`). Empty arrays are intentionally hidden — add only genuine, approved entries and media.
+
+Suggested folder for approved personal media (strip unnecessary EXIF/GPS metadata before publishing):
+- `public/media/personal/travel/`
+- `public/media/personal/united/`
+- `public/media/personal/food/`
+- `public/media/personal/photography/`
+- `public/media/personal/music/` (approved original/AI `.mp3` or `.m4a` only)
+- `public/media/personal/movies/` (approved artwork only)
+
+Example — adding a photograph in `src/data/personal.ts`:
+```ts
+photography: {
+  photos: [
+    {
+      imagePath: '/media/personal/photography/monsoon-lane.webp',
+      title: 'After the rain',
+      alt: 'Wet cobblestone street reflecting evening streetlights',
+      optionalYear: '2025',
+      caption: 'Caught on the walk back after a heavy shower.',
+    },
+  ],
+},
+```
+
+To add a public email or approved résumé PDF, update `CONTACT_CONFIG` in **`src/data/portfolio.ts`** (both default to `null` until confirmed).
+
 ## Local Development
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. (Optional) Re-extract/optimize WebP assets from references/
-npm run assets:process
-
-# 3. Start local dev server
-npm run dev
-
-# 4. Lint, typecheck, and build for production
-npm run lint
-npm run build
-
-# 5. Preview the production build locally
-npm run preview
+npm run dev                  # Local dev server
+npm run assets:process       # (Optional) Re-extract By Day WebP assets
+npm run assets:process:night # (Optional) Re-extract After Hours WebP assets
+npm run lint                 # ESLint check
+npm run build                # TypeScript check + production Vite build
+npm run preview              # Preview dist/ locally
 ```
 
-## Deployment (Static Hosting)
+## Deployment (Vercel)
 
-Because the app uses hash routing (`#/case/...`) and has no backend, database, or environment secrets, it deploys cleanly to any static host.
-
-### Option A — Vercel (Recommended)
-1. Push this repository to GitHub/GitLab/Bitbucket (or run `npx vercel` from the project folder).
-2. Import the project in Vercel — it auto-detects **Vite**:
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-3. Deploy. No rewrite rules are required for direct hash links.
-
-### Option B — Netlify / Cloudflare Pages / GitHub Pages
+Preserves the existing Vite static Vercel configuration:
 - **Build Command:** `npm run build`
-- **Publish Directory:** `dist`
-- *(For GitHub Pages on a subpath like `/repo-name/`, set `base: '/repo-name/'` in `vite.config.ts`.)*
+- **Output Directory:** `dist`
+- No server rewrite rules or environment variables are required.
 
-## How to Update Content, Contact & Résumé
+## Asset Inventory & Provenance
 
-All text, metrics, case studies, experiments, and contact settings live in a single typed file: **`src/data/portfolio.ts`**.
-
-- **Add public email / approved résumé:** Edit `CONTACT_CONFIG`:
-  ```ts
-  export const CONTACT_CONFIG = {
-    linkedinUrl: 'https://www.linkedin.com/in/purohitshivam98',
-    email: 'your-approved-email@example.com', // replace null to display
-    phone: null,                              // keep null unless intentionally public
-    approvedResumeUrl: '/resume.pdf',         // place approved PDF in public/resume.pdf
-  };
-  ```
-- **Update metrics or narrative:** Edit `CASE_STUDIES`, `GROWTH_EXPERIMENTS`, `NINETY_DAY_PLAN`, or `ABOUT_DATA` in `src/data/portfolio.ts`. Keep verified résumé evidence separate from `damenschHypothesis`.
-- **Add personal creative projects (Case 05):** Once approved visuals exist, place optimized images in `public/assets/` and add them to the `creative-gtm` branch in `src/components/CaseCharts.tsx`.
-
-## Asset Provenance
-
-All production assets in `public/assets/` were derived from the four supplied reference files in `references/` (which remain untouched) via `scripts/process-assets.mjs`:
-- `terrace-plate.webp` & `terrace-plate-mobile.webp` ← `02-clean-terrace-plate.png`
-- `garment-*.webp` (6 files) ← `03-garment-reference-sheet.png` (cropped per grid cell, alpha-trimmed, gently defringed)
-- `prop-palm.webp`, `prop-bougainvillea.webp`, `prop-basket.webp` ← `04-environment-props-sheet.png`
-- `prop-rack-left.webp`, `prop-rack-bar.webp`, `prop-rack-right.webp` ← `04-environment-props-sheet.png` (two static horizontal ropes removed programmatically; split into 3 parts so the rack widens cleanly without distorting A-frame leg thickness)
-- `01-terrace-hero-reference.png` was used strictly as a framing/lighting visual target and is **not** embedded in the live scene.
-- The animated clothesline rope, contact shadows, projected directional shadows, and woven "First 90 Days" care label are rendered procedurally in code.
-
-## Items Pending Candidate Verification Before Sharing Publicly
-
-- Confirm exact public contact email and whether to host an approved public résumé PDF.
-- Confirm exact timeline/cadence for the UNLMTD `50 → 800 subscriptions` milestone if you want a period attached.
-- Verify exact wording and attribution boundaries for `2× subscriptions`, `₹4,300 → ₹5,400 ARPU`, `₹5 Cr inventory unlock`, Rapido `7–10% G2N`, Yocket `80% delivery cost reduction`, and `₹80L` monthly Furlenco Store revenue against your final submitted résumé and the official DaMENSCH JD.
-- Supply verified screenshots/assets if you want personal creative projects (SpaceSync, Floopee, Float, photography, AI music) displayed inside Case 05.
+- **By Day (`public/assets/`):** `terrace-plate.webp`, `terrace-plate-mobile.webp`, 6 `garment-*.webp`, `prop-palm.webp`, `prop-bougainvillea.webp`, `prop-basket.webp`, `prop-rack-left.webp`, `prop-rack-bar.webp`, `prop-rack-right.webp` (derived from `references/02..04-*.png` via `scripts/process-assets.mjs`).
+- **After Hours (`public/assets/night/`):** `terrace-plate.webp`, `terrace-plate-mobile.webp`, `prop-suitcase.webp`, `prop-united.webp`, `prop-food.webp`, `prop-camera.webp`, `prop-music.webp`, `prop-projector.webp`, `prop-screen-roller.webp`, `prop-screen-cloth.webp`, `prop-screen-full.webp`, `prop-palm.webp`, `prop-bougainvillea.webp` (derived from `references/after-hours/02..04-*.png` via `scripts/process-night-assets.mjs`).
+- Procedural elements (rendered in code/WebGL): catenary rope, festoon light cable & warm flickering amber bulbs, projector light beam, perspective woven jute rug, contact & directional shadows, and the woven First 90 Days care label.

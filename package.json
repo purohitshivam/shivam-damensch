@@ -9,7 +9,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "assets:process": "node scripts/process-assets.mjs"
+    "assets:process": "node scripts/process-assets.mjs",
+    "assets:process:night": "node scripts/process-night-assets.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

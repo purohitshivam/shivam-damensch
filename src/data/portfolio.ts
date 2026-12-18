@@ -1,12 +1,15 @@
 export type GarmentId = 'trunks' | 'briefs' | 'vest' | 'boxers' | 'tee' | 'socks';
+export type InterestId = 'travel' | 'united' | 'food' | 'photography' | 'music' | 'movies';
+export type SiteMode = 'day' | 'night';
 
 export type RouteView =
-  | { type: 'terrace' }
+  | { type: 'terrace'; mode: SiteMode }
   | { type: 'case'; id: GarmentId }
-  | { type: 'growth-lab' }
   | { type: 'first-90-days' }
-  | { type: 'about' }
-  | { type: 'collection' };
+  | { type: 'about'; mode: SiteMode }
+  | { type: 'collection' }
+  | { type: 'interest'; id: InterestId }
+  | { type: 'my-world' };
 
 export interface CompanyRoleCard {
   company: string;
@@ -52,21 +55,6 @@ export interface CaseStudy {
     caveat: string;
   };
   relatedIds: GarmentId[];
-  relatedLabIds: string[];
-}
-
-export interface GrowthExperiment {
-  id: string;
-  title: string;
-  theme: string;
-  hypothesis: string;
-  audience: string;
-  testDesign: string;
-  primaryKpi: string;
-  guardrails: string[];
-  nextAction: string;
-  /** Illustrative default scores only — NOT actual DaMENSCH data */
-  defaultIce: { impact: number; confidence: number; ease: number };
 }
 
 export interface NinetyDayPhase {
@@ -170,7 +158,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       caveat: 'Proposed hypothesis only — grounded in transferable principles, not internal DaMENSCH pricing data.',
     },
     relatedIds: ['briefs', 'socks'],
-    relatedLabIds: ['innerwear-upgrade-kit', 'sku-productivity-engine'],
   },
   {
     id: 'briefs',
@@ -226,7 +213,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       caveat: 'Proposed hypothesis only — does not assert specific friction points exist today without first reviewing DaMENSCH analytics.',
     },
     relatedIds: ['trunks', 'vest'],
-    relatedLabIds: ['find-your-fit', 'wardrobe-replenishment'],
   },
   {
     id: 'vest',
@@ -282,7 +268,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       caveat: 'Proposed working model — reflects Chief of Staff operating approach, not an assumption about existing DaMENSCH structure.',
     },
     relatedIds: ['boxers', 'tee'],
-    relatedLabIds: ['everyday-wardrobe', 'sku-productivity-engine'],
   },
   {
     id: 'boxers',
@@ -375,7 +360,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       caveat: 'Proposed hypothesis only — no claims regarding current DaMENSCH channel economics or operations.',
     },
     relatedIds: ['vest', 'socks'],
-    relatedLabIds: ['sku-productivity-engine', 'wardrobe-replenishment'],
   },
   {
     id: 'tee',
@@ -430,7 +414,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       caveat: 'Proposed hypothesis only — no unverified product claims or assumed uplift.',
     },
     relatedIds: ['vest', 'trunks'],
-    relatedLabIds: ['comfort-test', 'everyday-wardrobe'],
   },
   {
     id: 'socks',
@@ -491,88 +474,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       caveat: 'Proposed hypothesis only — adapted after auditing DaMENSCH’s existing data stack and reporting cadence.',
     },
     relatedIds: ['trunks', 'boxers'],
-    relatedLabIds: ['sku-productivity-engine', 'wardrobe-replenishment'],
-  },
-];
-
-export const GROWTH_EXPERIMENTS: GrowthExperiment[] = [
-  {
-    id: 'innerwear-upgrade-kit',
-    title: 'The Innerwear Upgrade Kit',
-    theme: 'Pricing & AOV',
-    hypothesis:
-      'Offering a curated complementary multi-pack to eligible first-time shoppers increases first-order value and incremental contribution without relying on steep site-wide discounts.',
-    audience: 'Eligible first-time shoppers browsing core innerwear categories.',
-    testDesign: 'Controlled A/B test comparing curated complementary multi-pack framing against the existing shopping experience.',
-    primaryKpi: 'Average Order Value (AOV)',
-    guardrails: ['Contribution margin per order', 'Checkout conversion rate', 'Return & exchange rate'],
-    nextAction: 'Evaluate incremental contribution per visitor — not AOV alone — before expanding pack configurations.',
-    defaultIce: { impact: 4, confidence: 4, ease: 4 },
-  },
-  {
-    id: 'wardrobe-replenishment',
-    title: 'The Wardrobe Replenishment Engine',
-    theme: 'Retention & Lifecycle',
-    hypothesis:
-      'Timely, cohort-aware replenishment reminders sent to consented customers improve repeat purchase rates at lower discount dependence than generic promotional blasts.',
-    audience: 'Consented past buyers segmented by product category and time since prior order.',
-    testDesign: 'Test replenishment timing and messaging variants against a persistent holdout group.',
-    primaryKpi: 'Repeat purchase rate',
-    guardrails: ['Unsubscribe / opt-out rate', 'Net contribution per cohort', 'Discount dependence'],
-    nextAction: 'Compare incremental repeat orders vs holdout and tune send windows by core SKU.',
-    defaultIce: { impact: 5, confidence: 4, ease: 3 },
-  },
-  {
-    id: 'find-your-fit',
-    title: 'Find Your Fit',
-    theme: 'Conversion & Discovery',
-    hypothesis:
-      'Concise fit and fabric guidance — or a short recommendation quiz — helps undecided shoppers choose confidently and lifts purchase conversion without raising sizing returns.',
-    audience: 'New and returning visitors landing on high-intent innerwear or essentials discovery pages.',
-    testDesign: 'A/B test fit/fabric guidance module or brief recommendation flow against the current discovery experience.',
-    primaryKpi: 'Purchase conversion rate (CVR)',
-    guardrails: ['Fit-related returns & exchanges', 'Quiz / flow abandonment', 'Time-to-purchase'],
-    nextAction: 'Audit drop-off per question and verify return-rate stability across a full return window.',
-    defaultIce: { impact: 4, confidence: 3, ease: 3 },
-  },
-  {
-    id: 'comfort-test',
-    title: 'The Comfort Test',
-    theme: 'Brand & Acquisition',
-    hypothesis:
-      'Creator-led functional benefit demonstrations outperform standard creative controls on incremental new-customer efficiency while staying aligned with brand tone.',
-    audience: 'Prospecting audiences matching target modern urban menswear cohorts.',
-    testDesign: 'Controlled creative test pairing functional-benefit creator demos against a standard creative control.',
-    primaryKpi: 'Incremental CAC / incremental new-customer contribution',
-    guardrails: ['Brand consistency review', 'Qualified reach & engagement', 'First-order return rate'],
-    nextAction: 'Scale winning demonstration angles only if they pass both brand review and incremental efficiency checks (no unverified product claims).',
-    defaultIce: { impact: 4, confidence: 3, ease: 4 },
-  },
-  {
-    id: 'everyday-wardrobe',
-    title: 'The Everyday Wardrobe',
-    theme: 'Cross-Category Growth',
-    hypothesis:
-      'Surfacing relevant outerwear discovery to satisfied, eligible innerwear customers drives cross-category adoption and deepens customer lifetime value.',
-    audience: 'Eligible existing innerwear customers with no prior outerwear purchase.',
-    testDesign: 'Targeted post-purchase or lifecycle cross-sell experiment vs no-cross-sell / standard control.',
-    primaryKpi: 'Cross-category adoption rate',
-    guardrails: ['Incremental net contribution', 'Core category repeat purchase', 'Message fatigue'],
-    nextAction: 'Identify which innerwear entry cohorts respond best to outerwear adjacencies before broad rollout.',
-    defaultIce: { impact: 4, confidence: 4, ease: 4 },
-  },
-  {
-    id: 'sku-productivity-engine',
-    title: 'SKU Productivity Engine',
-    theme: 'Merchandising & Inventory',
-    hypothesis:
-      'Evaluating SKUs jointly on contribution, sell-through, and in-stock rate surfaces targeted assortment and merchandising shifts that lift gross margin return on inventory.',
-    audience: 'Active catalogue SKUs evaluated across merchandising, pricing, and replenishment planning.',
-    testDesign: 'Diagnostic segmentation followed by controlled assortment, visibility, or merchandising changes where evidence justifies.',
-    primaryKpi: 'GMROI (Gross Margin Return on Inventory Invested)',
-    guardrails: ['Core SKU in-stock availability', 'Total contribution margin', 'Customer discovery breadth'],
-    nextAction: 'Build a lightweight quarterly SKU review separating hero growers, margin contributors, and slow movers.',
-    defaultIce: { impact: 5, confidence: 4, ease: 2 },
   },
 ];
 

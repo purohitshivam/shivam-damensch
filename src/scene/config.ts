@@ -1,4 +1,4 @@
-import type { GarmentId } from '../data/portfolio';
+import type { GarmentId, InterestId } from '../data/portfolio';
 
 export const STAGE_W = 1672;
 export const STAGE_H = 941;
@@ -174,3 +174,156 @@ export function getGarmentHeightNorm(node: GarmentSceneNode): number {
 export function getPropHeightNorm(wNorm: number, aspect: number): number {
   return (wNorm * STAGE_W) / aspect / STAGE_H;
 }
+
+/* ===================== AFTER HOURS (NIGHT) SCENE CONFIG ===================== */
+
+export interface NightPropNode {
+  id: InterestId;
+  src: string;
+  x: number;
+  y: number;
+  w: number;
+  aspect: number;
+  /** Render depth order (smaller renders further back) */
+  z: number;
+  /** Animation hint: 'scarf' | 'postcards' | 'lantern' | 'vinyl' | 'rigid' */
+  motion: 'scarf' | 'postcards' | 'lantern' | 'vinyl' | 'rigid';
+  /** Contact shadow ellipse parameters relative to prop rect */
+  shadowRx: number;
+  shadowRy: number;
+  shadowYFrac: number;
+  /** Label chip placement relative to prop button */
+  labelPos: 'top' | 'bottom' | 'left' | 'right';
+  /** Optional hitbox trim fractions [top, bottom] so overlapping perspective props don't occlude each other */
+  hitTrimTop?: number;
+  hitTrimBottom?: number;
+}
+
+export const NIGHT_ENV_CONFIG = {
+  palm: {
+    src: '/assets/night/prop-palm.webp',
+    /** Registered to match the daytime palm pot base (centerX ~ 0.724, bottom ~ 0.800) */
+    x: 0.569,
+    y: 0.080,
+    w: 0.310,
+    aspect: 0.764,
+    anchorY: 0.74,
+  },
+  bougainvillea: {
+    src: '/assets/night/prop-bougainvillea.webp',
+    x: 0.745,
+    y: -0.055,
+    w: 0.275,
+    aspect: 1.0556,
+  },
+  screen: {
+    rollerSrc: '/assets/night/prop-screen-roller.webp',
+    clothSrc: '/assets/night/prop-screen-cloth.webp',
+    x: 0.616,
+    y: 0.274,
+    w: 0.324,
+    fullAspect: 1.5381,
+    rollerFrac: 0.0888,
+  },
+  /** Festoon string light sagging line across the repurposed rack top */
+  festoonTop: {
+    left: { x: 0.382, y: 0.272 },
+    right: { x: 0.946, y: 0.272 },
+    sag: 0.028,
+    bulbCount: 11,
+  },
+};
+
+/**
+ * Six independently selectable After Hours props arranged in x = 0.34..0.98
+ * so the left 28-33% stays dark and clear for ivory hero typography.
+ * Note: 'movies' projector stand is grouped logically with the retractable screen.
+ */
+export const NIGHT_PROP_NODES: NightPropNode[] = [
+  {
+    id: 'music',
+    src: '/assets/night/prop-music.webp',
+    x: 0.430,
+    y: 0.556,
+    w: 0.194,
+    aspect: 1.3731,
+    z: 1,
+    motion: 'vinyl',
+    shadowRx: 0.46,
+    shadowRy: 0.020,
+    shadowYFrac: 0.92,
+    labelPos: 'top',
+    hitTrimBottom: 0.40,
+  },
+  {
+    id: 'movies',
+    src: '/assets/night/prop-projector.webp',
+    x: 0.692,
+    y: 0.625,
+    w: 0.102,
+    aspect: 0.8209,
+    z: 2,
+    motion: 'rigid',
+    shadowRx: 0.42,
+    shadowRy: 0.015,
+    shadowYFrac: 0.95,
+    labelPos: 'top',
+  },
+  {
+    id: 'photography',
+    src: '/assets/night/prop-camera.webp',
+    x: 0.342,
+    y: 0.678,
+    w: 0.122,
+    aspect: 0.9203,
+    z: 3,
+    motion: 'postcards',
+    shadowRx: 0.45,
+    shadowRy: 0.018,
+    shadowYFrac: 0.95,
+    labelPos: 'top',
+  },
+  {
+    id: 'food',
+    src: '/assets/night/prop-food.webp',
+    x: 0.494,
+    y: 0.696,
+    w: 0.186,
+    aspect: 1.4862,
+    z: 4,
+    motion: 'lantern',
+    shadowRx: 0.46,
+    shadowRy: 0.022,
+    shadowYFrac: 0.92,
+    labelPos: 'bottom',
+    hitTrimTop: 0.16,
+  },
+  {
+    id: 'united',
+    src: '/assets/night/prop-united.webp',
+    x: 0.768,
+    y: 0.594,
+    w: 0.212,
+    aspect: 1.0526,
+    z: 5,
+    motion: 'scarf',
+    shadowRx: 0.44,
+    shadowRy: 0.024,
+    shadowYFrac: 0.95,
+    labelPos: 'bottom',
+  },
+  {
+    id: 'travel',
+    src: '/assets/night/prop-suitcase.webp',
+    x: 0.618,
+    y: 0.752,
+    w: 0.162,
+    aspect: 1.4881,
+    z: 6,
+    motion: 'postcards',
+    shadowRx: 0.48,
+    shadowRy: 0.020,
+    shadowYFrac: 0.91,
+    labelPos: 'bottom',
+  },
+];

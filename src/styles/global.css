@@ -1151,7 +1151,7 @@ img {
   color: var(--charcoal-soft);
 }
 
-/* Secondary entry strip (Growth Lab + First 90 Days + About) */
+/* Secondary entry strip (First 90 Days + About) */
 .companion-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1579,137 +1579,6 @@ img {
 
 .page-nav-card:hover {
   border-color: var(--charcoal);
-}
-
-/* ===================== GROWTH LAB ===================== */
-.lab-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 24px 36px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 32px;
-}
-
-.lab-header img {
-  width: 124px;
-  height: auto;
-  filter: drop-shadow(0 12px 18px rgba(37, 37, 34, 0.14));
-}
-
-.lab-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 18px;
-}
-
-.exp-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.exp-card h3 {
-  font-size: 1.2rem;
-}
-
-.exp-field {
-  font-size: 0.88rem;
-  color: var(--charcoal-soft);
-}
-
-.exp-field strong {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--charcoal-muted);
-  margin-bottom: 2px;
-}
-
-.guardrail-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 4px;
-}
-
-/* ICE Prioritizer */
-.ice-panel {
-  margin-top: 44px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  padding: clamp(18px, 3vw, 28px);
-}
-
-.ice-table-wrap {
-  overflow-x: auto;
-  margin-top: 18px;
-}
-
-.ice-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 680px;
-  font-size: 0.86rem;
-}
-
-.ice-table th,
-.ice-table td {
-  text-align: left;
-  padding: 12px 10px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-}
-
-.ice-table th {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--charcoal-muted);
-}
-
-.ice-input {
-  width: 56px;
-  padding: 6px 8px;
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 4px;
-  background: var(--ivory-soft);
-  color: var(--charcoal);
-  text-align: center;
-}
-
-.ice-score {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--olive);
-}
-
-.ice-bar-track {
-  width: 84px;
-  height: 6px;
-  background: var(--ivory-deep);
-  border-radius: 999px;
-  overflow: hidden;
-  margin-top: 4px;
-}
-
-.ice-bar-fill {
-  height: 100%;
-  background: var(--olive);
-  border-radius: 999px;
-  transition: width 0.25s var(--ease-editorial);
 }
 
 /* ===================== FIRST 90 DAYS (CARE LABEL) ===================== */
