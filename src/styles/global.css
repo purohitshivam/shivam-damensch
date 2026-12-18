@@ -1,3 +1,37 @@
+/* Self-hosted Public Sans (USWDS, SIL Open Font License 1.1 — see /fonts/OFL.txt) */
+@font-face {
+  font-family: 'Public Sans';
+  src: url('/fonts/PublicSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  src: url('/fonts/PublicSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  src: url('/fonts/PublicSans-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Public Sans Fallback';
+  src: local('Arial');
+  size-adjust: 100%;
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Exact observed DaMENSCH live homepage palette (source of truth) */
   --brand-orange: #FC5400;
@@ -8,8 +42,16 @@
   --brand-ivory: #F5F1EC;
   --brand-positive: #00890E;
 
-  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Single source of truth for typography — swap --font-primary when moving to licensed Acumin Pro */
+  --font-primary: 'Public Sans', 'Public Sans Fallback', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: var(--font-primary);
+  --font-body: var(--font-primary);
+  --font-sans: var(--font-primary);
+  --font-mono: var(--font-primary);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --header-h: 64px;
@@ -70,10 +112,12 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-regular);
   background-color: var(--ivory);
   color: var(--charcoal);
-  line-height: 1.55;
+  line-height: 1.5;
+  letter-spacing: 0;
   overflow-x: hidden;
   min-height: 100vh;
 }
@@ -103,10 +147,16 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
   color: var(--charcoal);
+}
+
+strong,
+b {
+  font-weight: var(--font-weight-semibold);
 }
 
 p {
@@ -118,10 +168,20 @@ a {
   text-decoration: none;
 }
 
-button {
+button,
+input,
+textarea,
+select {
   font-family: inherit;
+}
+
+button {
   color: inherit;
   cursor: pointer;
+}
+
+svg text {
+  font-family: var(--font-body);
 }
 
 img {
@@ -164,18 +224,20 @@ img {
   top: 16px;
 }
 
-/* Mono micro-labels (garment tag inspired) */
+/* Micro-labels (editorial sans, restrained tracking) */
 .mono-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 16px;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--charcoal-muted);
 }
 
 .mono-num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-primary);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* Header */
@@ -252,8 +314,10 @@ img {
   background: none;
   border: none;
   padding: 6px 2px;
-  font-size: 0.86rem;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  line-height: 20px;
+  letter-spacing: 0;
   color: var(--charcoal-soft);
   position: relative;
   transition: color 0.2s ease;
@@ -297,8 +361,10 @@ img {
   border-radius: 999px;
   border: 1px solid var(--border);
   background: rgba(250, 246, 238, 0.78);
-  font-size: 0.75rem;
-  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  font-family: var(--font-primary);
+  letter-spacing: 0;
   color: var(--charcoal);
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
@@ -380,8 +446,10 @@ img {
   border: 1px solid var(--cta-bg);
   background: var(--cta-bg);
   color: var(--cta-fg);
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 20px;
+  letter-spacing: 0;
   transition: transform 0.25s var(--ease-editorial), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
 }
 
@@ -403,8 +471,10 @@ img {
   border: 1px solid var(--border-strong);
   background: rgba(255, 255, 255, 0.9);
   color: var(--brand-black);
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 20px;
+  letter-spacing: 0;
   transition: transform 0.25s var(--ease-editorial), background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -500,9 +570,11 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 16px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--charcoal-soft);
 }
@@ -514,23 +586,27 @@ img {
 }
 
 .hero-headline {
-  font-size: clamp(1.85rem, 3.15vw, 3.45rem);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.04;
+  font-size: clamp(32px, 3.05vw, 44px);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--charcoal);
 }
 
 .hero-supporting {
-  font-size: clamp(0.86rem, 1.02vw, 1.04rem);
-  line-height: 1.48;
+  font-size: clamp(15px, 1.1vw, 16px);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  letter-spacing: 0;
   color: var(--charcoal-soft);
   max-width: 36ch;
 }
 
 .hero-secondary {
-  font-size: clamp(0.76rem, 0.85vw, 0.84rem);
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
   line-height: 1.45;
+  letter-spacing: 0;
   color: var(--charcoal-muted);
   max-width: 38ch;
 }
@@ -544,17 +620,22 @@ img {
 
 .hero-copy .btn-primary,
 .hero-copy .btn-secondary {
-  padding: clamp(9px, 0.85vw, 12px) clamp(14px, 1.35vw, 21px);
-  font-size: clamp(0.78rem, 0.86vw, 0.9rem);
+  padding: clamp(9px, 0.8vw, 11px) clamp(14px, 1.25vw, 20px);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 20px;
+  letter-spacing: 0;
 }
 
 .hero-hint {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.05em;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  line-height: 18px;
+  letter-spacing: 0;
   color: var(--charcoal-soft);
   margin-top: 4px;
 }
@@ -672,9 +753,10 @@ img {
 }
 
 .garment-tag-index {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.03em;
   color: var(--charcoal-muted);
   display: flex;
   justify-content: space-between;
@@ -683,20 +765,22 @@ img {
 
 .garment-tag-title {
   display: block;
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
   color: var(--charcoal);
-  line-height: 1.24;
+  line-height: 18px;
+  letter-spacing: 0;
   margin-top: 2px;
 }
 
 .garment-tag-metric {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0;
   color: var(--brand-positive);
   margin-top: 4px;
-  font-weight: 500;
 }
 
 /* Crisp cue pill centered right above the wooden clothesline bar */
@@ -712,9 +796,11 @@ img {
   border: 1px solid rgba(37, 16, 0, 0.18);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
   backdrop-filter: blur(6px);
-  font-family: var(--font-mono);
-  font-size: clamp(0.62rem, 0.68vw, 0.72rem);
-  letter-spacing: 0.04em;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  line-height: 18px;
+  letter-spacing: 0;
   color: var(--brand-black);
   white-space: nowrap;
   pointer-events: none;
@@ -732,13 +818,14 @@ img {
   left: 50%;
   bottom: -14px;
   transform: translateX(-50%);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.05em;
-  padding: 2px 6px;
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
+  padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(253, 251, 247, 0.86);
-  border: 1px solid rgba(37, 37, 34, 0.18);
+  background: rgba(253, 251, 247, 0.88);
+  border: 1px solid rgba(37, 37, 34, 0.2);
   color: var(--charcoal);
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
@@ -842,9 +929,10 @@ img {
 
 .care-label-tag span {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.54rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--charcoal-muted);
   margin-top: 3px;
@@ -905,15 +993,16 @@ img {
   display: flex;
   align-items: baseline;
   gap: 7px;
-  font-size: 0.84rem;
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
   color: var(--charcoal-soft);
 }
 
 .quickbar-stat strong {
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-family: var(--font-primary);
+  font-size: 14px;
   color: var(--charcoal);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
 }
 
 /* ===================== MOBILE HERO & SWIPEABLE LINE ===================== */
@@ -948,15 +1037,17 @@ img {
 }
 
 .mobile-hero-banner h1 {
-  font-size: clamp(2rem, 8.5vw, 2.7rem);
-  letter-spacing: -0.03em;
-  line-height: 1.06;
+  font-size: 32px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   margin-top: 10px;
 }
 
 .mobile-hero-banner .hero-supporting {
   margin-top: 12px;
-  font-size: 0.98rem;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .mobile-hero-banner .hero-secondary {
@@ -1122,14 +1213,20 @@ img {
 }
 
 .section-head h2 {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(28px, 2.5vw, 36px);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
   margin-top: 8px;
 }
 
 .section-head p {
   color: var(--charcoal-muted);
   max-width: 48ch;
-  font-size: 0.96rem;
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  letter-spacing: 0;
 }
 
 .collection-grid {
@@ -1158,8 +1255,10 @@ img {
 
 .collection-card-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
+  gap: 6px 12px;
 }
 
 .collection-card-media {
@@ -1184,19 +1283,27 @@ img {
 }
 
 .collection-card-metric {
-  font-family: var(--font-mono);
-  font-size: 1.05rem;
-  font-weight: 500;
+  font-family: var(--font-primary);
+  font-size: clamp(20px, 1.55vw, 22px);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--olive);
 }
 
 .collection-card h3 {
-  font-size: 1.2rem;
+  font-size: clamp(18px, 1.4vw, 20px);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
 }
 
 .collection-card-comp {
-  font-size: 0.88rem;
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
   color: var(--charcoal-muted);
+  margin-top: 4px;
 }
 
 .collection-card-foot {
@@ -1206,7 +1313,9 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.82rem;
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0;
   color: var(--charcoal-soft);
 }
 
@@ -1287,12 +1396,12 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: none;
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 8px 14px;
-  font-size: 0.84rem;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
   background: var(--surface);
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
@@ -1351,9 +1460,11 @@ img {
 }
 
 .spec-chip {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  padding: 4px 8px;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
+  padding: 4px 9px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 3px;
@@ -1379,30 +1490,43 @@ img {
 }
 
 .case-hero-metric {
-  font-family: var(--font-mono);
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 500;
-  line-height: 1.05;
+  font-family: var(--font-primary);
+  font-size: clamp(36px, 3.35vw, 48px);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   color: var(--charcoal);
 }
 
 .case-headline {
-  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-size: clamp(30px, 2.8vw, 40px);
+  font-weight: var(--font-weight-semibold);
   line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
 .case-attribution {
-  font-size: 0.88rem;
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
   color: var(--charcoal-muted);
   display: flex;
   flex-wrap: wrap;
   gap: 8px 16px;
 }
 
+.case-attribution .mono-label {
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+}
+
 .case-context {
-  font-size: 1.02rem;
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
   color: var(--charcoal-soft);
-  line-height: 1.62;
+  line-height: 1.6;
 }
 
 /* Editorial two-column body blocks */
@@ -1421,7 +1545,10 @@ img {
 }
 
 .case-section h3 {
-  font-size: 1.15rem;
+  font-size: 20px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 26px;
+  letter-spacing: -0.01em;
   margin-top: 6px;
 }
 
@@ -1431,6 +1558,9 @@ img {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.6;
   color: var(--charcoal-soft);
 }
 
@@ -1444,7 +1574,10 @@ img {
   background: var(--ivory);
   border: 1px solid var(--border);
   border-radius: 4px;
-  font-size: 0.82rem;
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
+  line-height: 20px;
+  letter-spacing: 0;
   color: var(--charcoal-muted);
 }
 
@@ -1464,23 +1597,26 @@ img {
 
 .impact-card strong {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 1.3rem;
-  font-weight: 500;
+  font-family: var(--font-primary);
+  font-size: clamp(22px, 1.7vw, 24px);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--charcoal);
 }
 
 .impact-card .impact-label {
-  font-size: 0.84rem;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
   margin-top: 4px;
 }
 
 .impact-card p {
-  font-size: 0.78rem;
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
   color: var(--charcoal-muted);
   margin-top: 4px;
-  line-height: 1.4;
+  line-height: 19px;
 }
 
 /* Chart panels */
@@ -1491,19 +1627,30 @@ img {
   padding: 20px;
 }
 
+.chart-box h4 {
+  font-size: 18px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
 .chart-caption {
-  font-size: 0.76rem;
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  line-height: 18px;
+  letter-spacing: 0;
   color: var(--charcoal-muted);
   margin-top: 12px;
-  font-family: var(--font-mono);
+  font-family: var(--font-primary);
 }
 
 .badge-tag {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   padding: 3px 8px;
   border-radius: 3px;
@@ -1596,12 +1743,14 @@ img {
 
 .company-card-metrics strong {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 1.15rem;
+  font-family: var(--font-primary);
+  font-size: 22px;
+  font-weight: var(--font-weight-semibold);
 }
 
 .company-card-metrics span {
-  font-size: 0.78rem;
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
   color: var(--charcoal-muted);
   display: block;
 }
@@ -1765,7 +1914,8 @@ img {
 .recruiter-index-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
 }
 
 .recruiter-index-table th,
@@ -1776,10 +1926,11 @@ img {
 }
 
 .recruiter-index-table th {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--charcoal-muted);
 }
 
@@ -1788,7 +1939,10 @@ img {
   background: var(--ivory-deep);
   border-top: 1px solid var(--border);
   padding: 36px clamp(16px, 3vw, 40px);
-  font-size: 0.82rem;
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  line-height: 18px;
+  letter-spacing: 0;
   color: var(--charcoal-muted);
 }
 
@@ -1800,6 +1954,7 @@ img {
   justify-content: space-between;
   gap: 18px 36px;
   align-items: flex-start;
+  font-size: 12px;
 }
 
 .footer-links {
@@ -1813,7 +1968,9 @@ img {
   background: none;
   border: none;
   padding: 0;
-  font-size: 0.82rem;
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
   color: var(--charcoal-soft);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1829,6 +1986,7 @@ img {
     display: none !important;
   }
   body {
+    font-family: var(--font-body);
     background: #ffffff;
     color: #000000;
   }

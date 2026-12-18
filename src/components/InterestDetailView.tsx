@@ -226,7 +226,7 @@ export function InterestDetailView({
 
             {PERSONAL_CONTENT.travel.entries.length > 0 && (
               <section style={{ marginTop: 36 }} aria-label="Travel stories gallery">
-                <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Postcards from the road.</span>
+                <h2 className="interest-gallery-heading">Postcards from the road.</h2>
                 <div className="journal-grid" style={{ marginTop: 14 }}>
                   {[...PERSONAL_CONTENT.travel.entries]
                     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
@@ -281,7 +281,7 @@ export function InterestDetailView({
 
             {PERSONAL_CONTENT.manchesterUnited.approvedPhotos.length > 0 && (
               <section style={{ marginTop: 36 }} aria-label="Manchester United gallery">
-                <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>My life in red.</span>
+                <h2 className="interest-gallery-heading">My life in red.</h2>
                 <div className="united-gallery">
                   {PERSONAL_CONTENT.manchesterUnited.approvedPhotos.map((photo, i) => (
                     <button
@@ -367,7 +367,7 @@ export function InterestDetailView({
 
               {PERSONAL_CONTENT.food.approvedPhotos.length > 0 && (
                 <section style={{ marginTop: 36 }} aria-label="Food gallery">
-                  <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Worth another bite.</span>
+                  <h2 className="interest-gallery-heading">Worth another bite.</h2>
                   <div className="food-gallery">
                     {PERSONAL_CONTENT.food.approvedPhotos.map((photo, i) => (
                       <button
@@ -444,7 +444,7 @@ export function InterestDetailView({
 
             {PERSONAL_CONTENT.photography.photos.length > 0 && (
               <section style={{ marginTop: 36 }} aria-label="Photography gallery">
-                <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Moments worth keeping.</span>
+                <h2 className="interest-gallery-heading">Moments worth keeping.</h2>
                 <div className="photo-gallery-bento">
                   {PERSONAL_CONTENT.photography.photos.map((photo, i) => (
                     <button
@@ -552,7 +552,7 @@ export function InterestDetailView({
                     </div>
                   )}
 
-                  <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>What’s on repeat</span>
+                  <h2 className="interest-gallery-heading">What’s on repeat</h2>
                   <div className="music-video-grid">
                     {PERSONAL_CONTENT.music.featuredVideos.map((video) => {
                       const isPlaying = activeVideoId === video.videoId;

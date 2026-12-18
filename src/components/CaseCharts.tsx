@@ -25,7 +25,7 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 18 }}>
             <div>
               <span className="mono-label">ARPU comparison</span>
-              <h4 style={{ fontSize: '1.05rem', marginTop: 3 }}>₹4,300 → ₹5,400 (+25.6%)</h4>
+              <h4 style={{ marginTop: 3 }}>₹4,300 → ₹5,400 (+25.6%)</h4>
             </div>
           </div>
           <svg
@@ -40,7 +40,7 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
               return (
                 <g key={v}>
                   <line x1={x} y1={22} x2={x} y2={148} stroke="rgba(37,37,34,0.1)" strokeDasharray="3 3" />
-                  <text x={x} y={168} textAnchor="middle" fontSize="11" fontFamily="IBM Plex Mono, monospace" fill="rgba(37, 16, 0, 0.7)">
+                  <text x={x} y={168} textAnchor="middle" fontSize="12" fontWeight="400" fontFamily="var(--font-primary)" fill="rgba(37, 16, 0, 0.7)">
                     ₹{v.toLocaleString('en-IN')}
                   </text>
                 </g>
@@ -48,31 +48,31 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
             })}
 
             {/* Before bar */}
-            <text x={100} y={66} textAnchor="end" fontSize="12" fontWeight="500" fill="#251000">
+            <text x={100} y={66} textAnchor="end" fontSize="12" fontWeight="500" fontFamily="var(--font-primary)" fill="#251000">
               Baseline
             </text>
             <rect x={110} y={44} width={(beforePct / 100) * 390} height={34} rx={3} fill="#EDE6E0" stroke="#251000" strokeOpacity="0.28" />
             <text
               x={110 + (beforePct / 100) * 390 + 8}
               y={66}
-              fontSize="12"
-              fontFamily="IBM Plex Mono, monospace"
-              fontWeight="500"
+              fontSize="13"
+              fontFamily="var(--font-primary)"
+              fontWeight="600"
               fill="#000000"
             >
               ₹4,300
             </text>
 
             {/* After bar */}
-            <text x={100} y={120} textAnchor="end" fontSize="12" fontWeight="500" fill="#000000">
+            <text x={100} y={120} textAnchor="end" fontSize="12" fontWeight="500" fontFamily="var(--font-primary)" fill="#000000">
               After
             </text>
             <rect x={110} y={98} width={(afterPct / 100) * 390} height={34} rx={3} fill="#000000" />
             <text
               x={110 + (afterPct / 100) * 390 + 8}
               y={120}
-              fontSize="12"
-              fontFamily="IBM Plex Mono, monospace"
+              fontSize="13"
+              fontFamily="var(--font-primary)"
               fontWeight="600"
               fill="#000000"
             >
@@ -105,7 +105,7 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 18 }}>
               <div>
                 <span className="mono-label">Inside-sales conversion rate</span>
-                <h4 style={{ fontSize: '1.05rem', marginTop: 3 }}>7% → 15% (+8 percentage points)</h4>
+                <h4 style={{ marginTop: 3 }}>7% → 15% (+8 percentage points)</h4>
               </div>
             </div>
             <svg
@@ -119,19 +119,19 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
                 return (
                   <g key={v}>
                     <line x1={x} y1={18} x2={x} y2={126} stroke="rgba(37,37,34,0.1)" strokeDasharray="3 3" />
-                    <text x={x} y={146} textAnchor="middle" fontSize="11" fontFamily="IBM Plex Mono, monospace" fill="rgba(37, 16, 0, 0.7)">
+                    <text x={x} y={146} textAnchor="middle" fontSize="12" fontWeight="400" fontFamily="var(--font-primary)" fill="rgba(37, 16, 0, 0.7)">
                       {v}%
                     </text>
                   </g>
                 );
               })}
-              <text x={100} y={56} textAnchor="end" fontSize="12" fill="#251000">Before</text>
+              <text x={100} y={56} textAnchor="end" fontSize="12" fontWeight="500" fontFamily="var(--font-primary)" fill="#251000">Before</text>
               <rect x={110} y={36} width={(7 / 20) * 390} height={30} rx={3} fill="#EDE6E0" stroke="#251000" strokeOpacity="0.28" />
-              <text x={110 + (7 / 20) * 390 + 8} y={56} fontSize="12" fontFamily="IBM Plex Mono, monospace" fill="#000000">7%</text>
+              <text x={110 + (7 / 20) * 390 + 8} y={56} fontSize="13" fontWeight="600" fontFamily="var(--font-primary)" fill="#000000">7%</text>
 
-              <text x={100} y={104} textAnchor="end" fontSize="12" fontWeight="500" fill="#000000">After</text>
+              <text x={100} y={104} textAnchor="end" fontSize="12" fontWeight="500" fontFamily="var(--font-primary)" fill="#000000">After</text>
               <rect x={110} y={84} width={(15 / 20) * 390} height={30} rx={3} fill="#000000" />
-              <text x={110 + (15 / 20) * 390 + 8} y={104} fontSize="12" fontFamily="IBM Plex Mono, monospace" fontWeight="600" fill="#000000">15% <tspan fill="#00890E">(+8 pp)</tspan></text>
+              <text x={110 + (15 / 20) * 390 + 8} y={104} fontSize="13" fontFamily="var(--font-primary)" fontWeight="600" fill="#000000">15% <tspan fill="#00890E">(+8 pp)</tspan></text>
             </svg>
           </div>
 
@@ -183,7 +183,7 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 18 }}>
               <div>
                 <span className="mono-label">UNLMTD subscriptions</span>
-                <h4 style={{ fontSize: '1.05rem', marginTop: 3 }}>50 → 800 subscriptions</h4>
+                <h4 style={{ marginTop: 3 }}>50 → 800 subscriptions</h4>
               </div>
             </div>
             <svg
@@ -197,19 +197,19 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
                 return (
                   <g key={v}>
                     <line x1={x} y1={18} x2={x} y2={126} stroke="rgba(37,37,34,0.1)" strokeDasharray="3 3" />
-                    <text x={x} y={146} textAnchor="middle" fontSize="11" fontFamily="IBM Plex Mono, monospace" fill="rgba(37, 16, 0, 0.7)">
+                    <text x={x} y={146} textAnchor="middle" fontSize="12" fontWeight="400" fontFamily="var(--font-primary)" fill="rgba(37, 16, 0, 0.7)">
                       {v}
                     </text>
                   </g>
                 );
               })}
-              <text x={100} y={56} textAnchor="end" fontSize="12" fill="#251000">Starting</text>
+              <text x={100} y={56} textAnchor="end" fontSize="12" fontWeight="500" fontFamily="var(--font-primary)" fill="#251000">Starting</text>
               <rect x={110} y={36} width={(50 / 800) * 380} height={30} rx={3} fill="#EDE6E0" stroke="#251000" strokeOpacity="0.28" />
-              <text x={110 + (50 / 800) * 380 + 8} y={56} fontSize="12" fontFamily="IBM Plex Mono, monospace" fill="#000000">50</text>
+              <text x={110 + (50 / 800) * 380 + 8} y={56} fontSize="13" fontWeight="600" fontFamily="var(--font-primary)" fill="#000000">50</text>
 
-              <text x={100} y={104} textAnchor="end" fontSize="12" fontWeight="500" fill="#000000">Scaled</text>
+              <text x={100} y={104} textAnchor="end" fontSize="12" fontWeight="500" fontFamily="var(--font-primary)" fill="#000000">Scaled</text>
               <rect x={110} y={84} width={380} height={30} rx={3} fill="#000000" />
-              <text x={498} y={104} fontSize="12" fontFamily="IBM Plex Mono, monospace" fontWeight="600" fill="#000000">800</text>
+              <text x={498} y={104} fontSize="13" fontFamily="var(--font-primary)" fontWeight="600" fill="#000000">800</text>
             </svg>
             <p className="chart-caption">
               UNLMTD subscriptions at Furlenco.
@@ -364,9 +364,9 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
                   justifyContent: 'flex-end',
                   paddingRight: 12,
                   color: 'var(--ivory-soft)',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.82rem',
-                  fontWeight: 500,
+                  fontFamily: 'var(--font-primary)',
+                  fontSize: '13px',
+                  fontWeight: 600,
                 }}
               >
                 90%

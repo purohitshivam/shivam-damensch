@@ -831,9 +831,9 @@ export function TerraceStage({
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.68rem',
-                      fontWeight: 500,
+                      fontFamily: 'var(--font-primary)',
+                      fontSize: '12px',
+                      fontWeight: 600,
                       flexShrink: 0,
                     }}
                     aria-hidden="true"

@@ -36,7 +36,7 @@ export function AboutView({
           <header className="about-hero">
             <div>
               <span className="mono-label">After Hours · {PERSONAL_PROFILE.name}</span>
-              <h1 id="about-night-title" style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.2rem)', marginTop: 8 }}>
+              <h1 id="about-night-title" style={{ fontSize: 'clamp(34px, 3.35vw, 48px)', marginTop: 8, lineHeight: 1.12, letterSpacing: '-0.015em' }}>
                 {PERSONAL_PROFILE.headline}
               </h1>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 18, maxWidth: '58ch' }}>
@@ -44,10 +44,10 @@ export function AboutView({
                   <p
                     key={para}
                     style={{
-                      fontSize: i === 0 ? '1.1rem' : '0.98rem',
+                      fontSize: i === 0 ? 'clamp(16px, 1.25vw, 18px)' : '16px',
                       color: i === 0 || i === PERSONAL_PROFILE.paragraphs.length - 1 ? 'var(--text-primary)' : 'var(--text-muted)',
                       fontWeight: i === 0 ? 500 : 400,
-                      lineHeight: 1.68,
+                      lineHeight: 1.6,
                     }}
                   >
                     {para}
@@ -55,12 +55,12 @@ export function AboutView({
                 ))}
               </div>
               <p
-                className="mono-label"
                 style={{
                   marginTop: 22,
                   color: 'var(--brand-orange)',
-                  fontSize: '0.78rem',
-                  letterSpacing: '0.08em',
+                  fontSize: '15px',
+                  fontWeight: 500,
+                  letterSpacing: '0.01em',
                 }}
               >
                 {PERSONAL_PROFILE.closingLine}
@@ -133,15 +133,23 @@ export function AboutView({
         <header className="about-hero">
           <div>
             <span className="mono-label">About · {ABOUT_DATA.name}</span>
-            <h1 id="about-title" style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.2rem)', marginTop: 8 }}>
+            <h1 id="about-title" style={{ fontSize: 'clamp(34px, 3.35vw, 48px)', marginTop: 8, lineHeight: 1.12, letterSpacing: '-0.015em' }}>
               {ABOUT_DATA.headline}
             </h1>
             <p className="mono-label" style={{ marginTop: 14, color: 'var(--brand-orange)' }}>
               {ABOUT_DATA.experienceHeadline}
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 14, maxWidth: '60ch' }}>
-              {ABOUT_DATA.bioParagraphs.map((para) => (
-                <p key={para} style={{ fontSize: '0.98rem', color: 'var(--charcoal-soft)', lineHeight: 1.66 }}>
+              {ABOUT_DATA.bioParagraphs.map((para, i) => (
+                <p
+                  key={para}
+                  style={{
+                    fontSize: i === 0 ? 'clamp(16px, 1.25vw, 18px)' : '16px',
+                    fontWeight: i === 0 ? 500 : 400,
+                    color: i === 0 ? 'var(--charcoal)' : 'var(--charcoal-soft)',
+                    lineHeight: 1.6,
+                  }}
+                >
                   {para}
                 </p>
               ))}
@@ -222,7 +230,7 @@ export function AboutView({
         {/* Compact case-study index */}
         <section style={{ padding: '36px 0', borderBottom: '1px solid var(--border)' }}>
           <span className="mono-label">Explore my work</span>
-          <h2 style={{ fontSize: '1.5rem', margin: '6px 0 18px' }}>Career at a glance</h2>
+          <h2 style={{ fontSize: '22px', margin: '6px 0 18px' }}>Career at a glance</h2>
           <div style={{ overflowX: 'auto', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6 }}>
             <table className="recruiter-index-table">
               <thead>
@@ -272,18 +280,18 @@ export function AboutView({
         {/* Experience timeline */}
         <section style={{ paddingTop: 36 }}>
           <span className="mono-label">Experience</span>
-          <h2 style={{ fontSize: '1.5rem', margin: '6px 0 18px' }}>Role history</h2>
+          <h2 style={{ fontSize: '22px', margin: '6px 0 18px' }}>Role history</h2>
           <div className="timeline-list">
             {ABOUT_DATA.timeline.map((item) => (
               <div key={`${item.company}-${item.period}`} className="timeline-item">
                 <div className="timeline-item-head">
                   <div>
-                    <h3 style={{ fontSize: '1.1rem' }}>{item.role}</h3>
-                    <p style={{ fontSize: '0.88rem', color: 'var(--charcoal-soft)' }}>
+                    <h3 style={{ fontSize: '17px', fontWeight: 500 }}>{item.role}</h3>
+                    <p style={{ fontSize: '15px', fontWeight: 500, color: 'var(--charcoal-soft)' }}>
                       {item.company}{item.location ? ` · ${item.location}` : ''}
                     </p>
                   </div>
-                  <span className="badge-tag verified">{item.period}</span>
+                  <span className="badge-tag verified" style={{ fontSize: '12px', fontWeight: 400 }}>{item.period}</span>
                 </div>
                 <ul className="case-bullets" style={{ fontSize: '0.88rem' }}>
                   {item.highlights.map((h) => (

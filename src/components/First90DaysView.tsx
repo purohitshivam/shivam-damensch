@@ -24,10 +24,10 @@ export function First90DaysView({ onBack }: { onBack: () => void }) {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 10 }}>
                 <span className="badge-tag proposed">Proposed approach</span>
               </div>
-              <h1 id="plan-title" style={{ fontSize: 'clamp(1.9rem, 3.4vw, 2.8rem)' }}>
+              <h1 id="plan-title" style={{ fontSize: 'clamp(32px, 3.05vw, 44px)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>
                 {NINETY_DAY_META.headline}
               </h1>
-              <p style={{ fontSize: '1.05rem', color: 'var(--charcoal-soft)', marginTop: 10 }}>
+              <p style={{ fontSize: '16px', color: 'var(--charcoal-soft)', marginTop: 10 }}>
                 {NINETY_DAY_META.intro}
               </p>
             </div>
@@ -72,7 +72,7 @@ export function First90DaysView({ onBack }: { onBack: () => void }) {
               <div className="phase-detail-grid" role="tabpanel" aria-label={`${activePhase.range} ${activePhase.title}`}>
                 <div>
                   <span className="mono-label">{activePhase.range} · Focus</span>
-                  <h2 style={{ fontSize: '1.45rem', margin: '6px 0 14px' }}>{activePhase.title}</h2>
+                  <h2 style={{ fontSize: '22px', margin: '6px 0 14px' }}>{activePhase.title}</h2>
                   <ul className="case-bullets">
                     {activePhase.focusAreas.map((item) => (
                       <li key={item}>{item}</li>
@@ -81,7 +81,7 @@ export function First90DaysView({ onBack }: { onBack: () => void }) {
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                   <div style={{ padding: 16, background: 'var(--ivory)', borderRadius: 4, border: '1px solid var(--border)' }}>
-                    <span className="mono-label">Deliverable</span>
+                    <span style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: 'var(--charcoal)' }}>Deliverable</span>
                     <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
                       {activePhase.deliverables.map((d) => (
                         <li key={d} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: '0.92rem' }}>
@@ -100,7 +100,7 @@ export function First90DaysView({ onBack }: { onBack: () => void }) {
                 <div key={phase.id} className="phase-detail-grid">
                   <div>
                     <span className="mono-label">{phase.range}</span>
-                    <h2 style={{ fontSize: '1.35rem', margin: '4px 0 10px' }}>{phase.title}</h2>
+                    <h2 style={{ fontSize: '22px', margin: '4px 0 10px' }}>{phase.title}</h2>
                     <ul className="case-bullets">
                       {phase.focusAreas.map((item) => (
                         <li key={item}>{item}</li>
@@ -109,7 +109,7 @@ export function First90DaysView({ onBack }: { onBack: () => void }) {
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                     <div style={{ padding: 14, background: 'var(--ivory)', borderRadius: 4, border: '1px solid var(--border)' }}>
-                      <span className="mono-label">Deliverable</span>
+                      <span style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: 'var(--charcoal)' }}>Deliverable</span>
                       <ul style={{ listStyle: 'none', padding: 0, margin: '8px 0 0', display: 'flex', flexDirection: 'column', gap: 8 }}>
                         {phase.deliverables.map((d) => (
                           <li key={d} style={{ display: 'flex', gap: 8, fontSize: '0.88rem' }}>

@@ -4,10 +4,10 @@
 /* Original DaSHIVAM typographic wordmark (single solid color per mode, no effects) */
 .dashivam-wordmark {
   display: inline-block;
-  font-family: var(--font-sans);
-  font-weight: 500;
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-medium);
   line-height: 1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--wordmark-color);
   white-space: nowrap;
   user-select: none;
@@ -23,9 +23,11 @@
 }
 
 .hero-byline {
-  font-family: var(--font-mono);
-  font-size: clamp(0.72rem, 0.82vw, 0.8rem);
-  letter-spacing: 0.06em;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  line-height: 18px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-secondary);
   margin-top: -2px;
@@ -144,9 +146,9 @@ html[data-mode='after-hours'] body {
   border: none;
   background: transparent;
   border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: -0.005em;
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
   color: var(--brand-brown);
   white-space: nowrap;
   transition: color 0.28s ease;
@@ -154,6 +156,7 @@ html[data-mode='after-hours'] body {
 
 .mode-switch-btn.active {
   color: var(--brand-white);
+  font-weight: var(--font-weight-semibold);
 }
 
 [data-mode='night'] .mode-switch-btn {
@@ -233,16 +236,42 @@ html[data-mode='after-hours'] body {
     gap: 6px;
   }
   .dashivam-wordmark-header {
-    font-size: 21px;
+    font-size: 20px;
   }
   .mode-switch-btn {
     padding: 0 7px;
-    font-size: 0.67rem;
+    font-size: 11px;
     gap: 3px;
   }
   .mobile-menu-btn {
     width: 38px;
     height: 38px;
+  }
+}
+
+@media (max-width: 340px) {
+  .site-header {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .dashivam-wordmark-header {
+    font-size: 17px;
+  }
+  .mode-switch {
+    height: 36px;
+  }
+  .mode-switch-btn {
+    padding: 0 5px;
+    font-size: 10px;
+    gap: 2px;
+  }
+  .mode-switch-btn svg {
+    width: 11px;
+    height: 11px;
+  }
+  .mobile-menu-btn {
+    width: 34px;
+    height: 34px;
   }
 }
 
@@ -329,7 +358,8 @@ html[data-mode='after-hours'] body {
 }
 
 .footer-brand-meta {
-  font-size: 0.84rem;
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
   color: var(--text-secondary);
 }
 
@@ -392,9 +422,10 @@ html[data-mode='after-hours'] body {
 }
 
 .screen-title-kicker {
-  font-family: var(--font-mono);
-  font-size: clamp(0.46rem, 0.55vw, 0.62rem);
-  letter-spacing: 0.22em;
+  font-family: var(--font-primary);
+  font-size: clamp(9px, 0.65vw, 11px);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   opacity: 0.78;
 }
@@ -423,8 +454,9 @@ html[data-mode='after-hours'] body {
   background: rgba(0, 0, 0, 0.88);
   border: 1px solid rgba(252, 84, 0, 0.6);
   color: var(--brand-white);
-  font-size: clamp(0.66rem, 0.72vw, 0.76rem);
-  font-weight: 500;
+  font-size: clamp(11px, 0.78vw, 12px);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
   white-space: nowrap;
   pointer-events: none;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52);
@@ -444,8 +476,9 @@ html[data-mode='after-hours'] body {
 }
 
 .night-chip-sub {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: var(--font-weight-regular);
   color: var(--brand-beige);
 }
 
@@ -618,13 +651,16 @@ html[data-mode='after-hours'] body {
 }
 
 .world-card-body h3 {
-  font-size: 1.25rem;
+  font-size: 20px;
+  font-weight: var(--font-weight-medium);
   margin-top: 4px;
+  letter-spacing: -0.01em;
   color: var(--brand-white);
 }
 
 .world-card-body p {
-  font-size: 0.88rem;
+  font-size: 15px;
+  font-weight: var(--font-weight-regular);
   color: var(--brand-beige);
   margin-top: 6px;
   line-height: 1.5;
@@ -637,7 +673,9 @@ html[data-mode='after-hours'] body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.82rem;
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0;
   color: var(--brand-orange);
 }
 
@@ -650,7 +688,8 @@ html[data-mode='after-hours'] body {
   background: var(--brand-black);
   border: 1px solid var(--border);
   border-radius: 4px;
-  font-size: 0.86rem;
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
   color: var(--brand-white);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -716,18 +755,30 @@ html[data-mode='after-hours'] body {
 }
 
 .interest-hero-text h1 {
-  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-size: clamp(34px, 3.35vw, 48px);
+  font-weight: var(--font-weight-semibold);
   margin-top: 10px;
-  line-height: 1.08;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   color: var(--brand-white);
 }
 
 .interest-intro {
-  font-size: 1.12rem;
+  font-size: clamp(16px, 1.2vw, 17px);
+  font-weight: var(--font-weight-regular);
   color: var(--brand-beige);
   margin-top: 14px;
   line-height: 1.6;
+  letter-spacing: 0;
   max-width: 52ch;
+}
+
+.interest-gallery-heading {
+  font-size: 22px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--brand-white);
 }
 
 /* Travel warm ivory paper accent */
@@ -744,8 +795,8 @@ html[data-mode='after-hours'] body {
 }
 
 .travel-fact-card strong {
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: var(--font-weight-semibold);
 }
 
 .journal-grid {
@@ -784,8 +835,8 @@ html[data-mode='after-hours'] body {
 }
 
 .united-tenure-num {
-  font-size: 2.6rem;
-  font-weight: 500;
+  font-size: 2.5rem;
+  font-weight: var(--font-weight-semibold);
   line-height: 1;
   color: var(--brand-orange);
 }
@@ -848,10 +899,10 @@ html[data-mode='after-hours'] body {
   bottom: 0;
   padding: 28px 14px 11px;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.86) 100%);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
   color: var(--brand-white);
 }
 
@@ -1119,16 +1170,17 @@ html[data-mode='after-hours'] body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 0.85rem;
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-semibold);
+  font-size: 14px;
   position: relative;
   z-index: 1;
 }
 
 .vinyl-label small {
-  font-size: 0.48rem;
-  letter-spacing: 0.14em;
+  font-size: 8px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.04em;
 }
 
 .audio-track-row {
@@ -1242,10 +1294,10 @@ html[data-mode='after-hours'] body {
   background: rgba(0, 0, 0, 0.84);
   border: 1px solid rgba(237, 230, 224, 0.28);
   color: var(--brand-white);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.02em;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -1324,7 +1376,10 @@ html[data-mode='after-hours'] body {
 }
 
 .screening-canvas-frame h1 {
-  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-size: clamp(34px, 3.35vw, 48px);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   color: var(--brand-white);
 }
 
@@ -1343,25 +1398,28 @@ html[data-mode='after-hours'] body {
 }
 
 .personality-reflection-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--brand-orange);
 }
 
 .personality-reflection-headline {
-  font-size: clamp(1.25rem, 2.2vw, 1.68rem);
-  font-weight: 500;
-  line-height: 1.24;
-  letter-spacing: -0.02em;
+  font-size: clamp(22px, 1.8vw, 26px);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   color: var(--brand-white);
   margin-top: 8px;
 }
 
 .personality-reflection-copy {
-  font-size: clamp(0.95rem, 1.04vw, 1.02rem);
-  line-height: 1.7;
+  font-size: clamp(15px, 1.1vw, 16px);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.65;
+  letter-spacing: 0;
   color: var(--brand-beige);
   margin-top: 12px;
   max-width: 62ch;
