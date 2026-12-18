@@ -278,6 +278,21 @@ export function App() {
     [mode, motionOff, triggerModeTransition, view],
   );
 
+  const goHome = useCallback(() => {
+    lastGarmentRef.current = null;
+    lastInterestRef.current = null;
+    setFlight(null);
+    setMobileMenuOpen(false);
+    if (mode !== 'day') {
+      triggerModeTransition();
+    }
+    if (window.location.hash !== '#/') {
+      window.location.hash = '#/';
+    }
+    setView({ type: 'terrace', mode: 'day' });
+    window.scrollTo({ top: 0, behavior: motionOff ? 'auto' : 'smooth' });
+  }, [mode, motionOff, triggerModeTransition]);
+
   const switchMode = useCallback(
     (target: SiteMode) => {
       if (target === mode && view.type === 'terrace') return;
@@ -367,8 +382,9 @@ export function App() {
         <button
           type="button"
           className="brand-mark"
-          onClick={() => navigate({ type: 'terrace', mode })}
-          aria-label="Shivam Purohit — return to terrace"
+          onClick={goHome}
+          title="Go to homepage"
+          aria-label="DaSHIVAM — Shivam Purohit, go to homepage"
         >
           <Wordmark size="header" />
         </button>
@@ -664,7 +680,15 @@ export function App() {
         <div className="site-footer-inner">
           <div style={{ maxWidth: 640 }}>
             <div className="footer-brand-row">
-              <Wordmark size="footer" />
+              <button
+                type="button"
+                className="brand-mark"
+                onClick={goHome}
+                title="Go to homepage"
+                aria-label="DaSHIVAM — Shivam Purohit, go to homepage"
+              >
+                <Wordmark size="footer" />
+              </button>
               <span className="footer-brand-meta">
                 {SITE_META.candidateName} · {isDay ? SITE_META.projectName : 'After Hours'}
               </span>
