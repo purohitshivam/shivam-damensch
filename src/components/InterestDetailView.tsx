@@ -125,7 +125,7 @@ export function InterestDetailView({
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
   const playerRef = useRef<HTMLDivElement | null>(null);
 
-  // Unified lightbox list for the active gallery view (Photography or Manchester United)
+  // Unified lightbox list for the active gallery view (United, Food, or Photography)
   const lightboxItems =
     id === 'united'
       ? PERSONAL_CONTENT.manchesterUnited.approvedPhotos.map((p) => ({
@@ -134,12 +134,19 @@ export function InterestDetailView({
           title: p.caption ?? 'Manchester United',
           caption: undefined as string | undefined,
         }))
-      : PERSONAL_CONTENT.photography.photos.map((p) => ({
-          imagePath: p.imagePath,
-          alt: p.alt,
-          title: p.title,
-          caption: p.caption,
-        }));
+      : id === 'food'
+        ? PERSONAL_CONTENT.food.approvedPhotos.map((p) => ({
+            imagePath: p.imagePath,
+            alt: p.alt,
+            title: p.caption ?? 'Food',
+            caption: undefined as string | undefined,
+          }))
+        : PERSONAL_CONTENT.photography.photos.map((p) => ({
+            imagePath: p.imagePath,
+            alt: p.alt,
+            title: p.title,
+            caption: p.caption,
+          }));
 
   // Reset lightbox and stop embedded playback when switching between interest views
   useEffect(() => {
@@ -364,8 +371,34 @@ export function InterestDetailView({
                   </span>
                   <h1 id="interest-title">{meta.headline}</h1>
                   <p className="interest-intro">{meta.intro}</p>
+                  {PERSONAL_CONTENT.food.philosophy && (
+                    <div className="food-philosophy-card">
+                      <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>What the table says</span>
+                      <p>{PERSONAL_CONTENT.food.philosophy}</p>
+                    </div>
+                  )}
                 </div>
               </header>
+
+              {PERSONAL_CONTENT.food.approvedPhotos.length > 0 && (
+                <section style={{ marginTop: 36 }} aria-label="Food gallery">
+                  <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Plates &amp; moments</span>
+                  <div className="food-gallery">
+                    {PERSONAL_CONTENT.food.approvedPhotos.map((photo, i) => (
+                      <button
+                        key={photo.imagePath}
+                        type="button"
+                        className={`united-photo-card food-photo-card ${photo.spanTwo ? 'span-two' : ''}`}
+                        onClick={() => setLightboxIdx(i)}
+                        aria-label={`View photo: ${photo.caption ?? photo.alt}`}
+                      >
+                        <img src={photo.imagePath} alt={photo.alt} loading="lazy" />
+                        {photo.caption && <span className="united-photo-cap">{photo.caption}</span>}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {categories.length > 1 && (
                 <div className="filter-row" role="group" aria-label="Filter food entries by category">
@@ -403,13 +436,13 @@ export function InterestDetailView({
                     </article>
                   ))}
                 </div>
-              ) : (
+              ) : PERSONAL_CONTENT.food.approvedPhotos.length === 0 ? (
                 <div className="minimal-journal-note">
                   <p>
                     The table is set for places actually visited and dishes genuinely worth returning for — personal food notes live here without borrowed reviews or ratings.
                   </p>
                 </div>
-              )}
+              ) : null}
             </>
           );
         })()}

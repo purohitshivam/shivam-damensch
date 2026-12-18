@@ -217,6 +217,47 @@ export const PERSONAL_CONTENT = {
     ] as { imagePath: string; caption?: string; alt: string; wide?: boolean; objectPosition?: string }[],
   },
   food: {
+    philosophy:
+      'Range without pretension — equally happy eating noodles off a parked scooter seat at night, holding a foil plate of aloo tikki on the street, or sitting down to a candlelit small plate. Half the photos are taken after the first bite, because food is about flavour, curiosity, and the people across the table — never staging.',
+    approvedPhotos: [
+      {
+        imagePath: '/media/personal/food/scooter-feast.webp',
+        alt: 'Hakka noodles, dry manchurian, and gravy manchurian served in bowls across a parked scooter seat',
+        caption: 'Scooter-seat feast',
+        spanTwo: true,
+      },
+      {
+        imagePath: '/media/personal/food/street-tikki.webp',
+        alt: 'Crispy aloo tikki topped with green chutney in a foil bowl held outdoors',
+        caption: 'Street-side tikki',
+      },
+      {
+        imagePath: '/media/personal/food/plated-evening.webp',
+        alt: 'Candlelit small plates garnished with sesame crisp and fresh greens on a dark wooden table',
+        caption: 'Candlelit small plates',
+      },
+      {
+        imagePath: '/media/personal/food/cafe-spread.webp',
+        alt: 'Shared cafe table with burgers, loaded skillet nachos with dips, and two chilled drinks',
+        caption: 'Shared table spread',
+      },
+      {
+        imagePath: '/media/personal/food/morning-idli.webp',
+        alt: 'Steamed idli and crispy medu vada with coconut chutney on a foil plate',
+        caption: 'Morning idli & vada',
+      },
+      {
+        imagePath: '/media/personal/food/half-eaten-burger.webp',
+        alt: 'Half-eaten sesame-bun burger with potato chips on a white plate',
+        caption: 'First bite before the photo',
+      },
+      {
+        imagePath: '/media/personal/food/kebab-plate.webp',
+        alt: 'Tandoori kebabs and tikka served with mint chutney and spiced sliced onions',
+        caption: 'Kebab & tikka plate',
+        spanTwo: true,
+      },
+    ] as { imagePath: string; alt: string; caption?: string; spanTwo?: boolean }[],
     entries: [] as FoodEntry[],
   },
   photography: {
