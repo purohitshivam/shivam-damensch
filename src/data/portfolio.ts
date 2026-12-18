@@ -16,6 +16,7 @@ export interface CompanyRoleCard {
   role: string;
   period: string;
   location?: string;
+  summary: string;
   metrics: { value: string; label: string; note?: string }[];
   qualitativeContext: string[];
 }
@@ -35,12 +36,13 @@ export interface CaseStudy {
   context: string;
   image: string;
   accentColor: string;
-  composition: string[]; // editorial garment-label inspired skills list
-  problemAndEvidence: string[];
+  composition: string[];
+  challenge: string;
+  challengeNotes?: string[];
   contribution: {
     summary: string;
-    points: string[];
-    ownershipNote: string;
+    points?: string[];
+    ownershipNote?: string;
   };
   verifiedImpact: {
     value: string;
@@ -51,7 +53,8 @@ export interface CaseStudy {
   dualCompanies?: CompanyRoleCard[];
   damenschHypothesis: {
     title: string;
-    points: string[];
+    summary: string;
+    points?: string[];
     caveat: string;
   };
   relatedIds: GarmentId[];
@@ -64,7 +67,7 @@ export interface NinetyDayPhase {
   summary: string;
   focusAreas: string[];
   deliverables: string[];
-  decisionGate: string;
+  decisionGate?: string;
 }
 
 export const SITE_META = {
@@ -72,14 +75,14 @@ export const SITE_META = {
   candidateName: 'Shivam Purohit',
   heroHeadline: 'Great growth starts from within.',
   supportingLine:
-    'I bring together strategy, analytics, execution and creativity to build businesses that grow from the inside out.',
-  secondaryLine:
-    'An interactive portfolio by Shivam Purohit, created for the Brand & Growth — Chief of Staff opportunity at DaMENSCH.',
-  primaryCta: 'Explore the collection',
-  secondaryCta: 'View case studies',
-  interactionHint: 'Select a garment to explore my work.',
-  footerDisclosure:
-    'Independent portfolio concept created for the Brand & Growth — Chief of Staff opportunity at DaMENSCH. Not an official DaMENSCH website or e-commerce store. Garment visuals are original, unbranded illustrations.',
+    'I work at the intersection of business growth, strategy and creativity. Over four years, I’ve helped businesses turn customer insights into measurable outcomes.',
+  modeTaglineDay: 'Solving problems. Understanding customers. Building businesses.',
+  primaryCta: 'Explore my work',
+  secondaryCta: 'Meet me after hours',
+  interactionHint: 'Select a garment to discover the work behind it.',
+  collectionHeading: 'Six pieces. Real business impact.',
+  collectionDescription:
+    'A collection of the problems I’ve worked on, the decisions I’ve contributed to and the results we’ve achieved.',
 };
 
 /**
@@ -107,34 +110,32 @@ export const CASE_STUDIES: CaseStudy[] = [
     competency: 'Revenue & Monetisation',
     shortMetric: '2× subscriptions',
     heroMetric: '2×',
-    heroMetricCaption: 'Subscriptions reported alongside ₹4,300 → ₹5,400 ARPU (+25.6%)',
-    headline: 'Growing revenue quality through pricing discipline and demand-gap diagnosis.',
+    heroMetricCaption: 'Subscriptions alongside ₹4,300 → ₹5,400 ARPU (+25.6%)',
+    headline: 'Growing revenue, not just volume.',
     attribution: 'Furlenco — Assistant Growth Manager / Category Analyst',
     period: 'Jun 2022 – Dec 2024',
     context:
-      'In a subscription-led consumer business, volume alone can mask margin erosion. This work focused on pairing subscription expansion with stronger average revenue per user and unlocking idle capital tied up in slow-moving inventory.',
+      'In a subscription-led consumer business, volume alone can mask margin pressure. This work focused on pairing subscription growth with stronger revenue per customer and unlocking slow-moving inventory.',
     image: '/assets/garment-trunks.webp',
     accentColor: '#FC5400',
     composition: ['Pricing Optimisation', 'Monetisation Strategy', 'ARPU Expansion', 'Demand-Gap Diagnosis', 'Inventory Unlock'],
-    problemAndEvidence: [
-      'Scaling subscriptions while lifting unit economics requires balancing entry accessibility with tier and bundle value.',
-      'Reported ARPU stood at ₹4,300 prior to pricing and monetisation adjustments, rising to ₹5,400 — a 25.6% increase calculated directly from those two reported figures.',
-      'Separately, slow-moving inventory represented locked capital requiring targeted demand-gap diagnosis rather than blanket discounting.',
-    ],
+    challenge:
+      'Scale subscriptions while improving revenue per customer and unlocking underutilised inventory.',
     contribution: {
-      summary: 'Worked across pricing optimisation, monetisation strategy, and demand-gap analysis.',
+      summary:
+        'I worked on pricing and monetisation, identifying demand gaps and opportunities to improve the economics of the business.',
       points: [
-        'Contributed to pricing optimisation and monetisation strategy supporting reported 2× subscription growth and ₹4,300 → ₹5,400 ARPU improvement.',
-        'Diagnosed demand gaps and applied pricing optimisation to help unlock ₹5 Cr of slow-moving inventory.',
+        'Contributed to pricing optimisation and monetisation strategy supporting 2× subscription growth and ₹4,300 → ₹5,400 ARPU improvement.',
+        'Diagnosed demand gaps and applied targeted pricing optimisation to help unlock ₹5 Cr in slow-moving inventory.',
       ],
       ownershipNote:
-        'Shown alongside team and business-level outcomes reported on the résumé; subscription growth, ARPU shift, and inventory unlock are presented as distinct results rather than attributing all impact to a single lever.',
+        'Subscription growth, ARPU improvement and the inventory unlock are distinct outcomes reported alongside wider team execution at Furlenco.',
     },
     verifiedImpact: [
       {
         value: '2×',
         label: 'Subscriptions',
-        detail: 'Reported subscription growth alongside ARPU improvement (Furlenco).',
+        detail: 'Subscription growth reported alongside ARPU improvement at Furlenco.',
       },
       {
         value: '₹4,300 → ₹5,400',
@@ -144,18 +145,19 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         value: '₹5 Cr',
         label: 'Slow-moving inventory unlocked',
-        detail: 'Distinct supporting result via demand-gap diagnosis and pricing optimisation.',
+        detail: 'Distinct supporting result through demand-gap diagnosis and pricing optimisation.',
       },
     ],
     chartType: 'arpu-slope',
     damenschHypothesis: {
-      title: 'Contribution-margin-aware pricing & bundle architecture',
+      title: 'Pricing, bundles & premium assortment',
+      summary:
+        'I would explore pricing, bundles and the premium assortment to identify opportunities to grow revenue per customer while protecting margins and brand positioning.',
       points: [
-        'Evaluate curated multi-pack and bundle pricing tuned to contribution margin per order rather than headline discounting.',
-        'Test premium fabric mix prominence and first-order AOV structures while monitoring return rates and conversion.',
-        'Identify slower-moving colourways or sizes early and pair them intelligently into complementary kits instead of eroding brand price integrity.',
+        'Evaluate curated multi-pack and bundle pricing tuned to contribution margin per order rather than blanket discounting.',
+        'Test premium fabric mix and first-order average order value while monitoring conversion and returns.',
       ],
-      caveat: 'Proposed hypothesis only — grounded in transferable principles, not internal DaMENSCH pricing data.',
+      caveat: 'Prospective application based on transferable experience, not current DaMENSCH performance data.',
     },
     relatedIds: ['briefs', 'socks'],
   },
@@ -164,53 +166,48 @@ export const CASE_STUDIES: CaseStudy[] = [
     index: '02',
     garmentName: 'The Conversion Boxer Brief',
     objectLabel: 'Sand boxer briefs',
-    competency: 'Conversion & Customer Growth',
+    competency: 'Conversion & Customer Experience',
     shortMetric: '7% → 15% CVR',
     heroMetric: '7% → 15%',
-    heroMetricCaption: 'Inside-sales conversion rate (+8 percentage points)',
-    headline: 'Turning existing intent into conversion through tighter workflows and clearer journeys.',
+    heroMetricCaption: 'Inside-sales conversion (+8 percentage points)',
+    headline: 'Making customer intent count.',
     attribution: 'Furlenco — Assistant Growth Manager / Category Analyst',
     period: 'Jun 2022 – Dec 2024',
     context:
-      'Improving conversion is often the highest-leverage complement to acquisition spend. Work spanned restructuring inside-sales execution while supporting broader end-to-end customer journey redesign.',
+      'Improving conversion is often the highest-leverage complement to acquisition spend. This work combined restructuring inside-sales execution with collaborative improvements across the broader customer journey.',
     image: '/assets/garment-briefs.webp',
     accentColor: '#000000',
     composition: ['Workflow Restructuring', 'Team Leadership (4)', 'Conversion Optimisation', 'Journey Redesign', 'Feature Prioritisation'],
-    problemAndEvidence: [
-      'Inside-sales conversion was reported at a 7% baseline before workflow restructuring.',
-      'Across the wider purchase path, friction in discovery and decision-making warranted end-to-end customer journey review and disciplined feature prioritisation.',
-      'Note: only the verified inside-sales conversion rates (7% and 15%) are plotted below; digital funnel stage counts are intentionally omitted because no stage-level baseline is attached.',
-    ],
+    challenge:
+      'Improve conversion by removing friction from sales workflows and the customer journey.',
     contribution: {
-      summary: 'Led a four-member team on inside-sales workflow restructuring and supported digital journey improvements.',
-      points: [
-        'Restructured inside-sales workflows and led a four-member team, lifting reported conversion from 7% to 15% (+8 percentage points).',
-        'Supported purchase conversion through redesign of the end-to-end customer journey and cross-functional feature prioritisation.',
-      ],
+      summary:
+        'I led a four-member team, restructured the sales workflow and collaborated with Product and Engineering on improvements to the customer journey and product features.',
       ownershipNote:
-        'Direct team leadership applies to the four-member inside-sales effort; end-to-end journey redesign was collaborative support alongside product and engineering.',
+        'Direct team leadership covered the four-member inside-sales effort; end-to-end journey redesign was collaborative work alongside Product and Engineering.',
     },
     verifiedImpact: [
       {
         value: '7% → 15%',
-        label: 'Inside-sales CVR',
-        detail: '+8 percentage points reported after workflow restructuring (Furlenco).',
+        label: 'Inside-sales conversion',
+        detail: 'Following sales workflow restructuring at Furlenco.',
       },
       {
-        value: '4-member',
-        label: 'Team led',
-        detail: 'Managed inside-sales workflow execution and conversion discipline.',
+        value: '+8 pp',
+        label: 'Percentage point lift',
+        detail: 'Delivered while leading a four-member inside-sales team.',
       },
     ],
     chartType: 'cvr-funnel',
     damenschHypothesis: {
-      title: 'Reducing fit & fabric uncertainty across the purchase path',
+      title: 'Discovery, fit confidence & purchase journey',
+      summary:
+        'I would look for friction in product discovery, size and fit confidence, and the purchase journey — testing ways to improve conversion while monitoring returns.',
       points: [
-        'Diagnose where shoppers hesitate across product/fit discovery, cart, and checkout using observed cohort drop-off before proposing redesigns.',
-        'Test clearer fit and fabric guidance, sharper PDP communication of functional benefits, and segmented lifecycle nudges.',
-        'Guard every conversion test against downstream fit-related returns and exchanges.',
+        'Review cohort drop-off across discovery, cart and checkout before prioritising changes.',
+        'Test clearer size, fit and fabric guidance while tracking downstream fit-related returns and exchanges.',
       ],
-      caveat: 'Proposed hypothesis only — does not assert specific friction points exist today without first reviewing DaMENSCH analytics.',
+      caveat: 'Prospective application based on transferable experience, not current DaMENSCH performance data.',
     },
     relatedIds: ['trunks', 'vest'],
   },
@@ -222,50 +219,45 @@ export const CASE_STUDIES: CaseStudy[] = [
     competency: 'Business Transformation',
     shortMetric: '50 → 800 subscriptions',
     heroMetric: '50 → 800',
-    heroMetricCaption: 'Subscriptions scaled on UNLMTD · Annual Spotlight Award',
-    headline: 'Reviving a subscription line by aligning product, marketing, and supply around one rhythm.',
+    heroMetricCaption: 'UNLMTD subscriptions · Annual Spotlight Award',
+    headline: 'Reviving a business, one lever at a time.',
     attribution: 'Furlenco / UNLMTD — Assistant Growth Manager / Category Analyst',
     period: 'Jun 2022 – Dec 2024',
     context:
-      'Turnarounds rarely come from one isolated function. Reviving the UNLMTD subscription business required connecting product readiness, marketing demand, and supply availability into a single operating loop.',
+      'Turnarounds rarely come from one isolated function. Reviving UNLMTD required connecting demand, customer experience, inventory availability and sales into one operating rhythm.',
     image: '/assets/garment-vest.webp',
     accentColor: '#FC5400',
     composition: ['Cross-Functional Execution', 'Business Turnaround', 'Operating Cadence', 'Product–Marketing–Supply Alignment', 'Stakeholder Alignment'],
-    problemAndEvidence: [
-      'UNLMTD stood at a reported 50 subscriptions prior to the revival effort.',
-      'Scaling the line required coordinated execution across Product, Marketing, and Supply rather than pushing demand into mismatched inventory or product gaps.',
-      'Reported figure reflects total subscriptions scaled from 50 to 800 (no monthly cadence or sub-period is assigned without separate confirmation).',
-    ],
+    challenge:
+      'Improve the performance of UNLMTD by addressing demand, customer experience, inventory and sales together.',
     contribution: {
-      summary: 'Drove cross-functional execution across Product, Marketing, and Supply to help revive UNLMTD.',
-      points: [
-        'Coordinated execution across Product, Marketing, and Supply as reported subscriptions scaled from 50 to 800.',
-        'Recognised with Furlenco’s annual spotlight award for reviving the UNLMTD subscription business.',
-      ],
+      summary:
+        'I coordinated across Product, Marketing and Supply, using regular performance reviews to align teams on the actions that mattered most.',
       ownershipNote:
-        'Outcome achieved through cross-functional execution with Product, Marketing, and Supply partners; recognised individually with the annual spotlight award.',
+        'Scale achieved through cross-functional execution across Product, Marketing and Supply; individually recognised with Furlenco’s Annual Spotlight Award for reviving UNLMTD.',
     },
     verifiedImpact: [
       {
         value: '50 → 800',
-        label: 'UNLMTD subscriptions',
-        detail: 'Reported scale achieved via cross-functional execution (Furlenco / UNLMTD).',
+        label: 'Subscriptions',
+        detail: 'Reported scale on Furlenco’s UNLMTD subscription business.',
       },
       {
-        value: 'Spotlight Award',
-        label: 'Annual recognition',
-        detail: 'Furlenco annual spotlight award for reviving the UNLMTD subscription business.',
+        value: 'Annual Spotlight',
+        label: 'Award recognition',
+        detail: 'Recognised at Furlenco for reviving the UNLMTD subscription business.',
       },
     ],
     chartType: 'unlmtd-scale',
     damenschHypothesis: {
-      title: 'Shared KPI ownership across brand, growth, merchandising & ops',
+      title: 'Shared KPIs & cross-functional rhythm',
+      summary:
+        'I would bring a similar operating approach to cross-functional growth priorities: shared KPIs, clear ownership and a regular cadence for reviewing progress.',
       points: [
-        'Act as the connective tissue ensuring brand storytelling, growth campaigns, merchandising assortment, and stock availability run on the same calendar.',
-        'Anchor weekly operating reviews around a small set of shared metrics (revenue, net contribution, stock cover, repeat rate) rather than siloed channel decks.',
-        'Use structured post-mortems and pre-launch readiness checks so launches don’t outpace inventory or PDP clarity.',
+        'Align brand storytelling, growth campaigns, merchandising and stock availability around one shared calendar.',
+        'Anchor weekly reviews around shared outcomes and clear next owners rather than siloed updates.',
       ],
-      caveat: 'Proposed working model — reflects Chief of Staff operating approach, not an assumption about existing DaMENSCH structure.',
+      caveat: 'Prospective application based on transferable experience, not current DaMENSCH performance data.',
     },
     relatedIds: ['boxers', 'tee'],
   },
@@ -277,44 +269,37 @@ export const CASE_STUDIES: CaseStudy[] = [
     competency: 'Strategy & Operations',
     shortMetric: '7–10% G2N improvement',
     heroMetric: '7–10%',
-    heroMetricCaption: 'Gross-to-Net improvement (Rapido) · 80% delivery cost reduction (Yocket)',
-    headline: 'Solving marketplace economics from the ground up with structured field insight.',
+    heroMetricCaption: 'G2N improvement (Rapido) · 80% delivery cost reduction (Yocket)',
+    headline: 'Solving business problems from the ground up.',
     attribution: 'Rapido (Mumbai) & Yocket',
     period: 'Feb 2025 – Jan 2026',
     context:
-      'Two distinct operating environments — hyperlocal auto supply in Mumbai at Rapido, and category operations at Yocket — both rooted in diagnosing unit-economics leaks directly alongside the people on the ground.',
+      'Two distinct operating environments — auto supply in Mumbai at Rapido, and category operations at Yocket — both rooted in diagnosing problems directly with the people on the ground.',
     image: '/assets/garment-boxers.webp',
     accentColor: '#251000',
-    composition: ['Unit Economics (G2N)', 'Incentive Design', 'Root-Cause Analysis', 'Process Optimisation', 'Qualitative Field Interviews'],
-    problemAndEvidence: [
-      'At Rapido (Mumbai), improving Gross-to-Net required understanding why captains faced earnings gaps and why dormant supply stayed inactive.',
-      'At Yocket, rising delivery costs and partner experience called for workflow simplification grounded in direct customer feedback.',
-      'Both roles are presented strictly separately below to avoid conflating metrics or implying shared causal chains across companies.',
-    ],
+    composition: ['Unit Economics (G2N)', 'Incentive Design', 'Root-Cause Analysis', 'Process Optimisation', 'Field Interviews'],
+    challenge:
+      'Diagnose unit-economics leaks and operational friction directly with frontline captains at Rapido and customers at Yocket.',
     contribution: {
-      summary: 'Combined structured interviews with frontline operators/customers and targeted economic & workflow interventions.',
+      summary:
+        'Paired structured field interviews with earnings and workflow analysis to turn on-ground insight into measurable operational improvements.',
       points: [
-        'Rapido: Diagnosed captain earnings gaps and designed a Minimum Guarantee strategy; spoke with 50+ captains to inform reactivation and supply actions.',
-        'Yocket: Optimised delivery processes and workflows informed by insights from 100+ customers.',
+        'Rapido: I used captain interviews and earnings analysis to understand gaps in the captain experience and contribute to the Minimum Guarantee strategy.',
+        'Yocket: I used customer feedback to help simplify the delivery workflow and improve its efficiency.',
       ],
       ownershipNote:
-        'Each company’s results are scoped strictly to its respective tenure and role, with wording faithful to the résumé and no extrapolated absolute baselines.',
+        'Results for Rapido and Yocket are presented separately below, scoped strictly to each role and tenure.',
     },
     verifiedImpact: [
       {
         value: '7–10%',
-        label: 'Gross-to-Net improvement',
-        detail: 'Rapido — via captain earnings-gap diagnosis and Minimum Guarantee strategy.',
+        label: 'G2N improvement · Rapido',
+        detail: 'Gross-to-Net improvement via captain earnings-gap diagnosis and Minimum Guarantee strategy.',
       },
       {
         value: '80%',
-        label: 'Delivery cost reduction',
-        detail: 'Yocket — reported via process and workflow optimisation.',
-      },
-      {
-        value: '150+',
-        label: 'Combined interviews',
-        detail: '50+ captain interviews (Rapido) and 100+ customer interviews (Yocket).',
+        label: 'Delivery cost reduction · Yocket',
+        detail: 'Achieved through delivery process and workflow optimisation.',
       },
     ],
     chartType: 'dual-company',
@@ -324,40 +309,45 @@ export const CASE_STUDIES: CaseStudy[] = [
         role: 'City Manager (Supply Side – Auto)',
         period: 'Jul 2025 – Jan 2026',
         location: 'Mumbai',
+        summary:
+          'I used captain interviews and earnings analysis to understand gaps in the captain experience and contribute to the Minimum Guarantee strategy.',
         metrics: [
-          { value: '7–10%', label: 'Gross-to-Net improvement', note: 'Via Minimum Guarantee strategy; no absolute baseline claimed' },
-          { value: '8%', label: 'Active captains increase' },
+          { value: '7–10%', label: 'G2N improvement', note: 'Gross-to-Net via Minimum Guarantee strategy' },
+          { value: '8%', label: 'Increase in active captains' },
           { value: '60%', label: 'Dormant captain participation', note: 'In targeted reactivation' },
-          { value: '50+', label: 'Captain interviews', note: 'Primary qualitative research' },
+          { value: '50+', label: 'Captain interviews' },
         ],
         qualitativeContext: [
-          'Diagnosed captain earnings gaps through on-ground feedback from 50+ captains in Mumbai.',
-          'Designed a Minimum Guarantee strategy aligned to earnings stability and Gross-to-Net economics.',
+          'Diagnosed captain earnings gaps through on-ground conversations with 50+ captains in Mumbai.',
+          'Contributed to a Minimum Guarantee strategy aimed at earnings stability and Gross-to-Net economics, alongside targeted reactivation of dormant captains.',
         ],
       },
       {
         company: 'Yocket',
         role: 'Category Manager',
         period: 'Feb 2025 – Jul 2025',
+        summary:
+          'I used customer feedback to help simplify the delivery workflow and improve its efficiency.',
         metrics: [
-          { value: '80%', label: 'Delivery cost reduction', note: 'From process & workflow optimisation' },
-          { value: '4.4 / 5', label: 'Partner ratings reached' },
-          { value: '100+', label: 'Customer interviews', note: 'Primary qualitative insights' },
+          { value: '80%', label: 'Delivery cost reduction' },
+          { value: '4.4 / 5', label: 'Partner ratings' },
+          { value: '100+', label: 'Customers spoken with' },
         ],
         qualitativeContext: [
-          'Spoke directly with 100+ customers to pinpoint workflow bottlenecks affecting delivery cost and service quality.',
-          'Streamlined operational processes while maintaining partner ratings at 4.4/5.',
+          'Spoke directly with 100+ customers to identify workflow bottlenecks affecting delivery cost and service quality.',
+          'Simplified operational processes while sustaining partner ratings at 4.4/5.',
         ],
       },
     ],
     damenschHypothesis: {
-      title: 'Root-cause channel economics reviews backed by customer voice',
+      title: 'Customer research meets channel economics',
+      summary:
+        'I would combine customer research with channel economics to identify the right problems to solve before committing resources to a solution.',
       points: [
-        'Run structured root-cause reviews across channel economics, discounting, returns, and retention with clear single-threaded owners.',
-        'Pair quantitative cohort cuts with regular qualitative customer interviews to separate perception gaps from product or fulfilment issues.',
-        'Prioritise interventions by incremental net contribution and operational feasibility rather than loudest symptom.',
+        'Pair cohort-level economics across channels, discounting, returns and retention with direct customer conversations.',
+        'Prioritise interventions by incremental net contribution and operational feasibility.',
       ],
-      caveat: 'Proposed hypothesis only — no claims regarding current DaMENSCH channel economics or operations.',
+      caveat: 'Prospective application based on transferable experience, not current DaMENSCH performance data.',
     },
     relatedIds: ['vest', 'socks'],
   },
@@ -367,51 +357,47 @@ export const CASE_STUDIES: CaseStudy[] = [
     garmentName: 'The Brand Tee',
     objectLabel: 'Taupe t-shirt',
     competency: 'Brand, GTM & Creativity',
-    shortMetric: '₹80L monthly revenue',
-    heroMetric: '₹80L',
-    heroMetricCaption: 'Monthly revenue scaled on Furlenco Store · 150 partnership subscriptions',
-    headline: 'Pairing commercial GTM rigour with tactile, memorable brand storytelling.',
+    shortMetric: '₹80 L monthly revenue',
+    heroMetric: '₹80 L',
+    heroMetricCaption: 'Monthly revenue at Furlenco Store · 150 partnership & GTM subscriptions',
+    headline: 'Where commercial thinking meets creativity.',
     attribution: 'Furlenco — Assistant Growth Manager / Category Analyst',
     period: 'Jun 2022 – Dec 2024',
     context:
-      'For a product-first consumer brand, creativity is not decoration — it is how customers grasp why a product feels different before they ever touch it. This thread pairs commercial GTM execution at Furlenco with original creative concept work.',
+      'For a product-first consumer brand, creativity is how customers grasp why a product feels different before they ever touch it. This piece pairs commercial GTM execution at Furlenco Store with original creative work.',
     image: '/assets/garment-tee.webp',
     accentColor: '#FC5400',
     composition: ['Merchandising Strategy', 'GTM Execution', 'Partnerships', 'Customer Acquisition', 'Creative Direction'],
-    problemAndEvidence: [
-      'Growing Furlenco Store required cohesive merchandising strategy and cross-team go-to-market execution rather than isolated listing updates.',
-      'Partnership channels offered an additional acquisition path requiring tailored GTM coordination.',
-    ],
+    challenge:
+      'Grow Furlenco Store by connecting product positioning and merchandising with cohesive go-to-market execution and new acquisition channels.',
     contribution: {
-      summary: 'Contributed to merchandising strategy, cross-team GTM execution, and partnership-led acquisition.',
-      points: [
-        'Helped scale Furlenco Store to ₹80 lakh monthly revenue through merchandising strategy and cross-team GTM execution.',
-        'Generated 150 subscriptions through partnership development, GTM, and customer acquisition initiatives.',
-      ],
+      summary:
+        'At Furlenco Store, I worked across merchandising, go-to-market initiatives and partnerships — connecting how products were positioned with how the business performed.',
       ownershipNote:
-        'Commercial outcomes reflect cross-team GTM execution at Furlenco. The creative showcase below features only this live, verifiable portfolio artifact — no placeholder screenshots or unverified traction.',
+        'Commercial outcomes reflect cross-team GTM execution at Furlenco Store; the store revenue milestone and partnership-led subscriptions are reported as separate initiatives.',
     },
     verifiedImpact: [
       {
-        value: '₹80L',
+        value: '₹80 L',
         label: 'Monthly revenue',
-        detail: 'Furlenco Store, via merchandising strategy and cross-team GTM execution.',
+        detail: 'Helped grow Furlenco Store to ₹80 L monthly revenue through merchandising and cross-team GTM execution.',
       },
       {
         value: '150',
         label: 'Subscriptions generated',
-        detail: 'Via partnership development, GTM, and customer acquisition initiatives.',
+        detail: 'Through partnership development, GTM and customer acquisition initiatives (separate from the store revenue metric).',
       },
     ],
     chartType: 'creative-gtm',
     damenschHypothesis: {
-      title: 'Benefit-led creator & merchandising storytelling with measurable conversion',
+      title: 'Product-first storytelling & creator experiments',
+      summary:
+        'I would explore product-first storytelling and creator-led experiments, connecting creative choices to measurable commercial outcomes.',
       points: [
-        'Develop creator and merchandising hypotheses that demonstrate tangible product benefits (comfort, breathability, durability) rather than generic lifestyle scripts.',
-        'Pair every creative bet with clean control comparisons and track incremental new-customer contribution, not vanity reach alone.',
-        'Keep visual editorial restraint consistent across paid, PDP, and lifecycle touchpoints.',
+        'Test creator and merchandising concepts anchored in tangible product benefits alongside clean controls.',
+        'Measure incremental new-customer contribution alongside reach and brand consistency.',
       ],
-      caveat: 'Proposed hypothesis only — no unverified product claims or assumed uplift.',
+      caveat: 'Prospective application based on transferable experience, not current DaMENSCH performance data.',
     },
     relatedIds: ['vest', 'trunks'],
   },
@@ -420,118 +406,117 @@ export const CASE_STUDIES: CaseStudy[] = [
     index: '06',
     garmentName: 'The Insight Socks',
     objectLabel: 'Cream & charcoal socks',
-    competency: 'Analytics & Business Intelligence',
+    competency: 'Analytics & Insights',
     shortMetric: '90% asset utilisation',
     heroMetric: '90%',
-    heroMetricCaption: 'Utilisation across ₹20 Cr assets · 17+ cities · ~12% category yield uptick',
-    headline: 'Building clear, automated visibility so teams spend time deciding — not reconciling.',
+    heroMetricCaption: 'Asset utilisation across ₹20 Cr in assets · 17+ cities · ~12% yield uplift',
+    headline: 'Turning data into better decisions.',
     attribution: 'Furlenco — Assistant Growth Manager / Category Analyst',
     period: 'Jun 2022 – Dec 2024',
     context:
-      'Socks are rarely the loudest part of an outfit, yet they carry every step. Analytics plays the same quiet foundational role: turning scattered operational tables into reliable decision loops.',
+      'Socks are rarely the loudest part of an outfit, yet they carry every step. Analytics plays the same foundational role: giving teams one reliable picture so they can spend time deciding rather than reconciling.',
     image: '/assets/garment-socks.webp',
     accentColor: '#000000',
     composition: ['Advanced Excel', 'Looker Studio', 'MoEngage', 'Demand Planning (17+ Cities)', 'KPI Architecture', 'Business Reviews'],
-    problemAndEvidence: [
-      'Managing ₹20 Cr of assets across 17+ cities requires dependable demand planning and timely utilisation tracking.',
-      'Manual reporting slows business reviews and fragments definitions across growth, merchandising, and supply teams.',
-    ],
+    challenge:
+      'Build reliable visibility into demand, inventory and business performance across multiple cities.',
     contribution: {
-      summary: 'Built automated KPI visibility, ran merchandising performance analysis, and supported multi-city demand planning.',
+      summary:
+        'I automated dashboards and KPI reviews, worked on demand and inventory planning, and identified merchandising opportunities.',
       points: [
-        'Supported demand planning across 17+ cities, with reported 90% utilisation across ₹20 Cr in assets.',
-        'Drove an approximate ~12% category yield uptick through merchandising performance analysis.',
-        'Automated KPI visibility dashboards and structured recurring business reviews using Advanced Excel, Looker Studio, and MoEngage.',
+        'Supported demand planning across 17+ cities, with 90% utilisation across ₹20 Cr in assets.',
+        'Identified merchandising opportunities contributing to a ~12% category yield uplift.',
+        'Built automated KPI dashboards and structured reviews using Advanced Excel, Looker Studio and MoEngage.',
       ],
-      ownershipNote:
-        'Only verified summary metrics (90%, ₹20 Cr, 17+ cities, ~12%) are visualised; the KPI tree is a conceptual driver map with no fabricated historical time series.',
     },
     verifiedImpact: [
       {
         value: '90%',
         label: 'Asset utilisation',
-        detail: 'Reported across ₹20 Cr assets (Furlenco).',
+        detail: 'Across ₹20 Cr in assets at Furlenco.',
       },
       {
         value: '17+ cities',
-        label: 'Demand planning footprint',
-        detail: 'Multi-city inventory and demand visibility.',
+        label: 'Multi-city footprint',
+        detail: 'Demand and inventory planning visibility.',
       },
       {
         value: '~12%',
-        label: 'Category yield uptick',
-        detail: 'Through merchandising performance analysis.',
+        label: 'Yield uplift',
+        detail: 'Category yield uplift through merchandising performance analysis.',
       },
     ],
     chartType: 'kpi-tree',
     damenschHypothesis: {
-      title: 'One coherent KPI spine from acquisition to net contribution & stock',
+      title: 'One shared view of the business',
+      summary:
+        'I would work towards a shared view of acquisition, conversion, retention, margins and inventory — so teams can make better decisions with the same understanding of the business.',
       points: [
-        'Build a lightweight, trusted reporting layer connecting revenue, net contribution, acquisition efficiency, conversion, retention, and stock health.',
-        'Agree on one definition per metric across Brand, Growth, Merchandising, and Ops before building new dashboards.',
-        'Anchor weekly reviews around exceptions, active experiments, and decisions needed rather than passive metric readouts.',
+        'Align on single definitions for core metrics across Brand, Growth, Merchandising and Operations before adding dashboards.',
+        'Centre weekly reviews on exceptions, active experiments and decisions required.',
       ],
-      caveat: 'Proposed hypothesis only — adapted after auditing DaMENSCH’s existing data stack and reporting cadence.',
+      caveat: 'Prospective application based on transferable experience, not current DaMENSCH performance data.',
     },
     relatedIds: ['trunks', 'boxers'],
   },
 ];
 
+export const NINETY_DAY_META = {
+  headline: 'My first 90 days at DaMENSCH.',
+  intro: 'Understand the business. Identify the right bets. Scale what works.',
+  closing: 'Listen with curiosity. Execute with discipline. Scale with conviction.',
+  note: 'A proposed approach, to be refined after understanding DaMENSCH’s business priorities and data.',
+};
+
 export const NINETY_DAY_PLAN: NinetyDayPhase[] = [
   {
-    id: 'diagnose',
+    id: 'understand',
     range: 'Days 1–30',
-    title: 'Diagnose',
-    summary:
-      'Listen first, map the numbers, and align on one shared definition of truth before proposing changes.',
+    title: 'Understand',
+    summary: 'Understand the business, customers and economics before proposing changes.',
     focusAreas: [
-      'Understand DaMENSCH’s brand thesis, product architecture, and positioning nuances with leadership and category owners.',
-      'Audit customer cohorts, channel economics, conversion journeys, SKU/return performance, and currently running experiments.',
-      'Meet cross-functional owners across Brand, Growth, Product, Merchandising, and Operations to identify friction and open decisions.',
-      'Align on baseline KPI definitions and one clean weekly operating review format.',
+      'Understand the brand, customers and product portfolio.',
+      'Review channel economics, conversion, retention and inventory.',
+      'Align with cross-functional teams on shared KPIs and priorities.',
     ],
-    deliverables: ['Diagnostic readout & key hypotheses memo', 'Shared baseline KPI dictionary & map', 'Single weekly operating review cadence'],
-    decisionGate: 'Leadership agreement on the top 2–3 bottlenecks worth testing first.',
+    deliverables: ['Business diagnostic and prioritised growth opportunities.'],
   },
   {
     id: 'experiment',
     range: 'Days 31–60',
     title: 'Experiment',
-    summary:
-      'Turn evidence into a focused shortlist of disciplined, guardrail-protected tests with clear owners.',
+    summary: 'Prioritise the sharpest bets, assign clear ownership and run disciplined tests.',
     focusAreas: [
-      'Select a tight shortlist of high-leverage hypotheses backed by Days 1–30 evidence (avoiding parallel test noise).',
-      'Assign a single owner, timeline, primary KPI, and explicit guardrails to every test.',
-      'Design experiments with clean control groups or holdouts wherever operationally feasible.',
-      'Launch and maintain a shared, transparent experiment log visible to all stakeholders.',
+      'Prioritise high-impact growth hypotheses.',
+      'Establish owners, success metrics and guardrails.',
+      'Run controlled experiments and document what we learn.',
     ],
-    deliverables: ['Prioritised experiment backlog (scored & scoped)', 'Test charters with primary KPIs & guardrails', 'Shared live experiment log'],
-    decisionGate: 'Mid-point hygiene check: data integrity, sample pacing, and zero guardrail breaches.',
+    deliverables: ['Prioritised experiment pipeline and performance tracker.'],
   },
   {
     id: 'scale',
     range: 'Days 61–90',
     title: 'Scale',
-    summary:
-      'Measure incrementality honestly — double down on what works, stop what doesn’t, and lock in the cadence.',
+    summary: 'Back what proves incremental impact, stop what doesn’t and lock in the rhythm.',
     focusAreas: [
-      'Review measured impact and incrementality across completed tests rather than cherry-picking top-line metrics.',
-      'Scale validated wins into standard operating playbooks; revise or stop unsuccessful experiments cleanly.',
-      'Document learnings (including negative results) so institutional knowledge compounds.',
-      'Establish a durable leadership dashboard and recurring Brand & Growth operating cadence.',
+      'Review incremental impact and commercial viability.',
+      'Scale validated initiatives and discontinue those that do not work.',
+      'Establish a recurring leadership review and execution rhythm.',
     ],
-    deliverables: ['Scale / revise / stop recommendations', 'Documented learnings repository', 'Leadership dashboard & recurring review rhythm'],
-    decisionGate: 'Transition into next-quarter roadmap with repeatable experimentation velocity.',
+    deliverables: ['Growth roadmap and operating framework.'],
   },
 ];
 
 export const ABOUT_DATA = {
   name: 'Shivam Purohit',
-  education: 'Masters’ Union — PGP in Technology & Business Management (2026–present)',
-  experienceSummary:
-    '4+ years of experience across business growth, category management, strategy and operations, with Furlenco, Rapido, Yocket and FrontRow.',
-  positioningStatement:
-    'I combine customer insight, analytical rigour, cross-functional execution and creative storytelling.',
+  headline: 'An analytical thinker with a creative instinct.',
+  education: 'Masters’ Union — PGP in Technology and Business Management (2026–present)',
+  experienceHeadline: '4+ years across growth, strategy, category management and operations',
+  bioParagraphs: [
+    'I’m currently pursuing my PGP in Technology and Business Management at Masters’ Union. Over the last four years, I’ve worked across growth, strategy, category management and operations.',
+    'My experiences at Furlenco, Rapido, Yocket and FrontRow have taught me to combine data, customer understanding and cross-functional execution to solve real business problems.',
+    'I enjoy understanding why things work, questioning why they don’t, and finding better ways to build them. Beyond work, I’m drawn to storytelling, design, photography and creating memorable experiences.',
+  ],
   interests: ['Basketball', 'Storytelling', 'Photography', 'Creative experimentation'],
   timeline: [
     {
@@ -549,7 +534,7 @@ export const ABOUT_DATA = {
       company: 'Yocket',
       period: 'Feb 2025 – Jul 2025',
       highlights: [
-        'Reported 80% delivery cost reduction from process/workflow optimisation.',
+        '80% delivery cost reduction from process and workflow optimisation.',
         'Partner ratings reached 4.4/5; insights gathered from 100+ customers.',
       ],
     },
@@ -558,9 +543,9 @@ export const ABOUT_DATA = {
       company: 'Furlenco',
       period: 'Jun 2022 – Dec 2024',
       highlights: [
-        '2× subscriptions reported alongside ARPU ₹4,300 → ₹5,400 (+25.6%); ₹5 Cr slow-moving inventory unlocked.',
-        'Inside-sales CVR 7% → 15% (+8 pp) leading a four-member team; UNLMTD scaled 50 → 800 subscriptions (annual spotlight award).',
-        'Furlenco Store scaled to ₹80L monthly revenue; 150 partnership subscriptions; 90% utilisation across ₹20 Cr assets (17+ cities); ~12% category yield uptick.',
+        '2× subscriptions alongside ARPU ₹4,300 → ₹5,400 (+25.6%); ₹5 Cr slow-moving inventory unlocked.',
+        'Inside-sales conversion 7% → 15% (+8 pp) leading a four-member team; UNLMTD scaled 50 → 800 subscriptions (Annual Spotlight Award).',
+        'Furlenco Store scaled to ₹80 L monthly revenue; 150 subscriptions via partnership development, GTM and acquisition; 90% utilisation across ₹20 Cr in assets (17+ cities); ~12% category yield uplift.',
       ],
     },
     {
@@ -568,7 +553,7 @@ export const ABOUT_DATA = {
       company: 'FrontRow',
       period: 'May 2021 – Nov 2021',
       highlights: [
-        '₹1.5L monthly revenue and 10% above monthly targets.',
+        '₹1.5 L monthly revenue and 10% above monthly targets.',
         '100+ daily customer engagements.',
       ],
     },

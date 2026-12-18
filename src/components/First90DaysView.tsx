@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, CheckCircle2 } from 'lucide-react';
-import { NINETY_DAY_PLAN } from '../data/portfolio';
+import { NINETY_DAY_META, NINETY_DAY_PLAN } from '../data/portfolio';
 
 export function First90DaysView({ onBack }: { onBack: () => void }) {
   const [activeId, setActiveId] = useState(NINETY_DAY_PLAN[0].id);
@@ -15,21 +15,20 @@ export function First90DaysView({ onBack }: { onBack: () => void }) {
             <ArrowLeft size={15} />
             Back to terrace
           </button>
-          <span className="mono-label">Care Label · Operating Plan</span>
+          <span className="mono-label">Care Label · First 90 Days</span>
         </div>
 
         <div className="unfolded-label">
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16 }}>
             <div style={{ maxWidth: 660 }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 10 }}>
-                <span className="badge-tag proposed">Proposed working style</span>
-                <span className="mono-label">100% Evidence-led · Not an employment claim</span>
+                <span className="badge-tag proposed">Proposed approach</span>
               </div>
               <h1 id="plan-title" style={{ fontSize: 'clamp(1.9rem, 3.4vw, 2.8rem)' }}>
-                First 90 Days
+                {NINETY_DAY_META.headline}
               </h1>
-              <p style={{ fontSize: '1rem', color: 'var(--charcoal-soft)', marginTop: 10 }}>
-                A calm, structured ramp for the Brand &amp; Growth — Chief of Staff role: diagnose before prescribing, run clean guardrail-protected tests, and scale only what proves incremental value.
+              <p style={{ fontSize: '1.05rem', color: 'var(--charcoal-soft)', marginTop: 10 }}>
+                {NINETY_DAY_META.intro}
               </p>
             </div>
             <button
@@ -72,7 +71,7 @@ export function First90DaysView({ onBack }: { onBack: () => void }) {
 
               <div className="phase-detail-grid" role="tabpanel" aria-label={`${activePhase.range} ${activePhase.title}`}>
                 <div>
-                  <span className="mono-label">{activePhase.range} · Focus areas</span>
+                  <span className="mono-label">{activePhase.range} · Focus</span>
                   <h2 style={{ fontSize: '1.45rem', margin: '6px 0 14px' }}>{activePhase.title}</h2>
                   <ul className="case-bullets">
                     {activePhase.focusAreas.map((item) => (
@@ -82,19 +81,15 @@ export function First90DaysView({ onBack }: { onBack: () => void }) {
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                   <div style={{ padding: 16, background: 'var(--ivory)', borderRadius: 4, border: '1px solid var(--border)' }}>
-                    <span className="mono-label">Key deliverables</span>
+                    <span className="mono-label">Deliverable</span>
                     <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
                       {activePhase.deliverables.map((d) => (
-                        <li key={d} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: '0.88rem' }}>
+                        <li key={d} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: '0.92rem' }}>
                           <CheckCircle2 size={16} style={{ color: 'var(--brand-orange)', flexShrink: 0, marginTop: 2 }} />
                           <span>{d}</span>
                         </li>
                       ))}
                     </ul>
-                  </div>
-                  <div style={{ padding: 14, background: 'var(--brand-beige)', borderRadius: 4, border: '1px solid var(--border)', borderLeft: '3px solid var(--brand-orange)' }}>
-                    <span className="mono-label" style={{ color: 'var(--brand-brown)' }}>Decision gate</span>
-                    <p style={{ fontSize: '0.86rem', color: 'var(--charcoal)', marginTop: 4 }}>{activePhase.decisionGate}</p>
                   </div>
                 </div>
               </div>
@@ -105,8 +100,7 @@ export function First90DaysView({ onBack }: { onBack: () => void }) {
                 <div key={phase.id} className="phase-detail-grid">
                   <div>
                     <span className="mono-label">{phase.range}</span>
-                    <h2 style={{ fontSize: '1.35rem', margin: '4px 0 8px' }}>{phase.title}</h2>
-                    <p style={{ fontSize: '0.92rem', color: 'var(--charcoal-soft)', marginBottom: 12 }}>{phase.summary}</p>
+                    <h2 style={{ fontSize: '1.35rem', margin: '4px 0 10px' }}>{phase.title}</h2>
                     <ul className="case-bullets">
                       {phase.focusAreas.map((item) => (
                         <li key={item}>{item}</li>
@@ -115,19 +109,15 @@ export function First90DaysView({ onBack }: { onBack: () => void }) {
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                     <div style={{ padding: 14, background: 'var(--ivory)', borderRadius: 4, border: '1px solid var(--border)' }}>
-                      <span className="mono-label">Deliverables</span>
+                      <span className="mono-label">Deliverable</span>
                       <ul style={{ listStyle: 'none', padding: 0, margin: '8px 0 0', display: 'flex', flexDirection: 'column', gap: 8 }}>
                         {phase.deliverables.map((d) => (
-                          <li key={d} style={{ display: 'flex', gap: 8, fontSize: '0.84rem' }}>
+                          <li key={d} style={{ display: 'flex', gap: 8, fontSize: '0.88rem' }}>
                             <CheckCircle2 size={15} style={{ color: 'var(--brand-orange)', flexShrink: 0, marginTop: 2 }} />
                             <span>{d}</span>
                           </li>
                         ))}
                       </ul>
-                    </div>
-                    <div style={{ padding: 12, background: 'var(--brand-beige)', borderRadius: 4, border: '1px solid var(--border)', borderLeft: '3px solid var(--brand-orange)' }}>
-                      <span className="mono-label" style={{ color: 'var(--brand-brown)' }}>Decision gate</span>
-                      <p style={{ fontSize: '0.82rem', marginTop: 3 }}>{phase.decisionGate}</p>
                     </div>
                   </div>
                 </div>
@@ -135,8 +125,11 @@ export function First90DaysView({ onBack }: { onBack: () => void }) {
             </div>
           )}
 
-          <p className="chart-caption" style={{ marginTop: 22, textAlign: 'center' }}>
-            Handle with curiosity · Measure with incrementality · Scale with discipline. This plan illustrates a proposed approach, not an employment claim.
+          <p style={{ marginTop: 28, textAlign: 'center', fontSize: '1rem', fontWeight: 500, color: 'var(--charcoal)' }}>
+            {NINETY_DAY_META.closing}
+          </p>
+          <p className="chart-caption" style={{ marginTop: 8, textAlign: 'center' }}>
+            {NINETY_DAY_META.note}
           </p>
         </div>
       </div>

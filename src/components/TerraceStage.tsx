@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Sun } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Moon, Sun } from 'lucide-react';
 import {
   CASE_STUDIES,
   SITE_META,
@@ -31,7 +31,6 @@ interface TerraceStageProps {
   onSelectInterest: (id: InterestId) => void;
   onOpenFirst90Days: () => void;
   onExploreCollection: () => void;
-  onViewCaseStudies: () => void;
   onExploreMyWorld: () => void;
   onSwitchMode: (mode: SiteMode) => void;
   returnFocusGarmentId: GarmentId | null;
@@ -51,7 +50,6 @@ export function TerraceStage({
   onSelectInterest,
   onOpenFirst90Days,
   onExploreCollection,
-  onViewCaseStudies,
   onExploreMyWorld,
   onSwitchMode,
   returnFocusGarmentId,
@@ -647,7 +645,8 @@ export function TerraceStage({
                     {SITE_META.primaryCta}
                     <ArrowRight size={16} aria-hidden="true" />
                   </button>
-                  <button type="button" className="btn-secondary" onClick={onViewCaseStudies}>
+                  <button type="button" className="btn-secondary" onClick={() => onSwitchMode('night')}>
+                    <Moon size={15} aria-hidden="true" />
                     {SITE_META.secondaryCta}
                   </button>
                 </div>
@@ -664,7 +663,6 @@ export function TerraceStage({
                 </div>
                 <h1 className="hero-headline">{AFTER_HOURS_HERO.headline}</h1>
                 <p className="hero-supporting">{AFTER_HOURS_HERO.supporting}</p>
-                <p className="hero-secondary">{AFTER_HOURS_HERO.secondary}</p>
                 <div className="hero-ctas">
                   <button type="button" className="btn-primary" onClick={onExploreMyWorld}>
                     {AFTER_HOURS_HERO.primaryCta}
@@ -702,7 +700,8 @@ export function TerraceStage({
                   {SITE_META.primaryCta}
                   <ArrowRight size={15} aria-hidden="true" />
                 </button>
-                <button type="button" className="btn-secondary" onClick={onViewCaseStudies}>
+                <button type="button" className="btn-secondary" onClick={() => onSwitchMode('night')}>
+                  <Moon size={14} aria-hidden="true" />
                   {SITE_META.secondaryCta}
                 </button>
               </div>
@@ -797,7 +796,7 @@ export function TerraceStage({
                   <div>
                     <span className="mono-label">Care Label</span>
                     <strong style={{ fontSize: '0.95rem', display: 'block' }}>First 90 Days</strong>
-                    <span style={{ fontSize: '0.78rem', color: 'var(--charcoal-muted)' }}>Proposed working plan for DaMENSCH</span>
+                    <span style={{ fontSize: '0.78rem', color: 'var(--charcoal-muted)' }}>Proposed approach for DaMENSCH</span>
                   </div>
                 </button>
               </div>
@@ -812,7 +811,6 @@ export function TerraceStage({
               </div>
               <h1>{AFTER_HOURS_HERO.headline}</h1>
               <p className="hero-supporting">{AFTER_HOURS_HERO.supporting}</p>
-              <p className="hero-secondary">{AFTER_HOURS_HERO.secondary}</p>
               <div className="hero-ctas">
                 <button type="button" className="btn-primary" onClick={onExploreMyWorld}>
                   {AFTER_HOURS_HERO.primaryCta}
@@ -908,7 +906,7 @@ export function TerraceStage({
                 <strong>7–10%</strong> G2N (Rapido)
               </span>
               <span className="quickbar-stat">
-                <strong>₹80L/mo</strong> Furlenco Store
+                <strong>₹80 L/mo</strong> Furlenco Store
               </span>
             </div>
           </div>

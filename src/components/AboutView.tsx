@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, FileText, Mail, Printer, Sun } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, FileText, Mail, Moon, Printer, Sun } from 'lucide-react';
 import { ABOUT_DATA, CASE_STUDIES, CONTACT_CONFIG, type GarmentId, type InterestId, type SiteMode } from '../data/portfolio';
 import { PERSONAL_INTERESTS, PERSONAL_PROFILE } from '../data/personal';
 
@@ -9,6 +9,7 @@ interface AboutViewProps {
   onOpenFirst90Days: () => void;
   onSelectInterest: (id: InterestId) => void;
   onSwitchMode: (mode: SiteMode) => void;
+  onExploreMyWorld: () => void;
 }
 
 export function AboutView({
@@ -18,6 +19,7 @@ export function AboutView({
   onOpenFirst90Days,
   onSelectInterest,
   onSwitchMode,
+  onExploreMyWorld,
 }: AboutViewProps) {
   if (mode === 'night') {
     return (
@@ -33,20 +35,43 @@ export function AboutView({
 
           <header className="about-hero">
             <div>
-              <span className="mono-label">Beyond the desk</span>
+              <span className="mono-label">After Hours · {PERSONAL_PROFILE.name}</span>
               <h1 id="about-night-title" style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.2rem)', marginTop: 8 }}>
-                {PERSONAL_PROFILE.name}
+                {PERSONAL_PROFILE.headline}
               </h1>
-              <p style={{ fontSize: '1.12rem', color: 'var(--text-primary)', fontWeight: 500, marginTop: 14, maxWidth: '52ch' }}>
-                {PERSONAL_PROFILE.personalIntro}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 18, maxWidth: '58ch' }}>
+                {PERSONAL_PROFILE.paragraphs.map((para, i) => (
+                  <p
+                    key={para}
+                    style={{
+                      fontSize: i === 0 ? '1.1rem' : '0.98rem',
+                      color: i === 0 || i === PERSONAL_PROFILE.paragraphs.length - 1 ? 'var(--text-primary)' : 'var(--text-muted)',
+                      fontWeight: i === 0 ? 500 : 400,
+                      lineHeight: 1.68,
+                    }}
+                  >
+                    {para}
+                  </p>
+                ))}
+              </div>
+              <p
+                className="mono-label"
+                style={{
+                  marginTop: 22,
+                  color: 'var(--brand-orange)',
+                  fontSize: '0.78rem',
+                  letterSpacing: '0.08em',
+                }}
+              >
+                {PERSONAL_PROFILE.closingLine}
               </p>
-              <p style={{ fontSize: '0.96rem', color: 'var(--text-muted)', marginTop: 14, maxWidth: '58ch', lineHeight: 1.65 }}>
-                Outside of strategy, numbers, and growth reviews, this terrace is where the rest of life lives — three major trekking expeditions, 17 years of supporting Manchester United, capturing everyday moments on camera, listening to rap and hip-hop, experimenting with AI music, sharing good food, and watching films that linger long after the credits roll.
-              </p>
-              <div style={{ marginTop: 22 }}>
-                <button type="button" className="btn-secondary" onClick={() => onSwitchMode('day')}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 24 }}>
+                <button type="button" className="btn-primary" onClick={() => onSwitchMode('day')}>
                   <Sun size={15} aria-hidden="true" />
-                  Switch to By Day (professional view)
+                  Explore my work
+                </button>
+                <button type="button" className="btn-secondary" onClick={onExploreMyWorld}>
+                  Back to my world
                 </button>
               </div>
             </div>
@@ -57,14 +82,14 @@ export function AboutView({
                 href={CONTACT_CONFIG.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary"
+                className="btn-secondary"
                 style={{ justifyContent: 'space-between' }}
               >
-                LinkedIn Profile
+                Let’s connect on LinkedIn.
                 <ArrowUpRight size={16} />
               </a>
               <div style={{ paddingTop: 12, borderTop: '1px solid var(--border)' }}>
-                <span className="mono-label">Six corners of this terrace</span>
+                <span className="mono-label">My World</span>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
                   {PERSONAL_INTERESTS.map((item) => (
                     <button
@@ -74,7 +99,7 @@ export function AboutView({
                       onClick={() => onSelectInterest(item.id)}
                     >
                       <span>{item.label}</span>
-                      <span className="mono-label">{item.objectTitle} →</span>
+                      <span className="mono-label">Explore →</span>
                     </button>
                   ))}
                 </div>
@@ -101,65 +126,86 @@ export function AboutView({
             onClick={() => window.print()}
           >
             <Printer size={14} />
-            Print summary
+            Print career summary
           </button>
         </div>
 
         <header className="about-hero">
           <div>
-            <span className="mono-label">About · Fast recruiter view</span>
+            <span className="mono-label">About · {ABOUT_DATA.name}</span>
             <h1 id="about-title" style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.2rem)', marginTop: 8 }}>
-              {ABOUT_DATA.name}
+              {ABOUT_DATA.headline}
             </h1>
-            <p style={{ fontSize: '1.08rem', color: 'var(--charcoal)', fontWeight: 500, marginTop: 12 }}>
-              “{ABOUT_DATA.positioningStatement}”
+            <p className="mono-label" style={{ marginTop: 14, color: 'var(--brand-orange)' }}>
+              {ABOUT_DATA.experienceHeadline}
             </p>
-            <p style={{ fontSize: '0.96rem', color: 'var(--charcoal-soft)', marginTop: 12, maxWidth: '60ch' }}>
-              {ABOUT_DATA.experienceSummary}
-            </p>
-            <p style={{ fontSize: '0.9rem', color: 'var(--charcoal-muted)', marginTop: 8 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 14, maxWidth: '60ch' }}>
+              {ABOUT_DATA.bioParagraphs.map((para) => (
+                <p key={para} style={{ fontSize: '0.98rem', color: 'var(--charcoal-soft)', lineHeight: 1.66 }}>
+                  {para}
+                </p>
+              ))}
+            </div>
+            <p style={{ fontSize: '0.9rem', color: 'var(--charcoal-muted)', marginTop: 12 }}>
               {ABOUT_DATA.education}
             </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 22 }} className="no-print">
+              <a
+                href={CONTACT_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                Let’s connect on LinkedIn.
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <button type="button" className="btn-secondary" onClick={() => onSwitchMode('night')}>
+                <Moon size={15} aria-hidden="true" />
+                Get to know me after hours.
+              </button>
+            </div>
           </div>
 
           <aside className="about-card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <span className="mono-label">Profile &amp; links</span>
-            <a
-              href={CONTACT_CONFIG.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-              style={{ justifyContent: 'space-between' }}
-            >
-              LinkedIn Profile
-              <ArrowUpRight size={16} />
-            </a>
-            {CONTACT_CONFIG.approvedResumeUrl && (
-              <a
-                href={CONTACT_CONFIG.approvedResumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary"
-                style={{ justifyContent: 'space-between' }}
-              >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                  <FileText size={15} /> Approved Résumé
-                </span>
-                <ArrowUpRight size={15} />
-              </a>
-            )}
-            {CONTACT_CONFIG.email && (
-              <a href={`mailto:${CONTACT_CONFIG.email}`} className="btn-secondary" style={{ justifyContent: 'space-between' }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                  <Mail size={15} /> {CONTACT_CONFIG.email}
-                </span>
-                <ArrowUpRight size={15} />
-              </a>
-            )}
-            {!CONTACT_CONFIG.email && !CONTACT_CONFIG.approvedResumeUrl && (
-              <p style={{ fontSize: '0.78rem', color: 'var(--charcoal-muted)' }}>
-                Direct email, phone, and downloadable résumé are intentionally omitted pending candidate confirmation. Reach out via LinkedIn above.
-              </p>
+            <span className="mono-label">Snapshot</span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div>
+                <strong style={{ display: 'block', fontSize: '1.25rem' }}>4+ years</strong>
+                <span style={{ fontSize: '0.84rem', color: 'var(--charcoal-soft)' }}>Growth, strategy, category &amp; operations</span>
+              </div>
+              <div>
+                <strong style={{ display: 'block', fontSize: '0.96rem' }}>Masters’ Union</strong>
+                <span style={{ fontSize: '0.84rem', color: 'var(--charcoal-soft)' }}>PGP in Technology &amp; Business Management</span>
+              </div>
+              <div>
+                <strong style={{ display: 'block', fontSize: '0.96rem' }}>Furlenco · Rapido · Yocket · FrontRow</strong>
+              </div>
+            </div>
+            {(CONTACT_CONFIG.approvedResumeUrl || CONTACT_CONFIG.email) && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, paddingTop: 12, borderTop: '1px solid var(--border)' }}>
+                {CONTACT_CONFIG.approvedResumeUrl && (
+                  <a
+                    href={CONTACT_CONFIG.approvedResumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary"
+                    style={{ justifyContent: 'space-between' }}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                      <FileText size={15} /> Résumé
+                    </span>
+                    <ArrowUpRight size={15} />
+                  </a>
+                )}
+                {CONTACT_CONFIG.email && (
+                  <a href={`mailto:${CONTACT_CONFIG.email}`} className="btn-secondary" style={{ justifyContent: 'space-between' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                      <Mail size={15} /> {CONTACT_CONFIG.email}
+                    </span>
+                    <ArrowUpRight size={15} />
+                  </a>
+                )}
+              </div>
             )}
 
             <div style={{ paddingTop: 12, borderTop: '1px solid var(--border)' }}>
@@ -175,8 +221,8 @@ export function AboutView({
 
         {/* Compact case-study index */}
         <section style={{ padding: '36px 0', borderBottom: '1px solid var(--border)' }}>
-          <span className="mono-label">Direct index · 30-second scan</span>
-          <h2 style={{ fontSize: '1.5rem', margin: '6px 0 18px' }}>Case studies &amp; working plan</h2>
+          <span className="mono-label">Explore my work</span>
+          <h2 style={{ fontSize: '1.5rem', margin: '6px 0 18px' }}>Career at a glance</h2>
           <div style={{ overflowX: 'auto', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6 }}>
             <table className="recruiter-index-table">
               <thead>
@@ -184,7 +230,7 @@ export function AboutView({
                   <th>#</th>
                   <th>Competency</th>
                   <th>Company</th>
-                  <th>Verified headline metric</th>
+                  <th>Key outcome</th>
                   <th className="no-print">Link</th>
                 </tr>
               </thead>
@@ -202,7 +248,7 @@ export function AboutView({
                         style={{ fontSize: '0.8rem' }}
                         onClick={() => onSelectCase(cs.id)}
                       >
-                        Open →
+                        Explore →
                       </button>
                     </td>
                   </tr>
@@ -210,11 +256,11 @@ export function AboutView({
                 <tr>
                   <td className="mono-num">90D</td>
                   <td><strong>First 90 Days</strong></td>
-                  <td style={{ color: 'var(--charcoal-muted)', fontSize: '0.84rem' }}>Proposed working plan</td>
-                  <td className="mono-num" style={{ color: 'var(--charcoal-soft)' }}>Diagnose · Experiment · Scale</td>
+                  <td style={{ color: 'var(--charcoal-muted)', fontSize: '0.84rem' }}>Proposed approach</td>
+                  <td className="mono-num" style={{ color: 'var(--charcoal-soft)' }}>Understand · Experiment · Scale</td>
                   <td className="no-print">
                     <button type="button" className="nav-link" style={{ fontSize: '0.8rem' }} onClick={onOpenFirst90Days}>
-                      Open →
+                      Explore →
                     </button>
                   </td>
                 </tr>

@@ -24,8 +24,8 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
         <div className="chart-box">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 18 }}>
             <div>
-              <span className="mono-label">Reported ARPU comparison</span>
-              <h4 style={{ fontSize: '1.05rem', marginTop: 3 }}>₹4,300 → ₹5,400 (+25.6% calculated)</h4>
+              <span className="mono-label">ARPU comparison</span>
+              <h4 style={{ fontSize: '1.05rem', marginTop: 3 }}>₹4,300 → ₹5,400 (+25.6%)</h4>
             </div>
           </div>
           <svg
@@ -91,7 +91,7 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
             />
           </svg>
           <p className="chart-caption">
-            Formula: (5,400 − 4,300) / 4,300 = +25.58% (rounded to +25.6%). Source: Furlenco résumé record. Intermediate month-by-month points are intentionally omitted.
+            Calculated as (5,400 − 4,300) / 4,300 = +25.6%. Source: Furlenco.
           </p>
         </div>
       );
@@ -141,7 +141,7 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
                 <span className="mono-label">Diagnostic funnel framework</span>
                 <h4 style={{ fontSize: '1.0rem', marginTop: 3 }}>End-to-end purchase journey structure</h4>
               </div>
-              <span className="badge-tag conceptual">Conceptual · No stage counts</span>
+              <span className="badge-tag conceptual">Conceptual framework</span>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
               {stages.map((st, i) => (
@@ -169,7 +169,7 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
               ))}
             </div>
             <p className="chart-caption">
-              Stage-level digital conversion counts are omitted because no baseline counts are attached.
+              Conceptual overview of the end-to-end purchase journey.
             </p>
           </div>
         </div>
@@ -183,7 +183,7 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 18 }}>
               <div>
                 <span className="mono-label">UNLMTD subscriptions</span>
-                <h4 style={{ fontSize: '1.05rem', marginTop: 3 }}>50 → 800 subscriptions (reported scale)</h4>
+                <h4 style={{ fontSize: '1.05rem', marginTop: 3 }}>50 → 800 subscriptions</h4>
               </div>
             </div>
             <svg
@@ -212,15 +212,15 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
               <text x={498} y={104} fontSize="12" fontFamily="IBM Plex Mono, monospace" fontWeight="600" fill="#000000">800</text>
             </svg>
             <p className="chart-caption">
-              Note: No monthly label or intermediate time period is assigned without separate confirmation.
+              UNLMTD subscriptions at Furlenco.
             </p>
           </div>
 
           <div className="chart-box">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
               <div>
-                <span className="mono-label">Interactive operating model</span>
-                <h4 style={{ fontSize: '1.0rem', marginTop: 3 }}>Cross-functional execution loop (editable notes)</h4>
+                <span className="mono-label">Operating model</span>
+                <h4 style={{ fontSize: '1.0rem', marginTop: 3 }}>Cross-functional execution loop</h4>
               </div>
               <span className="badge-tag conceptual">Conceptual workflow</span>
             </div>
@@ -241,7 +241,7 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
             </div>
             <div style={{ marginTop: 14 }}>
               <label htmlFor="workflow-note-input" className="mono-label" style={{ display: 'block', marginBottom: 6 }}>
-                Stage focus — {DEFAULT_WORKFLOW_STEPS[activeStepIdx].label} (editable for discussion)
+                Stage focus — {DEFAULT_WORKFLOW_STEPS[activeStepIdx].label}
               </label>
               <textarea
                 id="workflow-note-input"
@@ -266,7 +266,7 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
               />
             </div>
             <p className="chart-caption">
-              Illustrative operating loop showing how I structure cross-functional alignment — not a claim of Furlenco’s exact historical internal process.
+              How I approach cross-functional execution.
             </p>
           </div>
         </div>
@@ -288,6 +288,9 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
               {co.location && (
                 <span className="mono-label" style={{ display: 'block', marginTop: 6 }}>{co.location}</span>
               )}
+              <p style={{ fontSize: '0.9rem', color: 'var(--charcoal)', lineHeight: 1.55, marginTop: 12 }}>
+                {co.summary}
+              </p>
               <div className="company-card-metrics">
                 {co.metrics.map((m) => (
                   <div key={m.label}>
@@ -310,32 +313,17 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
     case 'creative-gtm': {
       return (
         <div className="chart-box">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
-            <div>
-              <span className="mono-label">Featured original creative concept</span>
-              <h4 style={{ fontSize: '1.1rem', marginTop: 3 }}>Growth, From the Inside Out — This Portfolio</h4>
-            </div>
-            <span className="badge-tag verified">Live artifact</span>
+          <div style={{ marginBottom: 14 }}>
+            <span className="mono-label">Featured creative project · DaSHIVAM</span>
+            <h4 style={{ fontSize: '1.22rem', marginTop: 6, lineHeight: 1.25 }}>
+              Why send a résumé when you can build an experience?
+            </h4>
           </div>
-          <p style={{ fontSize: '0.92rem', color: 'var(--charcoal-soft)', lineHeight: 1.6 }}>
-            Rather than sending a static slide deck, this portfolio translates DaMENSCH’s core premise — thoughtful everyday essentials engineered from the inside out — into a tactile Indian golden-hour rooftop editorial. Each garment represents a verified business competency, the woven care label unfolds into a 90-day operating plan, and switching to After Hours reveals the personal world beyond the numbers.
+          <p style={{ fontSize: '0.96rem', color: 'var(--charcoal-soft)', lineHeight: 1.68, maxWidth: '64ch' }}>
+            I reimagined a traditional portfolio using something familiar to DaMENSCH — everyday apparel. Each garment represents a professional competency, while the terrace transforms after hours to reveal my creative and personal side. One space. Two perspectives. A more human way to tell my story.
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 16 }}>
-            <div style={{ padding: 12, background: 'var(--ivory)', borderRadius: 4, border: '1px solid var(--border)' }}>
-              <span className="mono-label">Brief</span>
-              <p style={{ fontSize: '0.82rem', marginTop: 4 }}>Make analytical &amp; operational credibility clear within 30 seconds while showing editorial craft.</p>
-            </div>
-            <div style={{ padding: 12, background: 'var(--ivory)', borderRadius: 4, border: '1px solid var(--border)' }}>
-              <span className="mono-label">Craft &amp; Motion</span>
-              <p style={{ fontSize: '0.82rem', marginTop: 4 }}>Shared wind simulation driving 2.5D top-pinned cloth meshes, catenary rope, swaying foliage, and directional shadows.</p>
-            </div>
-            <div style={{ padding: 12, background: 'var(--ivory)', borderRadius: 4, border: '1px solid var(--border)' }}>
-              <span className="mono-label">Restraint</span>
-              <p style={{ fontSize: '0.82rem', marginTop: 4 }}>Unbranded illustrative garments, zero fake metrics, zero faux e-commerce UI, full keyboard &amp; print accessibility.</p>
-            </div>
-          </div>
-          <p className="chart-caption">
-            Additional personal creative work (e.g. SpaceSync, Floopee, Float, photography, or audio experiments) is reserved to be added only once verified visual assets are supplied.
+          <p className="chart-caption" style={{ marginTop: 16 }}>
+            Concept · Creative direction · AI-assisted execution
           </p>
         </div>
       );
@@ -347,8 +335,8 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
           <div className="chart-box">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
               <div>
-                <span className="mono-label">Reported asset utilisation</span>
-                <h4 style={{ fontSize: '1.05rem', marginTop: 3 }}>90% across ₹20 Cr assets</h4>
+                <span className="mono-label">Asset utilisation</span>
+                <h4 style={{ fontSize: '1.05rem', marginTop: 3 }}>90% across ₹20 Cr in assets</h4>
               </div>
             </div>
             <div
@@ -385,17 +373,17 @@ export function CaseCharts({ caseStudy }: { caseStudy: CaseStudy }) {
               </div>
             </div>
             <p className="chart-caption">
-              Accompanied by demand planning across 17+ cities and ~12% category yield uptick (Furlenco). No historical time series invented.
+              Accompanied by demand planning across 17+ cities and ~12% category yield uplift (Furlenco).
             </p>
           </div>
 
           <div className="chart-box">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
               <div>
-                <span className="mono-label">Conceptual KPI driver tree</span>
+                <span className="mono-label">KPI driver tree</span>
                 <h4 style={{ fontSize: '1.0rem', marginTop: 3 }}>Connecting growth levers to net contribution</h4>
               </div>
-              <span className="badge-tag conceptual">Conceptual · No figures</span>
+              <span className="badge-tag conceptual">Conceptual driver map</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'stretch' }}>
               <div style={{ textAlign: 'center', padding: 12, background: 'var(--charcoal)', color: 'var(--ivory-soft)', borderRadius: 4, fontWeight: 500, fontSize: '0.92rem' }}>

@@ -454,6 +454,23 @@ html[data-mode='after-hours'] body {
   border-color: var(--brand-orange);
   color: var(--brand-black);
   transform: translateX(-50%) translateY(-2px);
+  white-space: normal;
+  text-align: center;
+  max-width: min(300px, 28vw);
+  border-radius: 12px;
+  padding: 6px 12px;
+  line-height: 1.35;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.night-chip-bottom.hovered {
+  top: auto;
+  bottom: 8px;
+}
+
+.night-chip.united.hovered {
+  transform: translateX(-64%) translateY(-2px);
 }
 
 .night-chip.hovered .night-chip-sub {
@@ -1309,6 +1326,45 @@ html[data-mode='after-hours'] body {
 .screening-canvas-frame h1 {
   font-size: clamp(2.1rem, 4vw, 3.4rem);
   color: var(--brand-white);
+}
+
+/* Quiet editorial personality reflection (shared across all 6 After Hours detail pages) */
+.personality-reflection {
+  margin-top: clamp(36px, 5vw, 56px);
+  padding: clamp(24px, 3.6vw, 38px) clamp(22px, 3.8vw, 42px);
+  background: rgba(37, 16, 0, 0.52);
+  border-top: 1px solid rgba(237, 230, 224, 0.16);
+  border-right: 1px solid rgba(237, 230, 224, 0.08);
+  border-bottom: 1px solid rgba(237, 230, 224, 0.16);
+  border-left: 2px solid var(--brand-orange);
+  border-radius: 0 4px 4px 0;
+  text-align: left;
+  max-width: 780px;
+}
+
+.personality-reflection-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-orange);
+}
+
+.personality-reflection-headline {
+  font-size: clamp(1.25rem, 2.2vw, 1.68rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--brand-white);
+  margin-top: 8px;
+}
+
+.personality-reflection-copy {
+  font-size: clamp(0.95rem, 1.04vw, 1.02rem);
+  line-height: 1.7;
+  color: var(--brand-beige);
+  margin-top: 12px;
+  max-width: 62ch;
 }
 
 /* Portaled Full-Screen Gallery Lightbox */

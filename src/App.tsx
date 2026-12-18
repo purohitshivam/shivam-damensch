@@ -548,7 +548,7 @@ export function App() {
               </button>
               <button type="button" onClick={() => navigate({ type: 'about', mode: 'day' })}>
                 <span>About</span>
-                <span className="mono-label">Profile</span>
+                <span className="mono-label">Career at a glance</span>
               </button>
             </>
           ) : (
@@ -559,7 +559,7 @@ export function App() {
               </button>
               <button type="button" onClick={() => navigate({ type: 'my-world' })}>
                 <span>My World</span>
-                <span className="mono-label">6 corners</span>
+                <span className="mono-label">6 interests</span>
               </button>
               <button type="button" onClick={() => navigate({ type: 'about', mode: 'night' })}>
                 <span>About</span>
@@ -623,7 +623,6 @@ export function App() {
               onSelectInterest={handleSelectInterest}
               onOpenFirst90Days={() => navigate({ type: 'first-90-days' })}
               onExploreCollection={() => navigate({ type: 'collection' })}
-              onViewCaseStudies={() => navigate({ type: 'about', mode: 'day' })}
               onExploreMyWorld={() => navigate({ type: 'my-world' })}
               onSwitchMode={switchMode}
               returnFocusGarmentId={returnFocusGarmentId}
@@ -679,6 +678,7 @@ export function App() {
             onOpenFirst90Days={() => navigate({ type: 'first-90-days' })}
             onSelectInterest={handleSelectInterest}
             onSwitchMode={switchMode}
+            onExploreMyWorld={() => navigate({ type: 'my-world' })}
           />
         )}
       </main>

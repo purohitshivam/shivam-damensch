@@ -46,7 +46,7 @@ export function CaseStudyView({
           <div className="case-garment-panel">
             <img src={caseStudy.image} alt={`${caseStudy.garmentName} — ${caseStudy.objectLabel}`} />
             <div className="case-garment-spec">
-              <span className="mono-label">Composition · Core Capabilities</span>
+              <span className="mono-label">Core strengths</span>
               <div className="composition-chips">
                 {caseStudy.composition.map((skill) => (
                   <span key={skill} className="spec-chip">
@@ -56,7 +56,6 @@ export function CaseStudyView({
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, fontSize: '0.74rem', color: 'var(--charcoal-muted)' }}>
                 <span className="mono-label">{caseStudy.objectLabel}</span>
-                <span className="mono-label">Care: Verified data</span>
               </div>
             </div>
           </div>
@@ -74,7 +73,7 @@ export function CaseStudyView({
             </div>
 
             <div className="case-hero-metric-box">
-              <span className="mono-label">Headline verified metric</span>
+              <span className="mono-label">Key outcome</span>
               <span className="case-hero-metric">{caseStudy.heroMetric}</span>
               <span style={{ fontSize: '0.84rem', color: 'var(--charcoal-soft)' }}>
                 {caseStudy.heroMetricCaption}
@@ -85,46 +84,54 @@ export function CaseStudyView({
           </div>
         </header>
 
-        {/* 2. Business problem & known evidence */}
+        {/* 1. The challenge */}
         <section className="case-section">
           <div>
             <span className="mono-label">01 · Context</span>
-            <h3>Problem &amp; known evidence</h3>
+            <h3>The challenge</h3>
           </div>
-          <ul className="case-bullets">
-            {caseStudy.problemAndEvidence.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <div>
+            <p style={{ fontSize: '1.04rem', lineHeight: 1.65, color: 'var(--charcoal)' }}>
+              {caseStudy.challenge}
+            </p>
+            {caseStudy.challengeNotes && caseStudy.challengeNotes.length > 0 && (
+              <ul className="case-bullets" style={{ marginTop: 12 }}>
+                {caseStudy.challengeNotes.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+          </div>
         </section>
 
-        {/* 3. Candidate's contribution */}
+        {/* 2. Candidate's contribution */}
         <section className="case-section">
           <div>
             <span className="mono-label">02 · Execution</span>
             <h3>My contribution</h3>
           </div>
           <div>
-            <p style={{ fontWeight: 500, marginBottom: 12, color: 'var(--charcoal)' }}>
+            <p style={{ fontWeight: 500, fontSize: '1.02rem', lineHeight: 1.6, marginBottom: caseStudy.contribution.points?.length ? 12 : 0, color: 'var(--charcoal)' }}>
               {caseStudy.contribution.summary}
             </p>
-            <ul className="case-bullets">
-              {caseStudy.contribution.points.map((pt) => (
-                <li key={pt}>{pt}</li>
-              ))}
-            </ul>
-            <p className="ownership-note">{caseStudy.contribution.ownershipNote}</p>
+            {caseStudy.contribution.points && caseStudy.contribution.points.length > 0 && (
+              <ul className="case-bullets">
+                {caseStudy.contribution.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            )}
+            {caseStudy.contribution.ownershipNote && (
+              <p className="ownership-note">{caseStudy.contribution.ownershipNote}</p>
+            )}
           </div>
         </section>
 
-        {/* 4. Business impact / Performance report */}
+        {/* 3. Business impact */}
         <section className="case-section">
           <div>
-            <span className="mono-label">03 · Performance report</span>
+            <span className="mono-label">03 · Results</span>
             <h3>Business impact</h3>
-            <span className="badge-tag verified" style={{ marginTop: 10 }}>
-              Résumé evidence
-            </span>
           </div>
           <div>
             <div className="impact-cards-row">
@@ -140,31 +147,36 @@ export function CaseStudyView({
           </div>
         </section>
 
-        {/* 5. What I'd bring to DaMENSCH */}
+        {/* 4. At DaMENSCH */}
         <section className="case-section">
           <div>
-            <span className="mono-label">04 · Transfer of learning</span>
-            <h3>What I’d bring to DaMENSCH</h3>
-            <span className="badge-tag proposed" style={{ marginTop: 10 }}>
-              Proposed hypothesis
-            </span>
+            <span className="mono-label">04 · Prospective</span>
+            <h3>At DaMENSCH</h3>
           </div>
           <div className="hypothesis-panel">
-            <span className="badge-tag proposed">Proposed · Not current DaMENSCH data</span>
+            <span className="badge-tag proposed">Ideas to explore at DaMENSCH</span>
             <h4>{caseStudy.damenschHypothesis.title}</h4>
-            <ul className="case-bullets">
-              {caseStudy.damenschHypothesis.points.map((pt) => (
-                <li key={pt}>{pt}</li>
-              ))}
-            </ul>
+            <p style={{ fontSize: '0.96rem', lineHeight: 1.62, color: 'var(--charcoal)', marginTop: 8 }}>
+              {caseStudy.damenschHypothesis.summary}
+            </p>
+            {caseStudy.damenschHypothesis.points && caseStudy.damenschHypothesis.points.length > 0 && (
+              <ul className="case-bullets" style={{ marginTop: 12 }}>
+                {caseStudy.damenschHypothesis.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            )}
+            <p className="chart-caption" style={{ marginTop: 14 }}>
+              {caseStudy.damenschHypothesis.caveat}
+            </p>
           </div>
         </section>
 
-        {/* 6. Related cases */}
+        {/* 5. Explore more work */}
         <section className="case-section" style={{ borderBottom: 'none' }}>
           <div>
-            <span className="mono-label">05 · Connected work</span>
-            <h3>Related pieces</h3>
+            <span className="mono-label">05 · Continue</span>
+            <h3>Explore more work</h3>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 14 }}>
             {relatedCases.map((rc) => (

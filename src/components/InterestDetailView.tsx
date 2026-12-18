@@ -22,6 +22,7 @@ import {
   type ApprovedAudioTrack,
 } from '../data/personal';
 import type { InterestId } from '../data/portfolio';
+import { PersonalityReflection } from './PersonalityReflection';
 
 interface InterestDetailViewProps {
   id: InterestId;
@@ -215,44 +216,40 @@ export function InterestDetailView({
                 <h1 id="interest-title">{meta.headline}</h1>
                 <p className="interest-intro">{meta.intro}</p>
                 <div className="travel-fact-card">
-                  <span className="mono-label" style={{ color: 'var(--brand-brown)' }}>From the résumé</span>
-                  <strong>{PERSONAL_CONTENT.travel.knownFact}</strong>
+                  <strong>{PERSONAL_CONTENT.travel.treksCount} major treks</strong>
                 </div>
               </div>
             </header>
 
-            {PERSONAL_CONTENT.travel.entries.length > 0 ? (
-              <div className="journal-grid">
-                {[...PERSONAL_CONTENT.travel.entries]
-                  .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
-                  .map((entry) => (
-                    <article key={entry.title} className="journal-postcard">
-                      {entry.photoPaths?.[0] && (
-                        <img src={entry.photoPaths[0]} alt={entry.title} className="journal-postcard-img" loading="lazy" />
-                      )}
-                      <div style={{ padding: 20 }}>
-                        {(entry.location || entry.date) && (
-                          <span className="mono-label" style={{ color: 'var(--brand-brown)' }}>
-                            {[entry.location, entry.date].filter(Boolean).join(' · ')}
-                          </span>
+            {PERSONAL_CONTENT.travel.entries.length > 0 && (
+              <section style={{ marginTop: 36 }} aria-label="Travel stories gallery">
+                <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Postcards from the road.</span>
+                <div className="journal-grid" style={{ marginTop: 14 }}>
+                  {[...PERSONAL_CONTENT.travel.entries]
+                    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
+                    .map((entry) => (
+                      <article key={entry.title} className="journal-postcard">
+                        {entry.photoPaths?.[0] && (
+                          <img src={entry.photoPaths[0]} alt={entry.title} className="journal-postcard-img" loading="lazy" />
                         )}
-                        <h2 style={{ fontSize: '1.35rem', marginTop: 4, color: 'var(--brand-black)' }}>{entry.title}</h2>
-                        <p style={{ marginTop: 10, color: 'var(--brand-brown)', lineHeight: 1.6 }}>{entry.reflection}</p>
-                        {entry.highlight && (
-                          <p style={{ marginTop: 10, fontSize: '0.84rem', color: 'var(--brand-black)', fontWeight: 500 }}>
-                            Highlight: {entry.highlight}
-                          </p>
-                        )}
-                      </div>
-                    </article>
-                  ))}
-              </div>
-            ) : (
-              <div className="minimal-journal-note">
-                <p>
-                  This journal holds personal notes and photography from the trails and cities that have stayed with me — added directly from Shivam’s own archive.
-                </p>
-              </div>
+                        <div style={{ padding: 20 }}>
+                          {(entry.location || entry.date) && (
+                            <span className="mono-label" style={{ color: 'var(--brand-brown)' }}>
+                              {[entry.location, entry.date].filter(Boolean).join(' · ')}
+                            </span>
+                          )}
+                          <h2 style={{ fontSize: '1.35rem', marginTop: 4, color: 'var(--brand-black)' }}>{entry.title}</h2>
+                          <p style={{ marginTop: 10, color: 'var(--brand-brown)', lineHeight: 1.6 }}>{entry.reflection}</p>
+                          {entry.highlight && (
+                            <p style={{ marginTop: 10, fontSize: '0.84rem', color: 'var(--brand-black)', fontWeight: 500 }}>
+                              Highlight: {entry.highlight}
+                            </p>
+                          )}
+                        </div>
+                      </article>
+                    ))}
+                </div>
+              </section>
             )}
           </>
         )}
@@ -274,17 +271,14 @@ export function InterestDetailView({
                   <span className="mono-num united-tenure-num">{PERSONAL_CONTENT.manchesterUnited.fanYears}</span>
                   <div>
                     <strong style={{ display: 'block', fontSize: '0.96rem' }}>Years supporting Manchester United</strong>
-                    <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-                      Through every season, late kick-off, and stretch of rebuild.
-                    </span>
                   </div>
                 </div>
               </div>
             </header>
 
             {PERSONAL_CONTENT.manchesterUnited.approvedPhotos.length > 0 && (
-              <section style={{ marginTop: 36 }} aria-label="Manchester United moments gallery">
-                <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Moments</span>
+              <section style={{ marginTop: 36 }} aria-label="Manchester United gallery">
+                <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>My life in red.</span>
                 <div className="united-gallery">
                   {PERSONAL_CONTENT.manchesterUnited.approvedPhotos.map((photo, i) => (
                     <button
@@ -311,7 +305,7 @@ export function InterestDetailView({
 
             {(PERSONAL_CONTENT.manchesterUnited.memories.length > 0 ||
               PERSONAL_CONTENT.manchesterUnited.favoritePlayers.length > 0 ||
-              PERSONAL_CONTENT.manchesterUnited.favoriteMatches.length > 0) ? (
+              PERSONAL_CONTENT.manchesterUnited.favoriteMatches.length > 0) && (
               <div className="united-sections">
                 {PERSONAL_CONTENT.manchesterUnited.favoritePlayers.length > 0 && (
                   <div className="night-card">
@@ -344,13 +338,7 @@ export function InterestDetailView({
                   </article>
                 ))}
               </div>
-            ) : PERSONAL_CONTENT.manchesterUnited.approvedPhotos.length === 0 ? (
-              <div className="minimal-journal-note united-note">
-                <p>
-                  No crest or borrowed highlight reel here — just a plain red scarf draped over a chair and 17 years of backing one club.
-                </p>
-              </div>
-            ) : null}
+            )}
           </>
         )}
 
@@ -371,18 +359,12 @@ export function InterestDetailView({
                   </span>
                   <h1 id="interest-title">{meta.headline}</h1>
                   <p className="interest-intro">{meta.intro}</p>
-                  {PERSONAL_CONTENT.food.philosophy && (
-                    <div className="food-philosophy-card">
-                      <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>What the table says</span>
-                      <p>{PERSONAL_CONTENT.food.philosophy}</p>
-                    </div>
-                  )}
                 </div>
               </header>
 
               {PERSONAL_CONTENT.food.approvedPhotos.length > 0 && (
                 <section style={{ marginTop: 36 }} aria-label="Food gallery">
-                  <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Plates &amp; moments</span>
+                  <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Worth another bite.</span>
                   <div className="food-gallery">
                     {PERSONAL_CONTENT.food.approvedPhotos.map((photo, i) => (
                       <button
@@ -422,7 +404,7 @@ export function InterestDetailView({
                 </div>
               )}
 
-              {visible.length > 0 ? (
+              {visible.length > 0 && (
                 <div className="menu-grid">
                   {visible.map((e) => (
                     <article key={`${e.dish}-${e.place}`} className="night-card">
@@ -436,13 +418,7 @@ export function InterestDetailView({
                     </article>
                   ))}
                 </div>
-              ) : PERSONAL_CONTENT.food.approvedPhotos.length === 0 ? (
-                <div className="minimal-journal-note">
-                  <p>
-                    The table is set for places actually visited and dishes genuinely worth returning for — personal food notes live here without borrowed reviews or ratings.
-                  </p>
-                </div>
-              ) : null}
+              )}
             </>
           );
         })()}
@@ -460,18 +436,12 @@ export function InterestDetailView({
                 </span>
                 <h1 id="interest-title">{meta.headline}</h1>
                 <p className="interest-intro">{meta.intro}</p>
-                {PERSONAL_CONTENT.photography.philosophy && (
-                  <div className="food-philosophy-card">
-                    <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>What the lens notices</span>
-                    <p>{PERSONAL_CONTENT.photography.philosophy}</p>
-                  </div>
-                )}
               </div>
             </header>
 
-            {PERSONAL_CONTENT.photography.photos.length > 0 ? (
+            {PERSONAL_CONTENT.photography.photos.length > 0 && (
               <section style={{ marginTop: 36 }} aria-label="Photography gallery">
-                <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Frames</span>
+                <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Moments worth keeping.</span>
                 <div className="photo-gallery-bento">
                   {PERSONAL_CONTENT.photography.photos.map((photo, i) => (
                     <button
@@ -497,16 +467,6 @@ export function InterestDetailView({
                   ))}
                 </div>
               </section>
-            ) : (
-              <div className="viewfinder-minimal">
-                <span className="vf-corner tl" aria-hidden="true" />
-                <span className="vf-corner tr" aria-hidden="true" />
-                <span className="vf-corner bl" aria-hidden="true" />
-                <span className="vf-corner br" aria-hidden="true" />
-                <p>
-                  Quiet light, street corners, and unscripted details — original photographs are curated directly from Shivam’s camera roll with no stock or generated stand-ins.
-                </p>
-              </div>
             )}
           </>
         )}
@@ -546,7 +506,7 @@ export function InterestDetailView({
             {PERSONAL_CONTENT.music.featuredVideos.length > 0 && (() => {
               const activeVideo = PERSONAL_CONTENT.music.featuredVideos.find((v) => v.videoId === activeVideoId);
               return (
-                <section style={{ marginTop: 36 }} aria-label="On rotation music videos">
+                <section style={{ marginTop: 36 }} aria-label="What’s on repeat">
                   <div ref={playerRef} />
                   {activeVideo && (
                     <div className="music-now-playing" role="region" aria-label={`Now playing: ${activeVideo.title}`}>
@@ -589,7 +549,7 @@ export function InterestDetailView({
                     </div>
                   )}
 
-                  <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>On rotation</span>
+                  <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>What’s on repeat</span>
                   <div className="music-video-grid">
                     {PERSONAL_CONTENT.music.featuredVideos.map((video) => {
                       const isPlaying = activeVideoId === video.videoId;
@@ -648,7 +608,7 @@ export function InterestDetailView({
 
             {PERSONAL_CONTENT.music.approvedOriginalAudio.length > 0 && (
               <section style={{ marginTop: 32 }}>
-                <span className="mono-label">Approved original &amp; AI experiments</span>
+                <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Made by me, with AI</span>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 14 }}>
                   {PERSONAL_CONTENT.music.approvedOriginalAudio.map((track) => (
                     <AudioTrackRow key={track.audioPath} track={track} />
@@ -683,7 +643,7 @@ export function InterestDetailView({
 
             {PERSONAL_CONTENT.music.favoriteArtists.length > 0 && (
               <section style={{ marginTop: 28 }}>
-                <span className="mono-label">Artists in rotation</span>
+                <span className="mono-label">Artists I keep coming back to</span>
                 <div className="composition-chips" style={{ marginTop: 10 }}>
                   {PERSONAL_CONTENT.music.favoriteArtists.map((a) => (
                     <span key={a} className="spec-chip">{a}</span>
@@ -691,17 +651,6 @@ export function InterestDetailView({
                 </div>
               </section>
             )}
-
-            {PERSONAL_CONTENT.music.featuredVideos.length === 0 &&
-              PERSONAL_CONTENT.music.approvedOriginalAudio.length === 0 &&
-              PERSONAL_CONTENT.music.playlists.length === 0 &&
-              PERSONAL_CONTENT.music.favoriteArtists.length === 0 && (
-                <div className="minimal-journal-note">
-                  <p>
-                    The turntable is reserved for approved playlists and original AI-music experiments — nothing autoplays, and no commercial tracks are embedded without permission.
-                  </p>
-                </div>
-              )}
           </>
         )}
 
@@ -718,43 +667,76 @@ export function InterestDetailView({
               </div>
             </header>
 
-            {PERSONAL_CONTENT.movies.favoriteFilms.length > 0 ? (
-              <div className="menu-grid" style={{ marginTop: 32 }}>
-                {PERSONAL_CONTENT.movies.favoriteFilms.map((film) => (
-                  <article key={film.title} className="night-card">
-                    <span className="mono-label">
-                      {[film.year, film.director].filter(Boolean).join(' · ') || 'Film'}
-                    </span>
-                    <h2 style={{ fontSize: '1.25rem', marginTop: 4 }}>{film.title}</h2>
-                    <p style={{ marginTop: 8, color: 'var(--text-muted)' }}>{film.reflection}</p>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <div className="minimal-journal-note">
-                <p>
-                  Good storytelling shapes how I think about pacing, detail, and emotion. Favorite films, directors, and personal notes are added directly from Shivam’s own list.
-                </p>
-              </div>
+            {PERSONAL_CONTENT.movies.favoriteFilms.length > 0 && (
+              <section style={{ marginTop: 36 }}>
+                <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Films I’d watch again</span>
+                <div className="menu-grid" style={{ marginTop: 14 }}>
+                  {PERSONAL_CONTENT.movies.favoriteFilms.map((film) => (
+                    <article key={film.title} className="night-card">
+                      <span className="mono-label">
+                        {[film.year, film.director].filter(Boolean).join(' · ') || 'Film'}
+                      </span>
+                      <h2 style={{ fontSize: '1.25rem', marginTop: 4 }}>{film.title}</h2>
+                      <p style={{ marginTop: 8, color: 'var(--text-muted)' }}>{film.reflection}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {PERSONAL_CONTENT.movies.favoriteDirectors.length > 0 && (
+              <section style={{ marginTop: 28 }}>
+                <span className="mono-label">Filmmakers I admire</span>
+                <div className="composition-chips" style={{ marginTop: 10 }}>
+                  {PERSONAL_CONTENT.movies.favoriteDirectors.map((d) => (
+                    <span key={d} className="spec-chip">{d}</span>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {PERSONAL_CONTENT.movies.recommendationLists.length > 0 && (
+              <section style={{ marginTop: 28 }}>
+                <span className="mono-label">Stories worth recommending</span>
+                <div className="menu-grid" style={{ marginTop: 14 }}>
+                  {PERSONAL_CONTENT.movies.recommendationLists.map((list) => (
+                    <article key={list.title} className="night-card">
+                      <h2 style={{ fontSize: '1.15rem' }}>{list.title}</h2>
+                      {list.note && <p style={{ marginTop: 6, fontSize: '0.88rem', color: 'var(--text-muted)' }}>{list.note}</p>}
+                      <ul className="case-bullets" style={{ marginTop: 10, fontSize: '0.88rem' }}>
+                        {list.films.map((f) => (
+                          <li key={f}>{f}</li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+              </section>
             )}
           </>
         )}
 
+        {/* Quiet editorial personality reflection — rendered once per After Hours interest page */}
+        <PersonalityReflection reflection={meta.reflection} />
+
         {/* Previous / Next Interest navigation */}
-        <nav className="case-pagination" aria-label="Personal interest pagination" style={{ marginTop: 52 }}>
-          <button type="button" className="page-nav-card" onClick={() => onSelectInterest(prev.id)}>
-            <span className="mono-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <ArrowLeft size={12} /> Previous · {prev.objectTitle}
-            </span>
-            <strong style={{ fontSize: '1.05rem', marginTop: 4 }}>{prev.label}</strong>
-          </button>
-          <button type="button" className="page-nav-card next" onClick={() => onSelectInterest(next.id)}>
-            <span className="mono-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              Next · {next.objectTitle} <ArrowRight size={12} />
-            </span>
-            <strong style={{ fontSize: '1.05rem', marginTop: 4 }}>{next.label}</strong>
-          </button>
-        </nav>
+        <div style={{ marginTop: 52 }}>
+          <span className="mono-label" style={{ display: 'block', marginBottom: 14 }}>Explore more interests</span>
+          <nav className="case-pagination" aria-label="Personal interest pagination" style={{ marginTop: 0 }}>
+            <button type="button" className="page-nav-card" onClick={() => onSelectInterest(prev.id)}>
+              <span className="mono-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <ArrowLeft size={12} /> Previous · {prev.objectTitle}
+              </span>
+              <strong style={{ fontSize: '1.05rem', marginTop: 4 }}>{prev.label}</strong>
+            </button>
+            <button type="button" className="page-nav-card next" onClick={() => onSelectInterest(next.id)}>
+              <span className="mono-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                Next · {next.objectTitle} <ArrowRight size={12} />
+              </span>
+              <strong style={{ fontSize: '1.05rem', marginTop: 4 }}>{next.label}</strong>
+            </button>
+          </nav>
+        </div>
       </div>
 
       {/* Accessible Gallery Lightbox (portaled to body to escape viewFade stacking context) */}

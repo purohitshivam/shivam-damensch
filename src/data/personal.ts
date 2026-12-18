@@ -80,6 +80,11 @@ export interface FilmList {
   films: string[];
 }
 
+export interface PersonalityReflectionData {
+  headline: string;
+  copy: string;
+}
+
 export interface PersonalInterestMeta {
   id: InterestId;
   label: string;
@@ -89,25 +94,36 @@ export interface PersonalInterestMeta {
   intro: string;
   thumbnail: string;
   thumbnailAlt: string;
+  reflection: PersonalityReflectionData;
   accent?: string;
 }
 
 export const AFTER_HOURS_HERO = {
   eyebrow: 'AFTER HOURS',
   headline: 'Life beyond the numbers.',
-  supporting: 'The places I go, the stories I love, the music I listen to and the moments I collect.',
-  secondary: 'The other side of Shivam Purohit.',
+  supporting:
+    'When I’m not figuring out how businesses grow, you’ll find me chasing new experiences, collecting stories, making things or watching Manchester United test my patience.',
+  modeTagline: 'Exploring. Creating. Collecting stories.',
   primaryCta: 'Explore my world',
   secondaryCta: 'Back to work',
-  interactionHint: 'Explore the objects around the terrace.',
+  interactionHint: 'Pick an object. There’s a story behind each one.',
+  collectionHeading: 'A few things that make me, me.',
+  collectionDescription:
+    'Six interests. Countless stories. The things I make time for when work takes a back seat.',
   footerDisclosure:
-    'After Hours is the personal companion to Shivam Purohit’s independent portfolio. Not affiliated with DaMENSCH or Manchester United. Scene props are original illustrative artwork.',
+    'After Hours is the personal side of Shivam Purohit’s independent portfolio. Not affiliated with DaMENSCH or Manchester United.',
 };
 
 export const PERSONAL_PROFILE = {
   name: 'Shivam Purohit',
-  personalHeadline: AFTER_HOURS_HERO.headline,
-  personalIntro: AFTER_HOURS_HERO.supporting,
+  headline: 'More than what I do.',
+  paragraphs: [
+    'I’m Shivam — someone who enjoys solving problems just as much as creating things.',
+    'By day, I’m drawn to numbers, business strategy and understanding what drives growth. After hours, it’s football, rap, films, photography, good food and the occasional adventure.',
+    'I enjoy bringing curiosity into both worlds. Sometimes that means finding a new way to solve a business problem. Sometimes it means building something simply because I wanted to see if I could.',
+    'Both sides make me who I am.',
+  ],
+  closingLine: 'Analytical by instinct. Creative by curiosity.',
 };
 
 /**
@@ -119,72 +135,101 @@ export const PERSONAL_INTERESTS: PersonalInterestMeta[] = [
     id: 'travel',
     label: 'Travel',
     objectTitle: 'The Suitcase',
-    headline: 'The places I go.',
-    microcopy: '3 major trekking expeditions',
-    intro: 'Travel and trekking are part of how I explore the world.',
+    headline: 'Taking the scenic route.',
+    microcopy: 'Getting lost is sometimes part of the plan.',
+    intro:
+      'New places, unfamiliar streets and mountains — I love stepping outside the routine and seeing the world from a different perspective. Three major treks down. Plenty more places to discover.',
     thumbnail: '/assets/night/prop-suitcase.webp',
     thumbnailAlt: 'Vintage leather suitcase with illustrative postcards',
+    reflection: {
+      headline: 'Curious enough to take the unfamiliar route.',
+      copy: 'Travel brings out my curious, adaptable side. I enjoy figuring things out as I go, stepping outside familiar surroundings and discovering different ways of living. It reminds me that a change of perspective is sometimes all I need to see things differently.',
+    },
   },
   {
     id: 'united',
     label: 'Manchester United',
     objectTitle: 'The Red Corner',
     headline: '17 years. One club.',
-    microcopy: '17 years supporting',
-    intro: 'A Manchester United fan for 17 years.',
+    microcopy: '17 years of loyalty, hope and occasional heartbreak.',
+    intro:
+      'The highs, the lows, the comebacks and the questionable transfer windows. Through it all, I’ve been a Manchester United supporter for 17 years. It’s not always easy. But changing clubs was never an option.',
     thumbnail: '/assets/night/prop-united.webp',
     thumbnailAlt: 'Cane lounge chair with draped red-and-white striped scarf and football',
+    reflection: {
+      headline: 'Loyalty isn’t dependent on the result.',
+      copy: 'Supporting United has taught me to enjoy the journey, not just the wins. I’m someone who gets deeply invested in the things I care about and sticks with them through the highs and lows. A little patience and a sense of humour definitely help.',
+    },
   },
   {
     id: 'food',
     label: 'Food',
     objectTitle: 'The Table',
-    headline: 'Good food, good stories.',
-    microcopy: 'Meals & memories',
-    intro: 'Food is one of my personal interests.',
+    headline: 'Life’s better with good food.',
+    microcopy: 'Good food makes for great memories.',
+    intro:
+      'I love discovering new flavours, exploring local food and finding those little places that make you want to go back. Some of the best stories happen around a table.',
     thumbnail: '/assets/night/prop-food.webp',
     thumbnailAlt: 'Low teak table with warm lanterns and a plate of snacks',
+    reflection: {
+      headline: 'Open to trying something new.',
+      copy: 'Food brings together two things I value: curiosity and connection. I enjoy discovering unfamiliar flavours and sharing good experiences with people. For me, the simplest moments can be the most memorable, especially when there’s something delicious on the table.',
+    },
   },
   {
     id: 'photography',
     label: 'Photography',
     objectTitle: 'Through My Lens',
-    headline: 'Through my lens.',
-    microcopy: 'Everyday moments',
-    intro: 'I like capturing everyday moments.',
+    headline: 'The way I see the world.',
+    microcopy: 'Finding frames in everyday life.',
+    intro:
+      'I photograph almost everything. The streets, people, landscapes and little details that are easy to walk past but worth remembering. Sometimes, the ordinary makes the best photograph.',
     thumbnail: '/assets/night/prop-camera.webp',
     thumbnailAlt: 'Camera and illustrative prints on a round side table',
+    reflection: {
+      headline: 'I notice the things others might walk past.',
+      copy: 'Photography makes me slow down and pay attention. I’m drawn to details, unusual perspectives and the stories hiding in everyday moments. It’s my way of looking a little closer and finding something interesting in what might otherwise seem ordinary.',
+    },
   },
   {
     id: 'music',
     label: 'Music',
     objectTitle: 'On Repeat',
-    headline: 'On repeat.',
-    microcopy: 'Rap, hip-hop & AI experiments',
-    intro: 'Rap and hip-hop are part of my listening habits, and I have experimented with making music through AI.',
+    headline: 'More than background noise.',
+    microcopy: 'From listening on repeat to making something of my own.',
+    intro:
+      'Rap and hip-hop are a big part of my world. I’m drawn to the storytelling, wordplay and the way music can capture a feeling. I’ve also experimented with creating my own tracks using AI, exploring what happens when technology meets creative expression.',
     thumbnail: '/assets/night/prop-music.webp',
     thumbnailAlt: 'Fluted wooden turntable console with headphones and vinyl sleeves',
+    reflection: {
+      headline: 'I like expressing ideas in unexpected ways.',
+      copy: 'Music brings out my expressive and experimental side. I love the way a few words can capture an entire feeling, and I’ve enjoyed exploring that creatively myself. Making music with AI is one example of how I like trying new tools without losing the human idea behind them.',
+    },
   },
   {
     id: 'movies',
     label: 'Movies',
     objectTitle: 'The Screening Room',
     headline: 'Stories that stay with me.',
-    microcopy: 'Cinema & storytelling',
-    intro: 'I enjoy movies and storytelling.',
+    microcopy: 'Some stories stay long after the credits roll.',
+    intro:
+      'I’m drawn to films that make you think, feel or see something differently. Beyond the story itself, I love noticing the characters, the writing, the frames and the details that make a film memorable.',
     thumbnail: '/assets/night/prop-projector.webp',
     thumbnailAlt: 'Projector on a compact stand paired with the outdoor screen',
+    reflection: {
+      headline: 'I’m interested in seeing things through another lens.',
+      copy: 'Films feed my imagination and make me think about different perspectives. I enjoy understanding why a story works, how a character makes me feel and why certain scenes stay with me. It’s a reminder of the power of a well-told story.',
+    },
   },
 ];
 
 /**
- * Editable personal content store derived from personal-content-template.json.
- * Empty arrays are intentional — populate ONLY with Shivam-approved factual entries
- * and approved media paths under public/media/personal/.
+ * Editable personal content store.
+ * Empty arrays stay hidden gracefully in the UI until populated with authentic entries.
  */
 export const PERSONAL_CONTENT = {
   travel: {
-    knownFact: 'Completed three major trekking expeditions.',
+    treksCount: 3,
     entries: [] as TravelEntry[],
   },
   manchesterUnited: {
@@ -196,31 +241,29 @@ export const PERSONAL_CONTENT = {
       {
         imagePath: '/media/personal/united/screening-2.webp',
         alt: 'Supporters gathered in a red-lit venue watching a Manchester United match on a projector screen',
-        caption: 'Matchday screening',
+        caption: 'Matchdays with the Reds',
         wide: true,
       },
       {
         imagePath: '/media/personal/united/matchday-jersey.webp',
         alt: 'Shivam Purohit wearing a red Manchester United home jersey',
-        caption: 'Matchday kit',
+        caption: 'Wearing the colours',
         objectPosition: 'center 22%',
       },
       {
         imagePath: '/media/personal/united/screening-1.webp',
         alt: 'Fans in red shirts watching match screening punditry together in a red-lit room',
-        caption: 'Full-time debrief',
+        caption: 'The full-time conversations',
       },
       {
         imagePath: '/media/personal/united/desk-sticker.webp',
         alt: 'Laptop with a monochrome Manchester United sticker on the palm rest beside a can of Red Bull',
-        caption: 'Late desk nights',
+        caption: 'United, even at my desk',
         objectPosition: 'center 70%',
       },
     ] as { imagePath: string; caption?: string; alt: string; wide?: boolean; objectPosition?: string }[],
   },
   food: {
-    philosophy:
-      'Range without pretension — equally happy eating noodles off a parked scooter seat at night, holding a foil plate of aloo tikki on the street, or sitting down to a candlelit small plate. Half the photos are taken after the first bite, because food is about flavour, curiosity, and the people across the table — never staging.',
     approvedPhotos: [
       {
         imagePath: '/media/personal/food/scooter-feast.webp',
@@ -263,8 +306,6 @@ export const PERSONAL_CONTENT = {
     entries: [] as FoodEntry[],
   },
   photography: {
-    philosophy:
-      'Drawn to the quiet, in-between hours — dawn, dusk, and mist, when light softens and the noise drops away. Almost every frame reaches for natural geometry and stillness: a low sun between two boats, silhouettes against an amber lake, a lone walker above a sea of clouds. It is the observer’s habit of stepping back, noticing how ordinary elements compose themselves, and valuing perspective over staging.',
     photos: [
       {
         imagePath: '/media/personal/photography/cloud-road.webp',
