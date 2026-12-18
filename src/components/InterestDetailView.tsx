@@ -460,31 +460,43 @@ export function InterestDetailView({
                 </span>
                 <h1 id="interest-title">{meta.headline}</h1>
                 <p className="interest-intro">{meta.intro}</p>
+                {PERSONAL_CONTENT.photography.philosophy && (
+                  <div className="food-philosophy-card">
+                    <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>What the lens notices</span>
+                    <p>{PERSONAL_CONTENT.photography.philosophy}</p>
+                  </div>
+                )}
               </div>
             </header>
 
             {PERSONAL_CONTENT.photography.photos.length > 0 ? (
-              <div className="photo-gallery-grid">
-                {PERSONAL_CONTENT.photography.photos.map((photo, i) => (
-                  <button
-                    key={photo.imagePath}
-                    type="button"
-                    className="photo-frame-btn"
-                    onClick={() => setLightboxIdx(i)}
-                    aria-label={`View photograph: ${photo.title}`}
-                  >
-                    <img src={photo.imagePath} alt={photo.alt} loading="lazy" />
-                    <div className="photo-frame-cap">
-                      <strong>{photo.title}</strong>
-                      {(photo.optionalLocation || photo.optionalYear) && (
-                        <span className="mono-label">
-                          {[photo.optionalLocation, photo.optionalYear].filter(Boolean).join(' · ')}
-                        </span>
-                      )}
-                    </div>
-                  </button>
-                ))}
-              </div>
+              <section style={{ marginTop: 36 }} aria-label="Photography gallery">
+                <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Frames</span>
+                <div className="photo-gallery-bento">
+                  {PERSONAL_CONTENT.photography.photos.map((photo, i) => (
+                    <button
+                      key={photo.imagePath}
+                      type="button"
+                      className={`united-photo-card photo-photo-card ${photo.wide ? 'wide' : ''}`}
+                      onClick={() => setLightboxIdx(i)}
+                      aria-label={`View photograph: ${photo.title}`}
+                    >
+                      <img
+                        src={photo.imagePath}
+                        alt={photo.alt}
+                        loading="lazy"
+                        style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
+                      />
+                      <span className="united-photo-cap">
+                        {photo.title}
+                        {(photo.optionalLocation || photo.optionalYear) && (
+                          <> · {[photo.optionalLocation, photo.optionalYear].filter(Boolean).join(' · ')}</>
+                        )}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </section>
             ) : (
               <div className="viewfinder-minimal">
                 <span className="vf-corner tl" aria-hidden="true" />

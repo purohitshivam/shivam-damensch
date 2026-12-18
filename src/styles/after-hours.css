@@ -1016,6 +1016,39 @@ html[data-mode='after-hours'] body {
   gap: 2px;
 }
 
+.photo-gallery-bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.photo-photo-card {
+  aspect-ratio: 3 / 4;
+}
+
+.photo-photo-card.wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+  max-height: 480px;
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .photo-gallery-bento {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .photo-gallery-bento .photo-photo-card.wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+  .photo-gallery-bento .photo-photo-card:last-child:not(.wide) {
+    grid-column: auto;
+    aspect-ratio: 3 / 4;
+  }
+}
+
 /* Music spinning vinyl disc */
 .vinyl-disc-btn {
   background: none;

@@ -37,6 +37,8 @@ export interface PhotoEntry {
   optionalLocation?: string;
   optionalYear?: string;
   caption?: string;
+  wide?: boolean;
+  objectPosition?: string;
 }
 
 export interface MusicPlaylist {
@@ -261,7 +263,53 @@ export const PERSONAL_CONTENT = {
     entries: [] as FoodEntry[],
   },
   photography: {
-    photos: [] as PhotoEntry[],
+    philosophy:
+      'Drawn to the quiet, in-between hours — dawn, dusk, and mist, when light softens and the noise drops away. Almost every frame reaches for natural geometry and stillness: a low sun between two boats, silhouettes against an amber lake, a lone walker above a sea of clouds. It is the observer’s habit of stepping back, noticing how ordinary elements compose themselves, and valuing perspective over staging.',
+    photos: [
+      {
+        imagePath: '/media/personal/photography/cloud-road.webp',
+        title: 'Above the cloud line',
+        alt: 'A lone walker on a damp, misty hill road at blue hour overlooking a sea of clouds blanketing green ridges',
+        wide: true,
+        objectPosition: 'center 58%',
+      },
+      {
+        imagePath: '/media/personal/photography/river-dawn-ripples.webp',
+        title: 'First light on the river',
+        alt: 'Sunrise over a calm river framed between two wooden boats, with a silhouetted person standing in rippled foreground water',
+        objectPosition: 'center 56%',
+      },
+      {
+        imagePath: '/media/personal/photography/river-flags-sunrise.webp',
+        title: 'Bamboo & sunrise',
+        alt: 'Golden sunrise reflecting across a wide river with moored boats and tall bamboo flagpoles in silhouette',
+        objectPosition: 'center 50%',
+      },
+      {
+        imagePath: '/media/personal/photography/dawn-between-boats.webp',
+        title: 'Between the boats',
+        alt: 'Low morning sun and textured dawn clouds framed symmetrically between two riverboats over dark water',
+        objectPosition: 'center 48%',
+      },
+      {
+        imagePath: '/media/personal/photography/lake-dusk-silhouettes.webp',
+        title: 'Amber to indigo',
+        alt: 'Silhouettes of people leaning on a chain-link fence beside a glassy lake at dusk, framed beneath overhanging tree branches',
+        objectPosition: 'center 62%',
+      },
+      {
+        imagePath: '/media/personal/photography/shoreline-sunset.webp',
+        title: 'Shoreline at dusk',
+        alt: 'Silhouettes of people standing along a beach at sunset as the sun dips between distant offshore cranes on the horizon',
+        objectPosition: 'center 56%',
+      },
+      {
+        imagePath: '/media/personal/photography/misty-canopy.webp',
+        title: 'Into the canopy',
+        alt: 'Looking straight up into a tall, mist-filled forest canopy with dark silhouetted leaves in the foreground',
+        objectPosition: 'center 50%',
+      },
+    ] as PhotoEntry[],
   },
   music: {
     featuredVideos: [
