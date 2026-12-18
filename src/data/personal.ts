@@ -100,16 +100,15 @@ export interface PersonalInterestMeta {
 
 export const AFTER_HOURS_HERO = {
   eyebrow: 'AFTER HOURS',
-  headline: 'Life beyond the numbers.',
+  headline: 'Same guy. Different fit.',
   supporting:
-    'When I’m not figuring out how businesses grow, you’ll find me chasing new experiences, collecting stories, making things or watching Manchester United test my patience.',
-  modeTagline: 'Exploring. Creating. Collecting stories.',
+    'No decks, no KPIs — just good food, loud rap, quiet sunsets, and 17 years of an emotionally questionable football decision.',
+  modeTagline: 'Six interests. Zero quarterly targets.',
   primaryCta: 'Explore my world',
   secondaryCta: 'Back to work',
-  interactionHint: 'Pick an object. There’s a story behind each one.',
-  collectionHeading: 'A few things that make me, me.',
-  collectionDescription:
-    'Six interests. Countless stories. The things I make time for when work takes a back seat.',
+  interactionHint: 'Touch anything. Nothing opens a spreadsheet.',
+  collectionHeading: 'Things I refuse to put in a funnel.',
+  collectionDescription: 'Six interests. Zero quarterly targets.',
   footerDisclosure:
     'After Hours is the personal side of Shivam Purohit’s independent portfolio. Not affiliated with DaMENSCH or Manchester United.',
 };
@@ -136,7 +135,7 @@ export const PERSONAL_INTERESTS: PersonalInterestMeta[] = [
     label: 'Travel',
     objectTitle: 'The Suitcase',
     headline: 'Taking the scenic route.',
-    microcopy: 'Getting lost is sometimes part of the plan.',
+    microcopy: 'Will happily wake up at 4 a.m. for a view, and still question it at 4:05.',
     intro:
       'New places, unfamiliar streets and mountains — I love stepping outside the routine and seeing the world from a different perspective. Three major treks down. Plenty more places to discover.',
     thumbnail: '/assets/night/prop-suitcase.webp',
@@ -151,9 +150,9 @@ export const PERSONAL_INTERESTS: PersonalInterestMeta[] = [
     label: 'Manchester United',
     objectTitle: 'The Red Corner',
     headline: '17 years. One club.',
-    microcopy: '17 years of loyalty, hope and occasional heartbreak.',
+    microcopy: '17 years. If that isn’t proof of retention, nothing is.',
     intro:
-      'The highs, the lows, the comebacks and the questionable transfer windows. Through it all, I’ve been a Manchester United supporter for 17 years. It’s not always easy. But changing clubs was never an option.',
+      'The highs, the lows, the comebacks and the questionable transfer windows. Through it all, I’ve been a Manchester United supporter for 17 years. Changing clubs was never an option. Uninstalling the score app, briefly.',
     thumbnail: '/assets/night/prop-united.webp',
     thumbnailAlt: 'Cane lounge chair with draped red-and-white striped scarf and football',
     reflection: {
@@ -166,7 +165,7 @@ export const PERSONAL_INTERESTS: PersonalInterestMeta[] = [
     label: 'Food',
     objectTitle: 'The Table',
     headline: 'Life’s better with good food.',
-    microcopy: 'Good food makes for great memories.',
+    microcopy: 'Equally loyal to candlelit small plates and noodles off a scooter seat.',
     intro:
       'I love discovering new flavours, exploring local food and finding those little places that make you want to go back. Some of the best stories happen around a table.',
     thumbnail: '/assets/night/prop-food.webp',
@@ -181,7 +180,7 @@ export const PERSONAL_INTERESTS: PersonalInterestMeta[] = [
     label: 'Photography',
     objectTitle: 'Through My Lens',
     headline: 'The way I see the world.',
-    microcopy: 'Finding frames in everyday life.',
+    microcopy: 'Mostly sunrises, silhouettes, and making my friends wait ten seconds.',
     intro:
       'I photograph almost everything. The streets, people, landscapes and little details that are easy to walk past but worth remembering. Sometimes, the ordinary makes the best photograph.',
     thumbnail: '/assets/night/prop-camera.webp',
@@ -196,7 +195,7 @@ export const PERSONAL_INTERESTS: PersonalInterestMeta[] = [
     label: 'Music',
     objectTitle: 'On Repeat',
     headline: 'More than background noise.',
-    microcopy: 'From listening on repeat to making something of my own.',
+    microcopy: 'Loud rap, quiet walks, and teaching AI to pass the aux.',
     intro:
       'Rap and hip-hop are a big part of my world. I’m drawn to the storytelling, wordplay and the way music can capture a feeling. I’ve also experimented with creating my own tracks using AI, exploring what happens when technology meets creative expression.',
     thumbnail: '/assets/night/prop-music.webp',
@@ -211,7 +210,7 @@ export const PERSONAL_INTERESTS: PersonalInterestMeta[] = [
     label: 'Movies',
     objectTitle: 'The Screening Room',
     headline: 'Stories that stay with me.',
-    microcopy: 'Some stories stay long after the credits roll.',
+    microcopy: 'I watch for the plot. I stay to silently judge the lighting.',
     intro:
       'I’m drawn to films that make you think, feel or see something differently. Beyond the story itself, I love noticing the characters, the writing, the frames and the details that make a film memorable.',
     thumbnail: '/assets/night/prop-projector.webp',

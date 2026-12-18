@@ -217,6 +217,9 @@ export function InterestDetailView({
                 <p className="interest-intro">{meta.intro}</p>
                 <div className="travel-fact-card">
                   <strong>{PERSONAL_CONTENT.travel.treksCount} major treks</strong>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--brand-brown)' }}>
+                    Still questioning the 4 a.m. wake-ups.
+                  </span>
                 </div>
               </div>
             </header>
@@ -491,7 +494,7 @@ export function InterestDetailView({
                   </div>
                 </button>
                 <span className="mono-label" style={{ marginTop: 10 }}>
-                  {vinylSpinning && !reducedMotion ? 'Spinning · click to pause' : 'Paused · click to spin'}
+                  {vinylSpinning && !reducedMotion ? 'Spinning · zero skips' : 'Paused · touchy DJ'}
                 </span>
               </div>
               <div className="interest-hero-text">

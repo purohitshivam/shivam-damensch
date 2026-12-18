@@ -1,6 +1,5 @@
 import { ArrowRight, Moon } from 'lucide-react';
 import { CASE_STUDIES, SITE_META, type GarmentId } from '../data/portfolio';
-import { AFTER_HOURS_HERO } from '../data/personal';
 
 interface CollectionIndexProps {
   onSelectCase: (id: GarmentId) => void;
@@ -77,7 +76,7 @@ export function CollectionIndex({
         </div>
 
         <div className="after-hours-nudge">
-          <span>{AFTER_HOURS_HERO.modeTagline}</span>
+          <span>Enough metrics? The terrace looks better after sunset.</span>
           <button type="button" className="after-hours-nudge-btn" onClick={onSwitchToAfterHours}>
             <Moon size={14} aria-hidden="true" />
             Meet me after hours
