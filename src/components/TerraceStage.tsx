@@ -522,10 +522,7 @@ export function TerraceStage({
                         }}
                       >
                         <span className="garment-pip" aria-hidden="true">
-                          <span className="garment-pip-thread" />
-                          <span className="garment-pip-dot" />
-                          <span className="garment-pip-num">{cs.index}</span>
-                          <span className="garment-pip-label">{cs.shortLabel}</span>
+                          {cs.index}
                         </span>
                         <span className={tagClass} role="tooltip">
                           <span className="garment-tag-index">
