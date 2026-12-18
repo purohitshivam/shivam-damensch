@@ -28,6 +28,7 @@ interface InterestDetailViewProps {
   reducedMotion: boolean;
   onBack: () => void;
   onSelectInterest: (id: InterestId) => void;
+  onPauseAmbient?: () => void;
 }
 
 function AudioTrackRow({ track }: { track: ApprovedAudioTrack }) {
@@ -111,6 +112,7 @@ export function InterestDetailView({
   reducedMotion,
   onBack,
   onSelectInterest,
+  onPauseAmbient,
 }: InterestDetailViewProps) {
   const meta = getInterestById(id);
   const idx = PERSONAL_INTERESTS.findIndex((i) => i.id === id);
@@ -120,6 +122,8 @@ export function InterestDetailView({
   const [foodFilter, setFoodFilter] = useState<string>('all');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [vinylSpinning, setVinylSpinning] = useState(!reducedMotion);
+  const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
+  const playerRef = useRef<HTMLDivElement | null>(null);
 
   // Unified lightbox list for the active gallery view (Photography or Manchester United)
   const lightboxItems =
@@ -137,10 +141,24 @@ export function InterestDetailView({
           caption: p.caption,
         }));
 
-  // Reset lightbox when switching between interest views
+  // Reset lightbox and stop embedded playback when switching between interest views
   useEffect(() => {
     setLightboxIdx(null);
+    setActiveVideoId(null);
   }, [id]);
+
+  const handleSelectVideo = (videoId: string) => {
+    if (activeVideoId === videoId) {
+      setActiveVideoId(null);
+      return;
+    }
+    setActiveVideoId(videoId);
+    if (!reducedMotion) setVinylSpinning(true);
+    onPauseAmbient?.();
+    requestAnimationFrame(() => {
+      playerRef.current?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+    });
+  };
 
   // Close lightbox with Escape or cycle with arrows
   useEffect(() => {
@@ -480,6 +498,109 @@ export function InterestDetailView({
               </div>
             </header>
 
+            {PERSONAL_CONTENT.music.featuredVideos.length > 0 && (() => {
+              const activeVideo = PERSONAL_CONTENT.music.featuredVideos.find((v) => v.videoId === activeVideoId);
+              return (
+                <section style={{ marginTop: 36 }} aria-label="On rotation music videos">
+                  <div ref={playerRef} />
+                  {activeVideo && (
+                    <div className="music-now-playing" role="region" aria-label={`Now playing: ${activeVideo.title}`}>
+                      <div className="music-now-playing-bar">
+                        <div>
+                          <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>Now playing</span>
+                          <strong style={{ display: 'block', fontSize: '1.05rem', marginTop: 2 }}>
+                            {activeVideo.title} <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>— {activeVideo.artist}</span>
+                          </strong>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                          <a
+                            href={activeVideo.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-secondary"
+                            style={{ padding: '7px 13px', fontSize: '0.78rem' }}
+                          >
+                            YouTube <ArrowUpRight size={14} aria-hidden="true" />
+                          </a>
+                          <button
+                            type="button"
+                            className="circle-btn"
+                            aria-label="Close music player"
+                            onClick={() => setActiveVideoId(null)}
+                          >
+                            <X size={16} />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="music-embed-wrap">
+                        <iframe
+                          key={activeVideo.videoId}
+                          src={`https://www.youtube-nocookie.com/embed/${activeVideo.videoId}?autoplay=1&rel=0`}
+                          title={`${activeVideo.title} — ${activeVideo.artist}`}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <span className="mono-label" style={{ color: 'var(--brand-orange)' }}>On rotation</span>
+                  <div className="music-video-grid">
+                    {PERSONAL_CONTENT.music.featuredVideos.map((video) => {
+                      const isPlaying = activeVideoId === video.videoId;
+                      return (
+                        <article
+                          key={video.videoId}
+                          className={`music-video-card ${video.wide ? 'wide' : ''} ${isPlaying ? 'playing' : ''}`}
+                        >
+                          <a
+                            href={video.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="music-thumb-link"
+                            aria-label={`Open ${video.title} by ${video.artist} on YouTube`}
+                          >
+                            <img
+                              src={`https://i.ytimg.com/vi/${video.videoId}/maxresdefault.jpg`}
+                              alt={`${video.title} — ${video.artist} thumbnail`}
+                              loading="lazy"
+                              onLoad={(e) => {
+                                if (e.currentTarget.naturalWidth <= 120) {
+                                  e.currentTarget.src = `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`;
+                                }
+                              }}
+                              onError={(e) => {
+                                e.currentTarget.src = `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`;
+                              }}
+                            />
+                            <span className="music-yt-badge" aria-hidden="true">
+                              YouTube <ArrowUpRight size={12} />
+                            </span>
+                          </a>
+                          <div className="music-card-foot">
+                            <div className="music-card-meta">
+                              <strong title={video.title}>{video.title}</strong>
+                              <span className="mono-label">{video.artist}</span>
+                            </div>
+                            <button
+                              type="button"
+                              className={`music-play-btn ${isPlaying ? 'active' : ''}`}
+                              aria-pressed={isPlaying}
+                              aria-label={isPlaying ? `Stop ${video.title}` : `Play ${video.title} here`}
+                              onClick={() => handleSelectVideo(video.videoId)}
+                            >
+                              {isPlaying ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+                              <span>{isPlaying ? 'Playing' : 'Play'}</span>
+                            </button>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })()}
+
             {PERSONAL_CONTENT.music.approvedOriginalAudio.length > 0 && (
               <section style={{ marginTop: 32 }}>
                 <span className="mono-label">Approved original &amp; AI experiments</span>
@@ -526,7 +647,8 @@ export function InterestDetailView({
               </section>
             )}
 
-            {PERSONAL_CONTENT.music.approvedOriginalAudio.length === 0 &&
+            {PERSONAL_CONTENT.music.featuredVideos.length === 0 &&
+              PERSONAL_CONTENT.music.approvedOriginalAudio.length === 0 &&
               PERSONAL_CONTENT.music.playlists.length === 0 &&
               PERSONAL_CONTENT.music.favoriteArtists.length === 0 && (
                 <div className="minimal-journal-note">

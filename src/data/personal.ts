@@ -54,6 +54,14 @@ export interface ApprovedAudioTrack {
   rightsConfirmed: true;
 }
 
+export interface YouTubeTrack {
+  videoId: string;
+  title: string;
+  artist: string;
+  url: string;
+  wide?: boolean;
+}
+
 export interface FilmEntry {
   title: string;
   year?: string;
@@ -215,6 +223,39 @@ export const PERSONAL_CONTENT = {
     photos: [] as PhotoEntry[],
   },
   music: {
+    featuredVideos: [
+      {
+        videoId: 'YlGTkStN5dw',
+        title: 'BURE DIN ft. Mick Jenkins',
+        artist: 'Seedhe Maut',
+        url: 'https://www.youtube.com/watch?v=YlGTkStN5dw',
+        wide: true,
+      },
+      {
+        videoId: 'tAAu6IkasmY',
+        title: 'Nazar',
+        artist: 'DARZI',
+        url: 'https://www.youtube.com/watch?v=tAAu6IkasmY',
+      },
+      {
+        videoId: 'ucRulNQsuYQ',
+        title: 'The Mountain, The Moon Cave and The Sad God',
+        artist: 'Gorillaz',
+        url: 'https://www.youtube.com/watch?v=ucRulNQsuYQ',
+      },
+      {
+        videoId: 'KJk42z9AzGU',
+        title: 'Ishq',
+        artist: 'Donn Bhat',
+        url: 'https://www.youtube.com/watch?v=KJk42z9AzGU',
+      },
+      {
+        videoId: 'BjC0KUxiMhc',
+        title: 'Ode To The Mets',
+        artist: 'The Strokes',
+        url: 'https://www.youtube.com/watch?v=BjC0KUxiMhc',
+      },
+    ] as YouTubeTrack[],
     playlists: [] as MusicPlaylist[],
     favoriteArtists: [] as string[],
     approvedOriginalAudio: [] as ApprovedAudioTrack[],

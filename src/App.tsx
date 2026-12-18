@@ -359,6 +359,13 @@ export function App() {
     [navigate],
   );
 
+  const pauseAmbient = useCallback(() => {
+    if (audioRef.current?.isEnabled()) {
+      audioRef.current.setEnabled(false);
+      setAudioOn(false);
+    }
+  }, []);
+
   const toggleAudio = () => {
     if (!audioRef.current) {
       audioRef.current = new AmbientAudio();
@@ -656,6 +663,7 @@ export function App() {
             reducedMotion={motionOff}
             onBack={() => navigate({ type: 'terrace', mode: 'night' })}
             onSelectInterest={handleSelectInterest}
+            onPauseAmbient={pauseAmbient}
           />
         )}
 
