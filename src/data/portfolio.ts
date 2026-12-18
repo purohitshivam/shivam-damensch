@@ -25,6 +25,7 @@ export interface CaseStudy {
   id: GarmentId;
   index: string;
   garmentName: string;
+  shortLabel: string;
   objectLabel: string;
   competency: string;
   shortMetric: string;
@@ -106,6 +107,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'trunks',
     index: '01',
     garmentName: 'The Revenue Trunk',
+    shortLabel: 'Revenue',
     objectLabel: 'Charcoal trunks',
     competency: 'Revenue & Monetisation',
     shortMetric: '2× subscriptions',
@@ -165,6 +167,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'briefs',
     index: '02',
     garmentName: 'The Conversion Boxer Brief',
+    shortLabel: 'Conversion',
     objectLabel: 'Sand boxer briefs',
     competency: 'Conversion & Customer Experience',
     shortMetric: '7% → 15% CVR',
@@ -215,6 +218,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'vest',
     index: '03',
     garmentName: 'The Transformation Vest',
+    shortLabel: 'Turnaround',
     objectLabel: 'Olive compression vest',
     competency: 'Business Transformation',
     shortMetric: '50 → 800 subscriptions',
@@ -265,6 +269,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'boxers',
     index: '04',
     garmentName: 'The Strategy Boxer',
+    shortLabel: 'Strategy',
     objectLabel: 'Navy boxer shorts',
     competency: 'Strategy & Operations',
     shortMetric: '7–10% G2N improvement',
@@ -355,6 +360,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'tee',
     index: '05',
     garmentName: 'The Brand Tee',
+    shortLabel: 'Brand',
     objectLabel: 'Taupe t-shirt',
     competency: 'Brand, GTM & Creativity',
     shortMetric: '₹80 L monthly revenue',
@@ -405,6 +411,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'socks',
     index: '06',
     garmentName: 'The Insight Socks',
+    shortLabel: 'Analytics',
     objectLabel: 'Cream & charcoal socks',
     competency: 'Analytics & Insights',
     shortMetric: '90% asset utilisation',

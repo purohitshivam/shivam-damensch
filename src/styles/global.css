@@ -602,11 +602,15 @@ img {
   background: rgba(250, 246, 238, 0.14);
 }
 
+.stage-hotspot.is-hovered {
+  z-index: 45;
+}
+
 /* Garment hover/focus editorial tag */
 .garment-tag {
   position: absolute;
   left: 50%;
-  top: calc(100% + 22px);
+  top: calc(100% + 42px);
   transform: translateX(-50%) translateY(4px);
   min-width: 178px;
   max-width: 224px;
@@ -695,31 +699,116 @@ img {
   font-weight: 500;
 }
 
-/* Subtle persistent number pip beneath each garment so discovery never feels hidden */
+/* Crisp cue pill centered right above the wooden clothesline bar */
+.rack-cue {
+  position: absolute;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(37, 16, 0, 0.18);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 0.68vw, 0.72rem);
+  letter-spacing: 0.04em;
+  color: var(--brand-black);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 22;
+  transition: opacity 0.3s ease;
+}
+
+.rack-cue.is-subtle {
+  opacity: 0.45;
+}
+
+/* Woven hang-tag keyword pill anchored beneath each garment hem */
 .garment-pip {
   position: absolute;
   left: 50%;
-  bottom: -14px;
+  top: calc(100% + 8px);
   transform: translateX(-50%);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.05em;
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: rgba(253, 251, 247, 0.86);
-  border: 1px solid rgba(37, 37, 34, 0.18);
-  color: var(--charcoal);
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3.5px 8px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(37, 16, 0, 0.24);
+  border-top: 2px solid var(--brand-orange);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  color: var(--brand-black);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-editorial), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.22s ease;
   white-space: nowrap;
+}
+
+.garment-pip-thread {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 0;
+  height: 11px;
+  border-left: 1px dashed rgba(37, 16, 0, 0.45);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.garment-pip-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand-orange);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.garment-pip-num {
+  font-family: var(--font-mono);
+  font-size: clamp(0.54rem, 0.58vw, 0.62rem);
+  letter-spacing: 0.04em;
+  color: var(--brand-brown);
+  opacity: 0.72;
+}
+
+.garment-pip-label {
+  font-family: var(--font-sans);
+  font-size: clamp(0.62rem, 0.68vw, 0.74rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--brand-black);
+}
+
+.stage-hotspot[tabindex='-1'] .garment-pip {
+  pointer-events: none;
 }
 
 .stage-hotspot:hover .garment-pip,
 .stage-hotspot:focus-visible .garment-pip,
 .stage-hotspot.is-hovered .garment-pip {
-  background: var(--charcoal);
-  color: var(--ivory-soft);
-  border-color: var(--charcoal);
+  background: var(--brand-orange);
+  border-color: var(--brand-orange);
+  color: var(--brand-black);
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.stage-hotspot:hover .garment-pip-dot,
+.stage-hotspot:focus-visible .garment-pip-dot,
+.stage-hotspot.is-hovered .garment-pip-dot {
+  background: var(--brand-black);
+}
+
+.stage-hotspot:hover .garment-pip-num,
+.stage-hotspot:focus-visible .garment-pip-num,
+.stage-hotspot.is-hovered .garment-pip-num {
+  color: var(--brand-brown);
+  opacity: 0.9;
 }
 
 /* Prop chip (Basket & Care Label) — always subtly visible & readable */

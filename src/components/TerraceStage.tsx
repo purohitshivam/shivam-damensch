@@ -68,11 +68,13 @@ export function TerraceStage({
   const interestBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const [hoveredGarment, setHoveredGarment] = useState<GarmentId | null>(null);
+  const [autoPeekGarment, setAutoPeekGarment] = useState<GarmentId | null>(null);
   const [hoveredInterest, setHoveredInterest] = useState<InterestId | null>(null);
   const [fallback2D, setFallback2D] = useState(false);
   const [stageBox, setStageBox] = useState({ width: STAGE_W, height: STAGE_H, scale: 1 });
   const [daySlide, setDaySlide] = useState(0);
   const [nightSlide, setNightSlide] = useState(0);
+  const hasAutoPeekedRef = useRef(false);
 
   // Refs synced to rAF loop (zero loop restarts on hover/mode toggle)
   const hoveredGarmentRef = useRef<GarmentId | null>(null);
@@ -82,20 +84,43 @@ export function TerraceStage({
   const targetModeRef = useRef<SiteMode>(mode);
   const nightProgressRef = useRef<number>(mode === 'night' ? 1 : 0);
 
-  hoveredGarmentRef.current = hoveredGarment;
+  const activeGarment = hoveredGarment ?? autoPeekGarment;
+  hoveredGarmentRef.current = activeGarment;
   hoveredInterestRef.current = hoveredInterest;
   hiddenGarmentRef.current = hiddenGarment;
   reducedMotionRef.current = reducedMotion;
   targetModeRef.current = mode;
 
-  // Clear hover state on mode switch & eagerly load night textures if night is requested
+  // One-time gentle auto-peek on first garment shortly after arrival to teach interactivity
+  useEffect(() => {
+    if (mode !== 'day' || isTransitioning || reducedMotion || hasAutoPeekedRef.current) return;
+    if (typeof window !== 'undefined' && window.innerWidth <= 900) return;
+
+    const showTimer = window.setTimeout(() => {
+      if (hasAutoPeekedRef.current || hoveredGarmentRef.current) return;
+      hasAutoPeekedRef.current = true;
+      setAutoPeekGarment('trunks');
+    }, 1150);
+
+    const hideTimer = window.setTimeout(() => {
+      setAutoPeekGarment((cur) => (cur === 'trunks' ? null : cur));
+    }, 3950);
+
+    return () => {
+      window.clearTimeout(showTimer);
+      window.clearTimeout(hideTimer);
+    };
+  }, [mode, isTransitioning, reducedMotion]);
+
+  // Immediately cancel auto-peek on mode switch, reduced motion, or user hover/focus
   useEffect(() => {
     setHoveredGarment(null);
+    setAutoPeekGarment(null);
     setHoveredInterest(null);
     if (mode === 'night') {
       void rendererRef.current?.loadNightAssets();
     }
-  }, [mode]);
+  }, [mode, reducedMotion]);
 
   // Restore focus to originating day garment
   useEffect(() => {
@@ -434,10 +459,24 @@ export function TerraceStage({
             <div className="stage-overlay" style={{ pointerEvents: showInteractive ? undefined : 'none' }}>
               {isDay && (
                 <>
+                  {/* Crisp interaction cue centered right above the wooden clothesline bar */}
+                  <div
+                    className={`rack-cue ${hoveredGarment ? 'is-subtle' : ''}`}
+                    style={{
+                      left: `${((RACK_CONFIG.leftX + RACK_CONFIG.rightX) / 2) * 100}%`,
+                      bottom: `calc(${(1 - RACK_CONFIG.topY) * 100}% + 10px)`,
+                      opacity: showInteractive ? undefined : 0,
+                    }}
+                    aria-hidden="true"
+                  >
+                    <span className="hero-hint-dot" />
+                    <span>{SITE_META.interactionHint}</span>
+                  </div>
+
                   {GARMENT_NODES.map((node) => {
                     const cs = getCaseById(node.id);
                     const box = getRestingGarmentBox(node);
-                    const isHov = hoveredGarment === node.id;
+                    const isHov = activeGarment === node.id;
                     const tagClass = [
                       'garment-tag',
                       isHov ? 'visible' : '',
@@ -463,19 +502,34 @@ export function TerraceStage({
                           opacity: showInteractive ? 1 : 0,
                           pointerEvents: showInteractive ? 'auto' : 'none',
                         }}
-                        aria-label={`${cs.index} ${cs.garmentName}: ${cs.competency}, ${cs.shortMetric}. Open case study.`}
-                        onMouseEnter={() => setHoveredGarment(node.id)}
+                        aria-label={`${cs.index} ${cs.garmentName}: ${cs.competency}, ${cs.shortMetric}. Explore case study.`}
+                        onMouseEnter={() => {
+                          hasAutoPeekedRef.current = true;
+                          setAutoPeekGarment(null);
+                          setHoveredGarment(node.id);
+                        }}
                         onMouseLeave={() => setHoveredGarment((cur) => (cur === node.id ? null : cur))}
-                        onFocus={() => setHoveredGarment(node.id)}
+                        onFocus={() => {
+                          hasAutoPeekedRef.current = true;
+                          setAutoPeekGarment(null);
+                          setHoveredGarment(node.id);
+                        }}
                         onBlur={() => setHoveredGarment((cur) => (cur === node.id ? null : cur))}
-                        onClick={(e) => onSelectGarment(node.id, e.currentTarget)}
+                        onClick={(e) => {
+                          hasAutoPeekedRef.current = true;
+                          setAutoPeekGarment(null);
+                          onSelectGarment(node.id, e.currentTarget);
+                        }}
                       >
                         <span className="garment-pip" aria-hidden="true">
-                          {cs.index}
+                          <span className="garment-pip-thread" />
+                          <span className="garment-pip-dot" />
+                          <span className="garment-pip-num">{cs.index}</span>
+                          <span className="garment-pip-label">{cs.shortLabel}</span>
                         </span>
                         <span className={tagClass} role="tooltip">
                           <span className="garment-tag-index">
-                            <span>{cs.index} · {cs.objectLabel}</span>
+                            <span>{cs.index} · {cs.garmentName}</span>
                           </span>
                           <span className="garment-tag-title">{cs.competency}</span>
                           <span className="garment-tag-metric">{cs.shortMetric}</span>
@@ -649,10 +703,6 @@ export function TerraceStage({
                     <Moon size={15} aria-hidden="true" />
                     {SITE_META.secondaryCta}
                   </button>
-                </div>
-                <div className="hero-hint" aria-live="polite">
-                  <span className="hero-hint-dot" aria-hidden="true" />
-                  <span>{SITE_META.interactionHint}</span>
                 </div>
               </>
             ) : (
