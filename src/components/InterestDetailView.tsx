@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -120,23 +121,44 @@ export function InterestDetailView({
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [vinylSpinning, setVinylSpinning] = useState(!reducedMotion);
 
+  // Unified lightbox list for the active gallery view (Photography or Manchester United)
+  const lightboxItems =
+    id === 'united'
+      ? PERSONAL_CONTENT.manchesterUnited.approvedPhotos.map((p) => ({
+          imagePath: p.imagePath,
+          alt: p.alt,
+          title: p.caption ?? 'Manchester United',
+          caption: undefined as string | undefined,
+        }))
+      : PERSONAL_CONTENT.photography.photos.map((p) => ({
+          imagePath: p.imagePath,
+          alt: p.alt,
+          title: p.title,
+          caption: p.caption,
+        }));
+
+  // Reset lightbox when switching between interest views
+  useEffect(() => {
+    setLightboxIdx(null);
+  }, [id]);
+
   // Close lightbox with Escape or cycle with arrows
   useEffect(() => {
     if (lightboxIdx === null) return;
-    const photos = PERSONAL_CONTENT.photography.photos;
+    const count = lightboxItems.length;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
         setLightboxIdx(null);
-      } else if (e.key === 'ArrowRight' && photos.length > 1) {
-        setLightboxIdx((i) => (i === null ? 0 : (i + 1) % photos.length));
-      } else if (e.key === 'ArrowLeft' && photos.length > 1) {
-        setLightboxIdx((i) => (i === null ? 0 : (i - 1 + photos.length) % photos.length));
+      } else if (e.key === 'ArrowRight' && count > 1) {
+        setLightboxIdx((i) => (i === null ? 0 : (i + 1) % count));
+      } else if (e.key === 'ArrowLeft' && count > 1) {
+        setLightboxIdx((i) => (i === null ? 0 : (i - 1 + count) % count));
       }
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  }, [lightboxIdx]);
+  }, [lightboxIdx, lightboxItems.length]);
 
   const themeClass = `interest-theme-${id}`;
 
@@ -235,6 +257,33 @@ export function InterestDetailView({
               </div>
             </header>
 
+            {PERSONAL_CONTENT.manchesterUnited.approvedPhotos.length > 0 && (
+              <section style={{ marginTop: 36 }} aria-label="Manchester United moments gallery">
+                <span className="mono-label" style={{ color: '#e68389' }}>Moments</span>
+                <div className="united-gallery">
+                  {PERSONAL_CONTENT.manchesterUnited.approvedPhotos.map((photo, i) => (
+                    <button
+                      key={photo.imagePath}
+                      type="button"
+                      className={`united-photo-card ${photo.wide ? 'wide' : ''}`}
+                      onClick={() => setLightboxIdx(i)}
+                      aria-label={`View photo: ${photo.caption ?? photo.alt}`}
+                    >
+                      <img
+                        src={photo.imagePath}
+                        alt={photo.alt}
+                        loading="lazy"
+                        style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
+                      />
+                      {photo.caption && (
+                        <span className="united-photo-cap">{photo.caption}</span>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {(PERSONAL_CONTENT.manchesterUnited.memories.length > 0 ||
               PERSONAL_CONTENT.manchesterUnited.favoritePlayers.length > 0 ||
               PERSONAL_CONTENT.manchesterUnited.favoriteMatches.length > 0) ? (
@@ -270,13 +319,13 @@ export function InterestDetailView({
                   </article>
                 ))}
               </div>
-            ) : (
+            ) : PERSONAL_CONTENT.manchesterUnited.approvedPhotos.length === 0 ? (
               <div className="minimal-journal-note united-note">
                 <p>
                   No crest or borrowed highlight reel here — just a plain red scarf draped over a chair and 17 years of backing one club.
                 </p>
               </div>
-            )}
+            ) : null}
           </>
         )}
 
@@ -541,58 +590,61 @@ export function InterestDetailView({
         </nav>
       </div>
 
-      {/* Accessible Photography Lightbox */}
-      {lightboxIdx !== null && PERSONAL_CONTENT.photography.photos[lightboxIdx] && (
-        <div
-          className="lightbox-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={PERSONAL_CONTENT.photography.photos[lightboxIdx].title}
-          onClick={() => setLightboxIdx(null)}
-        >
-          <div className="lightbox-inner" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="circle-btn lightbox-close" aria-label="Close viewer" onClick={() => setLightboxIdx(null)}>
-              <X size={18} />
-            </button>
-            <img
-              src={PERSONAL_CONTENT.photography.photos[lightboxIdx].imagePath}
-              alt={PERSONAL_CONTENT.photography.photos[lightboxIdx].alt}
-            />
-            <div className="lightbox-caption">
-              <strong>{PERSONAL_CONTENT.photography.photos[lightboxIdx].title}</strong>
-              {PERSONAL_CONTENT.photography.photos[lightboxIdx].caption && (
-                <p>{PERSONAL_CONTENT.photography.photos[lightboxIdx].caption}</p>
+      {/* Accessible Gallery Lightbox (portaled to body to escape viewFade stacking context) */}
+      {lightboxIdx !== null &&
+        lightboxItems[lightboxIdx] &&
+        createPortal(
+          <div
+            className="lightbox-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxItems[lightboxIdx].title}
+            onClick={() => setLightboxIdx(null)}
+          >
+            <div className="lightbox-inner" onClick={(e) => e.stopPropagation()}>
+              <button type="button" className="circle-btn lightbox-close" aria-label="Close viewer" onClick={() => setLightboxIdx(null)}>
+                <X size={18} />
+              </button>
+              <img
+                src={lightboxItems[lightboxIdx].imagePath}
+                alt={lightboxItems[lightboxIdx].alt}
+              />
+              <div className="lightbox-caption">
+                <strong>{lightboxItems[lightboxIdx].title}</strong>
+                {lightboxItems[lightboxIdx].caption && (
+                  <p>{lightboxItems[lightboxIdx].caption}</p>
+                )}
+              </div>
+              {lightboxItems.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className="circle-btn lightbox-prev"
+                    aria-label="Previous photo"
+                    onClick={() =>
+                      setLightboxIdx((i) =>
+                        i === null ? 0 : (i - 1 + lightboxItems.length) % lightboxItems.length,
+                      )
+                    }
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    className="circle-btn lightbox-next"
+                    aria-label="Next photo"
+                    onClick={() =>
+                      setLightboxIdx((i) => (i === null ? 0 : (i + 1) % lightboxItems.length))
+                    }
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </>
               )}
             </div>
-            {PERSONAL_CONTENT.photography.photos.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  className="circle-btn lightbox-prev"
-                  aria-label="Previous photo"
-                  onClick={() =>
-                    setLightboxIdx((i) =>
-                      i === null ? 0 : (i - 1 + PERSONAL_CONTENT.photography.photos.length) % PERSONAL_CONTENT.photography.photos.length,
-                    )
-                  }
-                >
-                  <ChevronLeft size={18} />
-                </button>
-                <button
-                  type="button"
-                  className="circle-btn lightbox-next"
-                  aria-label="Next photo"
-                  onClick={() =>
-                    setLightboxIdx((i) => (i === null ? 0 : (i + 1) % PERSONAL_CONTENT.photography.photos.length))
-                  }
-                >
-                  <ChevronRight size={18} />
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </article>
   );
 }

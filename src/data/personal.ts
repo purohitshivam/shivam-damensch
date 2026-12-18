@@ -183,7 +183,31 @@ export const PERSONAL_CONTENT = {
     memories: [] as UnitedMemory[],
     favoritePlayers: [] as string[],
     favoriteMatches: [] as { match: string; note?: string }[],
-    approvedPhotos: [] as { imagePath: string; caption?: string; alt: string }[],
+    approvedPhotos: [
+      {
+        imagePath: '/media/personal/united/screening-2.webp',
+        alt: 'Supporters gathered in a red-lit venue watching a Manchester United match on a projector screen',
+        caption: 'Matchday screening',
+        wide: true,
+      },
+      {
+        imagePath: '/media/personal/united/matchday-jersey.webp',
+        alt: 'Shivam Purohit wearing a red Manchester United home jersey',
+        caption: 'Matchday kit',
+        objectPosition: 'center 22%',
+      },
+      {
+        imagePath: '/media/personal/united/screening-1.webp',
+        alt: 'Fans in red shirts watching match screening punditry together in a red-lit room',
+        caption: 'Full-time debrief',
+      },
+      {
+        imagePath: '/media/personal/united/desk-sticker.webp',
+        alt: 'Laptop with a monochrome Manchester United sticker on the palm rest beside a can of Red Bull',
+        caption: 'Late desk nights',
+        objectPosition: 'center 70%',
+      },
+    ] as { imagePath: string; caption?: string; alt: string; wide?: boolean; objectPosition?: string }[],
   },
   food: {
     entries: [] as FoodEntry[],

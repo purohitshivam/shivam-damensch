@@ -780,6 +780,79 @@ html[data-mode='night'] body {
   margin-top: 32px;
 }
 
+.united-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.united-photo-card {
+  position: relative;
+  background: #171c28;
+  border: 1px solid rgba(164, 45, 53, 0.36);
+  border-radius: 6px;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  aspect-ratio: 3 / 4;
+  transition: transform 0.28s var(--ease-editorial), border-color 0.22s ease, box-shadow 0.28s ease;
+}
+
+.united-photo-card.wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+  max-height: 460px;
+  width: 100%;
+}
+
+.united-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s var(--ease-editorial);
+}
+
+.united-photo-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(214, 92, 100, 0.8);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+}
+
+.united-photo-card:hover img {
+  transform: scale(1.03);
+}
+
+.united-photo-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 14px 11px;
+  background: linear-gradient(180deg, rgba(11, 15, 24, 0) 0%, rgba(11, 15, 24, 0.84) 100%);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--night-ivory);
+}
+
+@media (max-width: 720px) {
+  .united-gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .united-photo-card.wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+  .united-photo-card:last-child:not(.wide) {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+}
+
 .night-card {
   background: #172233;
   border: 1px solid var(--border);
@@ -996,12 +1069,23 @@ html[data-mode='night'] body {
 .lightbox-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 400;
+  z-index: 1000;
   background: rgba(7, 10, 17, 0.94);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
+}
+
+.lightbox-backdrop .circle-btn {
+  background: rgba(23, 34, 51, 0.92);
+  border-color: rgba(237, 227, 212, 0.34);
+  color: var(--night-ivory);
+  z-index: 1010;
+}
+
+.lightbox-backdrop .circle-btn:hover {
+  border-color: var(--amber);
 }
 
 .lightbox-inner {
